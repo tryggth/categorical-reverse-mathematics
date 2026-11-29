@@ -3,18 +3,18 @@
 [![Build Monograph PDF](https://github.com/tryggth/categorical-reverse-mathematics/actions/workflows/book.yml/badge.svg?branch=main)](https://github.com/tryggth/categorical-reverse-mathematics/actions/workflows/book.yml)
 [![Build & Verify HomotopyCRM Lean 4](https://github.com/tryggth/categorical-reverse-mathematics/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/tryggth/categorical-reverse-mathematics/actions/workflows/lean.yml)
 [![Compile Blueprint & Docs](https://github.com/tryggth/categorical-reverse-mathematics/actions/workflows/blueprint.yml/badge.svg?branch=main)](https://github.com/tryggth/categorical-reverse-mathematics/actions/workflows/blueprint.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24238087.svg)](https://doi.org/10.5281/zenodo.24238087)
-[![Download Monograph PDF (Latest)](https://img.shields.io/badge/Monograph_PDF-Latest_(v2.2)-1B365D)](https://github.com/tryggth/categorical-reverse-mathematics/releases/latest/download/categorical_reverse_mathematics.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24238086.svg)](https://doi.org/10.5281/zenodo.24238086)
+[![Download Monograph PDF (Latest)](https://img.shields.io/badge/Monograph_PDF-Latest_(v2.2.1)-1B365D)](https://github.com/tryggth/categorical-reverse-mathematics/releases/latest/download/categorical_reverse_mathematics.pdf)
 [![Lean 4 v4.28.0](https://img.shields.io/badge/Lean_4-v4.28.0-blue)](lean-toolchain)
 
 **Author:** James F. Walters (Port Townsend, Washington)  
-**Edition:** First Edition (November 2026 · Release `v2.2`)  
-**Archival DOI (Zenodo):** [`10.5281/zenodo.24238087`](https://doi.org/10.5281/zenodo.24238087) (All-versions Concept DOI: [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086))  
+**Edition:** First Edition (November 2026 · Release `v2.2.1`)  
+**Archival Concept DOI (Zenodo):** [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086) (All-versions archive; `v2.2` snapshot: [`10.5281/zenodo.24238087`](https://doi.org/10.5281/zenodo.24238087))  
 **Licenses:** CC BY 4.0 (Monograph & Companion Ledgers) · Apache 2.0 (`HomotopyCRM` Lean 4 Formalization & Scripts)  
 **MSC 2020:** Primary `18B25` (Topoi), `03B30` (Foundations & Reverse Mathematics), `03G30` (Categorical Logic), `18N60` ($\infty$-Categories); Secondary `18N70` ($(\infty,\infty)$-Categories), `18F10` (Grothendieck Topologies & Sheaf Topoi), `55U35` (Abstract Homotopy Theory), `03D80` (Computability Applications), `03E25` (Axiom of Choice), `03F35` (Second-Order Subsystems), `68V15` (Formal Proof in Lean 4)
 
 > **Live Editions & Formal Verification Portal:**  
-> [**Download Current PDF (GitHub Release — 239 pp., Royal Octavo)**](https://github.com/tryggth/categorical-reverse-mathematics/releases/latest/download/categorical_reverse_mathematics.pdf) · [**GitHub Pages PDF**](https://tryggth.github.io/categorical-reverse-mathematics/categorical_reverse_mathematics.pdf) · [**Zenodo Archive**](https://doi.org/10.5281/zenodo.24238087) · [**Interactive Web Blueprint**](https://tryggth.github.io/categorical-reverse-mathematics/blueprint/) · [**Dependency Graph**](https://tryggth.github.io/categorical-reverse-mathematics/blueprint/dep_graph_document.html) · [**Lean 4 API Docs**](https://tryggth.github.io/categorical-reverse-mathematics/docs/)
+> [**Download Current PDF (GitHub Release — 241 pp., Royal Octavo)**](https://github.com/tryggth/categorical-reverse-mathematics/releases/latest/download/categorical_reverse_mathematics.pdf) · [**GitHub Pages PDF**](https://tryggth.github.io/categorical-reverse-mathematics/categorical_reverse_mathematics.pdf) · [**Zenodo Archive**](https://doi.org/10.5281/zenodo.24238086) · [**Interactive Web Blueprint**](https://tryggth.github.io/categorical-reverse-mathematics/blueprint/) · [**Dependency Graph**](https://tryggth.github.io/categorical-reverse-mathematics/blueprint/dep_graph_document.html) · [**Lean 4 API Docs**](https://tryggth.github.io/categorical-reverse-mathematics/docs/)
 
 ---
 
@@ -48,7 +48,7 @@ Two structural covenants organize the treatise:
   4. **Directed Cubical $n$-Amalgamation Dichotomy (Ch. 6):** Quotient-free minimal-support disjoint amalgamation (`CubicalAmalgam`) for all $n$ under closed embeddings, separated from the punctured facet-cycle complex $F_n = \partial\Delta^{n-1}$ ($F_3 = \partial\Delta^2$) obstructing flow-acyclic convex amalgamation for every $n \ge 3$ while binary $n = 2$ (`sap_flowConvex`) stays acyclic;
   5. **Cantor Tail Quotient & CAR Moduli (Ch. 4):** Light-condensed tail quotient $\mathcal{Q}_{E_0} = 2^{\mathbb{N}}/E_0$, parity torsor $E_0^{\mathrm{even}}$, non-splitting $\mathrm{Ext}^1_{\mathbf{CondAb}_{\mathrm{light}}}$ presentation class, and Glimm's $\mathrm{UHF}(2^\infty)$ $C^*$-algebra ($K_0 \cong \mathbb{Z}[\tfrac{1}{2}]$), linked via Borel coding to radial smoothings of $\mathbb{R}^4$.
 
-This repository contains the complete LaTeX source (`4,167` lines across [`docs/categorical_reverse_mathematics.tex`](docs/categorical_reverse_mathematics.tex) and [`docs/ch07_sets_residuum.tex`](docs/ch07_sets_residuum.tex)) for the **239-page** Royal Octavo ($6.14\,\mathrm{in} \times 9.21\,\mathrm{in}$) monograph (`237` interior pages plus a `2`-page stamped cover), the companion Lean 4 / `mathlib4` library **`HomotopyCRM`** (**22,024 lines** across **11 production modules**, `22,043` lines including [`Basic.lean`](HomotopyCRM/Basic.lean), kernel-verified under a 4-layer gate with `234` `#guard_msgs in #print axioms` audits, `0` `sorry`, `0` custom `axiom`, and `0` `opaque`), `152` blueprint declarations checked via `lake exe checkdecls`, a `263`-entry Technical Claims & Foundations audit ledger, and a `61`-node Concept Curriculum DAG.
+This repository contains the complete LaTeX source (`4,167` lines across [`docs/categorical_reverse_mathematics.tex`](docs/categorical_reverse_mathematics.tex) and [`docs/ch07_sets_residuum.tex`](docs/ch07_sets_residuum.tex)) for the **241-page** Royal Octavo ($6.14\,\mathrm{in} \times 9.21\,\mathrm{in}$) monograph (`239` interior pages plus a `2`-page stamped cover), the companion Lean 4 / `mathlib4` library **`HomotopyCRM`** (**22,024 lines** across **11 production modules**, `22,043` lines including [`Basic.lean`](HomotopyCRM/Basic.lean), kernel-verified under a 4-layer gate with `234` `#guard_msgs in #print axioms` audits, `0` `sorry`, `0` custom `axiom`, and `0` `opaque`), `152` blueprint declarations checked via `lake exe checkdecls`, a `263`-entry Technical Claims & Foundations audit ledger, and a `61`-node Concept Curriculum DAG.
 
 ---
 
@@ -82,7 +82,7 @@ This repository contains the complete LaTeX source (`4,167` lines across [`docs/
 │       ├── lean.yml                      # CI: Cached Lean 4 build, blueprint sync, checkdecls, & 4-layer gate
 │       └── release.yml                   # CI: Tagged v* GitHub Release PDF + automated Zenodo new version
 ├── .gitignore                            # Ignores LaTeX aux/PDF build outputs, .lake/, site/, and local scratchpads
-├── .zenodo.json                          # Published Zenodo record metadata (DOI 10.5281/zenodo.24238087)
+├── .zenodo.json                          # Published Zenodo record metadata (Concept DOI 10.5281/zenodo.24238086)
 ├── CheckDecls.lean                       # Lake executable verifying all 152 cited declarations in HomotopyCRM
 ├── HomotopyCRM.lean                      # Root Lean 4 entry module importing all 12 HomotopyCRM submodules (12 lines)
 ├── HomotopyCRM/
@@ -124,8 +124,8 @@ This repository contains the complete LaTeX source (`4,167` lines across [`docs/
     ├── export_technical_claims_xlsx.py   # Deterministic Markdown -> XLSX exporter for claims ledger
     ├── manage_claims_priority_queue.py   # Priority queue manager for clean-room claim verification
     ├── publish_zenodo.py                 # Zenodo draft/DOI/publish & version automation via REST API
-    ├── render_technical_claims_pdf.py    # Renders 73-page Royal Octavo PDF of technical_claims_foundations.md
-    ├── stamp_cover.py                    # Prepends 2-page Royal Octavo cover onto root PDF (237 -> 239 pp.)
+    ├── render_technical_claims_pdf.py    # Renders 75-page Royal Octavo PDF of technical_claims_foundations.md
+    ├── stamp_cover.py                    # Prepends 2-page Royal Octavo cover onto root PDF (239 -> 241 pp.)
     ├── sync_blueprint.py                 # Deterministic LaTeX -> blueprint/ & references.bib sync (--check)
     ├── verify_curriculum.py              # 10-gate verifier for concept_curriculum.md & concept_graph.{dot,json}
     ├── verify_monograph.py               # Master automated TeX + Claims + Blueprint + Cover + Lean 4 harness
@@ -170,8 +170,8 @@ This executes the full build and apparatus audit pipeline:
 - Verifies zero drift in [`blueprint/src/content.tex`](blueprint/src/content.tex), [`blueprint/lean_decls`](blueprint/lean_decls) (`152` declarations), and [`references.bib`](references.bib) (`113` entries) via `sync_blueprint.py --check`;
 - Verifies 1-to-1 grounding across all `263` entries in [`docs/technical_claims_foundations.md`](docs/technical_claims_foundations.md) via `verify_technical_claims.py --check`;
 - Enforces `0` forbidden strings, `0` undefined `\cite` or `\ref` keys, and `100%` citation coverage (`0` uncited `\bibitem` entries across all `113` references);
-- Runs the three-pass `pdflatex` + `makeindex` build inside `docs/` with `0` LaTeX errors and `0` `Overfull \hbox` / `\vbox` warnings across all **237** interior Royal Octavo pages;
-- Syncs root `categorical_reverse_mathematics.{tex,pdf}` and runs [`scripts/stamp_cover.py`](scripts/stamp_cover.py) to prepend the 2-page Royal Octavo cover (**239** pages total with preserved PDF `/PageLabels`, keeping `docs/categorical_reverse_mathematics.pdf` unstamped).
+- Runs the three-pass `pdflatex` + `makeindex` build inside `docs/` with `0` LaTeX errors and `0` `Overfull \hbox` / `\vbox` warnings across all **239** interior Royal Octavo pages;
+- Syncs root `categorical_reverse_mathematics.{tex,pdf}` and runs [`scripts/stamp_cover.py`](scripts/stamp_cover.py) to prepend the 2-page Royal Octavo cover (**241** pages total with preserved PDF `/PageLabels`, keeping `docs/categorical_reverse_mathematics.pdf` unstamped).
 
 ### Manual `pdflatex` + `makeindex` Build
 
@@ -186,7 +186,7 @@ cp docs/categorical_reverse_mathematics.pdf categorical_reverse_mathematics.pdf
 python3 scripts/stamp_cover.py
 ```
 
-Outputs: `docs/categorical_reverse_mathematics.pdf` (`237` pp., unstamped interior) and `categorical_reverse_mathematics.pdf` (`239` pp., cover-stamped release edition).
+Outputs: `docs/categorical_reverse_mathematics.pdf` (`239` pp., unstamped interior) and `categorical_reverse_mathematics.pdf` (`241` pp., cover-stamped release edition).
 
 ---
 
@@ -275,7 +275,7 @@ Following the [`infinity-cosmos`](https://github.com/emilyriehl/infinity-cosmos)
 
 Four automated workflows under [`.github/workflows/`](.github/workflows) keep the PDF, interactive documentation, Lean checks, and Zenodo archive synchronized:
 
-- **[`book.yml`](.github/workflows/book.yml) (`Build Monograph PDF`):** Runs on `push` to `main` and `pull_request` when monograph, claim-ledger, cover, or blueprint sources change. Compiles and audits the 239-page cover-stamped Royal Octavo PDF via `verify_monograph.py --tex-only`, uploads a workflow artifact, and clobber-uploads `categorical_reverse_mathematics.pdf` directly to the Latest GitHub Release on `main` pushes.
+- **[`book.yml`](.github/workflows/book.yml) (`Build Monograph PDF`):** Runs on `push` to `main` and `pull_request` when monograph, claim-ledger, cover, or blueprint sources change. Compiles and audits the 241-page cover-stamped Royal Octavo PDF via `verify_monograph.py --tex-only`, uploads a workflow artifact, and clobber-uploads `categorical_reverse_mathematics.pdf` directly to the Latest GitHub Release on `main` pushes.
 - **[`lean.yml`](.github/workflows/lean.yml) (`Build & Verify HomotopyCRM Lean 4`):** Runs on `push` to `main` and `pull_request` on Lean or monograph declaration changes. Uses [`leanprover/lean-action@v1`](https://github.com/leanprover/lean-action) with Mathlib4 & GitHub `.olean` caches to build `HomotopyCRM` and `checkdecls`, then runs `sync_blueprint.py --check`, `lake exe checkdecls blueprint/lean_decls`, and `verify_monograph.py --lean-only --no-build`.
 - **[`blueprint.yml`](.github/workflows/blueprint.yml) (`Compile Blueprint & Docs`):** Builds the cover-stamped monograph PDF, compiles `HomotopyCRM`, runs [`leanprover-community/docgen-action`](https://github.com/leanprover-community/docgen-action) to generate the `leanblueprint` Web Blueprint, Dependency Graph, and `doc-gen4` API documentation, and deploys the combined portal to [GitHub Pages](https://tryggth.github.io/categorical-reverse-mathematics/).
 - **[`release.yml`](.github/workflows/release.yml) (`Release Monograph PDF`):** Triggered on `v*` tag pushes; compiles and stamps `categorical_reverse_mathematics.pdf`, attaches it to the GitHub Release, and (when `ZENODO_TOKEN` is configured) mints and publishes a new versioned record on Zenodo via [`scripts/publish_zenodo.py`](scripts/publish_zenodo.py).
@@ -291,9 +291,9 @@ Four automated workflows under [`.github/workflows/`](.github/workflows) keep th
   year      = {2026},
   month     = nov,
   edition   = {First},
-  version   = {2.2},
+  version   = {2.2.1},
   address   = {Port Townsend, Washington},
-  doi       = {10.5281/zenodo.24238087},
+  doi       = {10.5281/zenodo.24238086},
   url       = {https://github.com/tryggth/categorical-reverse-mathematics},
   note      = {Open-access treatise (CC BY 4.0) with accompanying 11-module Lean 4 / mathlib4 formalization \texttt{HomotopyCRM}},
 }

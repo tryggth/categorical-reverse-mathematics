@@ -78,7 +78,7 @@ def upload_to_bucket(bucket_url: str, pdf_path: pathlib.Path, token: str) -> dic
         raise RuntimeError(f"Zenodo upload HTTP {exc.code}: {detail}") from None
 
 
-def build_metadata(version: str = "2.2", license_id: str = "cc-by-4.0") -> dict:
+def build_metadata(version: str = "2.2.1", license_id: str = "cc-by-4.0") -> dict:
     return {
         "metadata": {
             "title": "Categorical Reverse Mathematics — Volume I: Obstructions, Residuums, and the Geometry of Necessity",
