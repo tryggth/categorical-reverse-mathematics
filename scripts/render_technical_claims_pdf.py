@@ -72,6 +72,12 @@ def escape_inline_code(code: str) -> str:
 
 def convert_plain_segment(seg: str) -> str:
     """Escape plain-text specials while preserving LaTeX commands like \\S and \\v{C}."""
+    seg = re.sub(
+        r"(~)?\\cite(?:\[([^\]]*)\])?\{([^}]+)\}",
+        lambda m: (" " if m.group(1) else "")
+        + (f"[{m.group(3)}, {m.group(2)}]" if m.group(2) else f"[{m.group(3)}]"),
+        seg,
+    )
     seg = seg.replace("%", "\\%")
     seg = seg.replace("#", "\\#")
     seg = seg.replace("&", "\\&")
