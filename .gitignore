@@ -45,6 +45,7 @@ build/
 !/docs/REMEDIATION_V2_LEDGER.md
 !/docs/REMEDIATION_V3_LEDGER.md
 !/docs/REMEDIATION_V4_LEDGER.md
+!/docs/VOL1_INTERFACE_DELTA.md
 !/scripts/stamp_cover.py
 !/docs/assets/
 !/docs/assets/cover.jpg
