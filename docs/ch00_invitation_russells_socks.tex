@@ -1,0 +1,452 @@
+\begingroup
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Sub}{\mathrm{Sub}}
+\newcommand{\Stab}{\mathrm{Stab}}
+\newcommand{\Coh}{\mathbf{Coh}}
+\newcommand{\Geom}{\mathbf{Geom}}
+\newcommand{\Sect}{\mathrm{Sect}}
+\newcommand{\LTT}{\mathbf{LTT}}
+\newcommand{\Btop}{\mathcal{B}}
+\newcommand{\Ptop}{\mathcal{P}}
+\newcommand{\Ccat}{\mathcal{C}}
+\newcommand{\Etop}{\mathcal{E}}
+\newcommand{\Fcat}{\mathcal{F}}
+\newcommand{\Mcat}{\mathcal{M}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pt}{\mathrm{pt}}
+
+\chapter{Invitation: Russell's Socks, Two Ways}
+\markboth{Invitation}{Russell's Socks, Two Ways}
+\label{inv:ch:russells-socks}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\setcounter{secnumdepth}{2}
+\setcounter{section}{0}\setcounter{subsection}{0}%
+\setcounter{figure}{0}\setcounter{table}{0}%
+\renewcommand{\thesection}{I.\arabic{section}}%
+\renewcommand{\thesubsection}{I.\arabic{section}.\arabic{subsection}}%
+\renewcommand{\thefigure}{I.\arabic{figure}}%
+\renewcommand{\thetable}{I.\arabic{table}}%
+\renewcommand{\theHsection}{inv.sec.\arabic{section}}%
+\renewcommand{\theHsubsection}{inv.subsec.\arabic{section}.\arabic{subsection}}%
+\renewcommand{\theHfigure}{inv.fig.\arabic{figure}}%
+\renewcommand{\theHtable}{inv.tab.\arabic{table}}%
+
+\noindent\emph{A Five-Axiom Laboratory of Categorical Reverse Mathematics}
+\medskip
+
+Classical reverse mathematics calibrates mathematical strength by varying axiom subsets within one language over a fixed base theory (such as $\mathrm{RCA}_0$). Across changing logical doctrines (coherent, first-order, or topos-theoretic), however, raw axiom subsets fail to track content: two finite axiomatizations can disagree across every proper subset of their axioms, converge at full strength to the same classifying topos, and still resist quotient-free syntactic bi-interpretability (mutual translation without new quotient sorts). In this self-contained gateway, we construct an irredundant one-sorted coherent theory $T_1 = (\Sigma_1, A_1)$ of two axioms and an irredundant two-sorted coherent theory $T_2 = (\Sigma_2, A_2)$ of three axioms modeling Bertrand Russell's paired socks: all $31$ proper subset pairs disagree, the full theories share a common classifying topos $\Etop := \Btop(T_1) \simeq \Btop(T_2)$, and the order-$8$ dihedral group $D_4$ rules out quotient-free bi-interpretation modulo $4$---putting Morita summits, finite choice failure ($\mathrm{FAC}_2$), quotient phantoms, and residual $\mathbb{Z}/2\mathbb{Z}$ isotropy into concrete hand-computable form before Chapter~\ref{ch:foundations}.
+
+\section{Boots, Socks, and Two Ridges to the Same Summit}\label{inv:sec:intro}
+
+In 1919, Bertrand Russell observed that a millionaire with infinitely many pairs of boots (often retold as shoes; cf.\ Chapter~\ref{ch:choice-atlas}) can always pick the left boot from each pair, whereas infinitely many pairs of indistinguishable socks defeat selection without the Axiom of Choice~\cite[Ch.~XII, p.~126]{Russell19}. Long before infinity enters, even axiomatizing paired socks exposes why peeling subsets of axioms inside a single fixed language over a fixed base theory (such as $\mathrm{RCA}_0$ in second-order arithmetic~\cite{Simpson09}) cannot track content across changing logical doctrines (coherent, first-order, or topos-theoretic). Write the theory in positive-existential (\emph{coherent}, built from $\top, \bot, \wedge, \vee, \exists$) logic on a one-sorted signature $\Sigma_1$ with a mate-swapping map $s : X \to X$, or on a two-sorted signature $\Sigma_2$---socks $X$ and pairs $Q$---linked by a two-to-one projection $p : X \to Q$. First, the naive two-sorted signature falls into a quiet homomorphism trap: no coherent theory in $(X, Q; p)$ can accept one pair of socks without also accepting a one-sock retract (a quotient-like collapse; Proposition~\ref{inv:prop:retract-trap}), and even classical first-order axioms give one pair four endomorphisms instead of two. Second, once repaired into an irredundant two-axiom involution theory $T_1$ and three-axiom bundle theory $T_2$, the two theories disagree across all $31 = 4 \cdot 8 - 1$ proper axiom-subset pairs (beginning with the empty-axiom theories $(\Sigma_1, \emptyset)$ and $(\Sigma_2, \emptyset)$), lock into the same classifying topos $\Etop := \Btop(T_1) \simeq \Btop(T_2)$ (Section~\ref{inv:sec:trap}) at full strength, and \emph{still} refuse quotient-free bi-interpretability (mutual syntactic translation without new quotient sorts)---ruled out by counting orbits of the order-$8$ dihedral group $D_4$ (symmetries of a square) modulo $4$.
+
+Inside this five-axiom miniature, the central architecture of Categorical Reverse Mathematics (developed systematically in Parts~I--IV, beginning in Chapter~\ref{ch:foundations}, \S\ref{sec:fundamental-equivalence}) can be worked out by hand (previewed in Section~\ref{inv:sec:crm}): Morita-invariant classifying-topos summits $\Etop := \Btop(T_1) \simeq \Btop(T_2)$ host unequal-strength CRM residua across Lawvere--Tierney subtopoi, failed epimorphism splitting (meaning surjection splitting in $\Etop$: finite pair-choice, $\mathrm{FAC}_2$), definable quotients absent from base syntax (\emph{quotient phantoms}), and residual $\mathbb{Z}/2\mathbb{Z}$ automorphism (\emph{isotropy}; Proposition~\ref{prop:tri-modal-factorization}).
+
+\begin{invtheorem}[Summit Convergence Without Subset Descent or Syntactic Equivalence]\label{inv:thm:main}
+Let $\Set$ denote the category of sets and functions. There exist a one-sorted finitary coherent theory $T_1 = (\Sigma_1, A_1)$ with $|A_1| = 2$ and a two-sorted finitary coherent theory $T_2 = (\Sigma_2, A_2)$ with $|A_2| = 3$ (positive-existential theories; Section~\ref{inv:sec:trap}) satisfying four properties:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{(Strict Irredundancy)} Removing any single axiom from $A_1$ or $A_2$ strictly enlarges its class of isomorphism types of finite $\Set$-models (so both axiom sets are \emph{irredundant}; Proposition~\ref{inv:prop:irredundancy}).
+  \item \textbf{(Summit Morita Equivalence)} Across every Barr-exact coherent category $\Fcat$ (finitely complete with stable images/unions and effective quotients; Section~\ref{inv:sec:summit})---and hence across every pretopos (Section~\ref{inv:sec:summit}) and Grothendieck topos (Section~\ref{inv:sec:trap})---the model categories $\Mod_{T_1}(\Fcat) \simeq \Mod_{T_2}(\Fcat)$ are naturally equivalent, inducing equivalences of pretopos completions $\Ptop(T_1) \simeq \Ptop(T_2)$ (Section~\ref{inv:sec:summit}) and non-degenerate classifying topoi $\Etop := \Btop(T_1) \simeq \Btop(T_2)$ ($\Etop \not\simeq \mathbf{1}_{\mathrm{top}}, \Set$, i.e., neither the trivial one-object topos nor $\Set$; Theorem~\ref{inv:thm:summit-morita}).
+  \item \textbf{(Summit Syntactic Non-Equivalence)} At full strength $(A_1, A_2)$, neither the coherent syntactic categories $\Ccat_{T_i}$ (Section~\ref{inv:sec:summit}) nor their finite-coproduct completions $\Ccat_{T_i}^+$ (Section~\ref{inv:sec:non-bi-interp}) are equivalent: $\Ccat_{T_1} \not\simeq \Ccat_{T_2}$ and $\Ccat_{T_1}^+ \not\simeq \Ccat_{T_2}^+$ (Theorem~\ref{inv:thm:non-bi-interp}). Thus, while explicitly bi-interpretable via the single definable quotient $Q = X/E$ (identifying each sock with its mate; Proposition~\ref{inv:prop:explicit-bi-interp}) and Morita-equivalent (Section~\ref{inv:sec:trap}) in both the topos-theoretic~\cite{Johnstone02,Caramello18} and logical Morita-extension~\cite{BarrettHalvorson16,Tsementzis17} senses, $T_1$ and $T_2$ are not quotient-free bi-interpretable (Section~\ref{inv:sec:non-bi-interp}; in particular, not sort-preserving \emph{intertranslatable}~\cite{BarrettHalvorson16}).
+  \item \textbf{(Total Proper-Subset Separation)} For all $31$ proper subset pairs $S_1 \subseteq A_1,\; S_2 \subseteq A_2$ with $(S_1, S_2) \neq (A_1, A_2)$---including $(\emptyset, \emptyset)$---$\Mod_{(\Sigma_1, S_1)}(\Set)$ and $\Mod_{(\Sigma_2, S_2)}(\Set)$ are categorically inequivalent, so $\Btop(\Sigma_1, S_1) \not\simeq \Btop(\Sigma_2, S_2)$ (Theorem~\ref{inv:thm:thirty-one-misses}).
+\end{enumerate}
+\end{invtheorem}
+
+Figure~\ref{inv:fig:two-ridges} depicts the two subtheory lattices climbing incomparable ridges of classifying topoi before meeting solely at the geometric summit $\Etop$.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  node distance=1.1cm,
+  ridge1/.style={draw=CRMBlue, fill=CRMBlue!5, rounded corners=3pt, minimum width=1.85cm, minimum height=0.58cm, font=\scriptsize},
+  ridge2/.style={draw=teal!60!black, fill=teal!5, rounded corners=3pt, minimum width=1.78cm, minimum height=0.58cm, font=\scriptsize},
+  summit/.style={draw=CRMBlue, very thick, fill=CRMBlue!9, rounded corners=4pt, inner sep=5pt, font=\footnotesize}
+]
+  % Left ridge: T1 subsets
+  \node[ridge1] (t1_0) at (-3.35, 0.0) {$(\Sigma_1, \emptyset)$};
+  \node[ridge1] (t1_i) at (-4.45, 1.50) {$\{\mathrm{inv}\}$};
+  \node[ridge1] (t1_f) at (-2.25, 1.50) {$\{\mathrm{free}\}$};
+  \node[ridge1, thick] (t1_top) at (-3.35, 3.0) {$A_1 = \{\mathrm{inv}, \mathrm{free}\}$};
+
+  \draw[->, semithick, CRMBlue] (t1_0) -- (t1_i);
+  \draw[->, semithick, CRMBlue] (t1_0) -- (t1_f);
+  \draw[->, semithick, CRMBlue] (t1_i) -- (t1_top);
+  \draw[->, semithick, CRMBlue] (t1_f) -- (t1_top);
+
+  % Right ridge: T2 subsets
+  \node[ridge2] (t2_0) at (2.75, 0.0) {$(\Sigma_2, \emptyset)$};
+  \node[ridge2] (t2_ic) at (0.65, 1.12) {$\{\mathrm{ic}\}$};
+  \node[ridge2] (t2_fr) at (2.75, 1.12) {$\{\mathrm{free}\}$};
+  \node[ridge2] (t2_fb) at (4.85, 1.12) {$\{\mathrm{fib}_2\}$};
+
+  \node[ridge2] (t2_icfr) at (0.65, 2.24) {$\{\mathrm{ic},\mathrm{free}\}$};
+  \node[ridge2] (t2_icfb) at (2.75, 2.24) {$\{\mathrm{ic},\mathrm{fib}_2\}$};
+  \node[ridge2] (t2_frfb) at (4.85, 2.24) {$\{\mathrm{free},\mathrm{fib}_2\}$};
+
+  \node[ridge2, thick] (t2_top) at (2.75, 3.36) {$A_2 = \{\mathrm{ic},\mathrm{free},\mathrm{fib}_2\}$};
+
+  \draw[->, semithick, teal!60!black] (t2_0) -- (t2_ic);
+  \draw[->, semithick, teal!60!black] (t2_0) -- (t2_fr);
+  \draw[->, semithick, teal!60!black] (t2_0) -- (t2_fb);
+  \draw[->, semithick, teal!60!black] (t2_ic) -- (t2_icfr);
+  \draw[->, semithick, teal!60!black] (t2_ic) -- (t2_icfb);
+  \draw[->, semithick, teal!60!black] (t2_fr) -- (t2_icfr);
+  \draw[->, semithick, teal!60!black] (t2_fr) -- (t2_frfb);
+  \draw[->, semithick, teal!60!black] (t2_fb) -- (t2_icfb);
+  \draw[->, semithick, teal!60!black] (t2_fb) -- (t2_frfb);
+  \draw[->, semithick, teal!60!black] (t2_icfr) -- (t2_top);
+  \draw[->, semithick, teal!60!black] (t2_icfb) -- (t2_top);
+  \draw[->, semithick, teal!60!black] (t2_frfb) -- (t2_top);
+
+  % Shared geometric summit
+  \node[summit] (E) at (-0.3, 4.65) {Shared Summit Classifying Topos $\Etop := \Btop(T_1) \simeq \Btop(T_2)$};
+
+  \draw[->, thick] (t1_top.north) -- node[left, font=\scriptsize, xshift=-2pt] {quotient $Q = X/\langle s\rangle$} (E.south west);
+  \draw[->, thick] (t2_top.north) -- node[right, font=\scriptsize, xshift=2pt] {pretopos match $\Ptop(T_1)\simeq\Ptop(T_2)$} (E.south east);
+
+  % Separation callouts
+  \draw[<->, dashed, red!70!black, semithick] (t1_top.east) -- node[above, font=\scriptsize, text=red!70!black] {$\Ccat_{T_1} \not\simeq \Ccat_{T_2}$} (t2_top.west);
+  \draw[dotted, thick, gray!75!black] (-0.85, -0.35) -- (-0.85, 2.75);
+  \node[font=\scriptsize, align=center, text=gray!50!black] at (-0.85, -0.72) {$31/31$ proper subset pairs:\\$\Btop(\Sigma_1, S_1) \not\simeq \Btop(\Sigma_2, S_2)$};
+\end{tikzpicture}%
+}
+\caption{The $4$-element subtheory lattice of $T_1 = (\Sigma_1, A_1)$ (left ridge, $S_1 \subseteq A_1$ over $\Sigma_1$) and $8$-element subtheory lattice of $T_2 = (\Sigma_2, A_2)$ (right ridge, $S_2 \subseteq A_2$ over $\Sigma_2$, distinguishing the left and right $\{\mathrm{free}\}$ nodes by their signatures; $\mathrm{ic} := \mathrm{inv\_cover}$, $\mathrm{fib}_2 := \mathrm{fiber\_le\_2}$, axioms defined in Section~\ref{inv:sec:trap}). All $31$ proper subset pairs fail Morita equivalence; the full theories meet at $\Etop := \Btop(T_1) \simeq \Btop(T_2)$ via $Q = X/\langle s\rangle$ (where $\langle s\rangle = E$ identifies $x$ with $s(x)$; Section~\ref{inv:sec:summit}) while keeping $\Ccat_{T_1} \not\simeq \Ccat_{T_2}$ ($\Ccat_{T_i}$ and $\Ptop(T_i)$ are defined in Section~\ref{inv:sec:summit}).}\label{inv:fig:two-ridges}
+\end{figure}
+
+\section{The Homomorphism Trap and the Five-Axiom Repair}\label{inv:sec:trap}
+
+\subsection{Rules of the Coherent Game}
+Following Johnstone~\cite[\S\S D1.1--D1.3]{Johnstone02} and Makkai--Reyes~\cite{MakkaiReyes77}, we work in many-sorted \emph{finitary coherent} (positive-existential) first-order logic. A \emph{many-sorted signature} $\Sigma = (\mathrm{Sorts}, \mathrm{Func}, \mathrm{Rel})$ consists of sets of sorts $\mathrm{Sorts}$, typed function symbols $f : \sigma_1 \times \dots \times \sigma_m \to \tau$, and typed relation symbols $R \subseteq \sigma_1 \times \dots \times \sigma_m$ (here $\mathrm{Rel} = \emptyset$ and all functions are unary). Well-typed terms are built from typed variables $x : \sigma$ by function application. \emph{Coherent formulas} over $\Sigma$ are built from atomic equalities $t_1 = t_2$ and relation applications using finite conjunctions ($\top, \wedge$), finite disjunctions ($\bot, \vee$), and existential quantification ($\exists x : \sigma.\,\varphi$), excluding $\neg$, $\forall$, and $\to$ inside formulas. A \emph{coherent sequent} $\varphi(\vec{x}) \vdash_{\vec{x}} \psi(\vec{x})$ asserts entailment in a typed variable context $\vec{x} = [x_1 : \sigma_1, \dots, x_k : \sigma_k]$ containing all free variables ($[]$ denotes the empty context, and $\varphi \dashv\vdash_{\vec{x}} \psi$ means mutual derivability). A \emph{finitary coherent theory} $T = (\Sigma, A)$ pairs $\Sigma$ with a set $A$ of coherent sequents (its \emph{axioms}). Deduction is intuitionistic/constructive~\cite[\S D1.3]{Johnstone02}, permitting \emph{empty sort carriers} unless $\top \vdash_{[]} \exists x : \sigma.\,\top$ is provable.
+
+Recall that a \emph{coherent category} $\Fcat$ has finite limits (terminal object, binary products, and equalizers), pullback-stable regular-epimorphic images (where pullbacks are fiber products), and pullback-stable finite unions of subobjects (monomorphisms into an object, generalizing subsets)~\cite[\S\S A1.3--A1.4]{Johnstone02} (reviewed in Section~\ref{inv:sec:summit}; $\Set$ is our main example). A \emph{$\Sigma$-structure} $M$ in $\Fcat$ assigns carrier objects $M(\sigma)$, morphisms $M(f)$, and subobjects $M(R)$ respecting types (sets, functions, and subsets in $\Set$). A formula $\varphi(\vec{x})$ interprets as a subobject $\llbracket \varphi \rrbracket_M \rightarrowtail M(\sigma_1) \times \dots \times M(\sigma_k)$ (writing $\rightarrowtail$ for monomorphisms; in $\Set$, $\{\vec{a} \in M(\vec{\sigma}) \mid M \models \varphi(\vec{a})\}$ under satisfaction $\models$, with empty-context product $M([]) = \{*\}$); $M$ \emph{satisfies} a sequent, $M \models (\varphi \vdash_{\vec{x}} \psi)$, when $\llbracket \varphi \rrbracket_M \le \llbracket \psi \rrbracket_M$ (in $\Set$, $M \models \varphi(\vec{a}) \implies M \models \psi(\vec{a})$). A \emph{$\Sigma$-homomorphism} $h : M \to N$ is a sort-indexed family $h_\sigma : M(\sigma) \to N(\sigma)$ commuting with $M(f)$ and preserving $M(R)$ into $N(R)$. For $T = (\Sigma, A)$, $\Mod_T(\Fcat)$ is the category of $T$-models ($\Sigma$-structures satisfying $A$) and \emph{all $\Sigma$-homomorphisms} (throughout this Invitation, roman $\Mod_T(\Fcat)$ denotes the category of $T$-models inside $\Fcat$, distinct from the bold extent $\mathbf{Mod}(A)$ of universes modeling an axiom $A$ in Parts~I--IV); we write $\Hom_T(M, N) := \Hom_{\Mod_T(\Fcat)}(M, N)$ ($\Fcat = \Set$ by default), $\id_M$ for the identity, $\End_T(M) := \Hom_T(M, M)$, and $\Aut_T(M)$ for its invertible endomorphisms.
+
+Recall that a \emph{Grothendieck topos} $\mathcal{G}$ is a category of sheaves (families of compatible local sections) on a small site (a small category equipped with a Grothendieck coverage, making $\mathcal{G}$ a coherent category with small colimits and effective quotients; Section~\ref{inv:sec:summit}), and a \emph{geometric morphism} $f = (f^* \dashv f_*) : \mathcal{G} \to \mathcal{H}$ is an adjoint pair ($f^*$ left adjoint to $f_*$) whose inverse image $f^* : \mathcal{H} \to \mathcal{G}$ preserves finite limits and arbitrary colimits, forming $\Geom(\mathcal{G}, \mathcal{H})$ with natural transformations $f^* \Rightarrow g^*$ as $2$-cells (morphisms between geometric morphisms). Every finitary coherent theory $T$ has a \emph{classifying Grothendieck topos} $\Btop(T)$ characterized up to equivalence by natural equivalences $\Geom(\mathcal{G}, \Btop(T)) \simeq \Mod_T(\mathcal{G})$ (sending $2$-cells to all $\Sigma$-homomorphisms). Following Johnstone~\cite[\S\S D3.1, D3.3]{Johnstone02} (see also~\cite{Caramello18}), $T$ and $T'$ are \emph{Morita-equivalent} if $\Btop(T) \simeq \Btop(T')$; this induces $\Mod_T(\Fcat) \simeq \Mod_{T'}(\Fcat)$ for every Grothendieck topos $\Fcat$ (including $\Set$), whereas logical Morita equivalence~\cite{BarrettHalvorson16,Tsementzis17} characterizes this syntactically via definable products, coproducts, subsorts, and quotients. Throughout, omitted variable types in sequents follow $x, x', y, z : X$ and $q, q_1, q_2 : Q$.
+
+\subsection{Ridge 1 and the Naive Bundle Retract Trap}
+On a single domain, a collection of paired socks is a set $X$ equipped with a mate-swapping map $s : X \to X$ that returns every sock to itself in two steps and leaves no sock paired with itself.
+
+\begin{invdefinition}[Symmetry Chart $T_1$]\label{inv:def:T1}
+\textbf{Primitives ($\Sigma_1$):} one sort $X$ (socks) and one unary function symbol $s : X \to X$ (mate-swapping map).
+
+\noindent\textbf{Axioms ($A_1 = \{\mathrm{inv}, \mathrm{free}\}$):}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt,topsep=3pt]
+  \item $(\mathrm{inv})\;\; \top \vdash_x s(s(x)) = x$\quad \emph{\footnotesize (every sock is the mate of its mate);}
+  \item $(\mathrm{free})\;\; s(x) = x \vdash_x \bot$\quad \emph{\footnotesize (no sock is its own mate).}
+\end{itemize}
+\end{invdefinition}
+
+A classical mathematician writing $T_1$ ordinarily writes two universally quantified sentences, $\forall x \in X,\, s(s(x)) = x$ and $\forall x \in X,\, s(x) \neq x$. Coherent logic enforces a clean two-level split between the \emph{inner language of formulas}---built solely from $=$, $\top$, $\bot$, $\wedge$, $\vee$, and $\exists$, so that formulas remain preserved forward along arbitrary $\Sigma$-homomorphisms---and \emph{outer sequents} $\varphi(\vec{x}) \vdash_{\vec{x}} \psi(\vec{x})$, which are top-level entailment judgments that cannot be nested inside formulas and absorb both universal quantification $\forall \vec{x}$ and top-level implication $\to$:
+\[
+  \forall x \in X,\; \bigl(\top \to s(s(x)) = x\bigr)
+  \;\leadsto\;
+  \top \vdash_x s(s(x)) = x.
+\]
+Reading left to right, $\top$ is the empty (always true) hypothesis; $\vdash_x$ asserts entailment in the typed variable context $x : X$ (holding vacuously when $X = \emptyset$, in contrast to the empty-context turnstile $\vdash_{[]}$ over $X^0 = \{*\}$, where $\{*\}$ is a fixed singleton set and $\top \vdash_{[]} \exists x : X.\,\top$ fails on $X = \emptyset$); $s(s(x)) = x$ is the consequent equation; and in $(\mathrm{free})$, writing $\bot$ on the right of $s(x) = x \vdash_x \bot$ moves negation out of the inner formula language to assert absurdity whenever $s(x) = x$.
+
+We write $\Sigma_1$-structures as pairs $(X, s)$, $\Sigma_2$-structures as $4$-tuples $(X, Q, p, s)$, $\Sigma_{\mathrm{naive}}$-structures as triples $(X, Q, p)$, and $\Sigma_2$- or $\Sigma_{\mathrm{naive}}$-morphisms as pairs $(f_X, f_Q)$. Throughout, $!$ denotes the unique function out of $\emptyset$ or into a singleton set determined by domain and codomain. On finite sets $\{0, \dots, m-1\}$, permutations use parenthesized space-separated cycles such as $(0\;1)$ or $(0\;1\;2)$, while finite function lookup tables $i \mapsto v_i$ use square brackets such as $[1, 0, 1]$ or $[0, 0]$. For $n \ge 1$, let $C_n := (\{0, \dots, n-1\}, (0\;1\;\dots\;n-1))$ denote the directed $n$-cycle in $\Sigma_1$.
+
+In $\Mod_{T_1}(\Set)$, the single-pair model $M_1 := (\{0,1\}, (0\;1))$ has exactly two endomorphisms: $\id_{M_1}$ and the swap $(0\;1)$. More generally, for each integer $k \ge 0$, let $M_k := \bigsqcup_{j=1}^k M_1$ denote the disjoint union of $k$ copies of $M_1$ (with $M_0 := (\emptyset, !)$), consisting of $k$ disjoint $2$-element $s$-orbits. Why not pair $T_1$ with the obvious two-sorted signature $\Sigma_{\mathrm{naive}} = (X, Q;\, p : X \to Q)$ asserting that $p$ is surjective with two-element fibers?
+
+\begin{invproposition}[The Naive Bundle Trap]\label{inv:prop:retract-trap}
+In the bare projection signature $\Sigma_{\mathrm{naive}} = (X, Q;\, p : X \to Q)$, let $M_1^{\mathrm{naive}} = (\{0,1\}, \{*\}, !)$ be the two-sock fiber and $N_1^{\mathrm{naive}} = (\{0\}, \{*\}, !)$ be the one-sock singleton.
+\begin{enumerate}[leftmargin=1.6em]
+  \item Every coherent sequent in $\Sigma_{\mathrm{naive}}$ valid in $M_1^{\mathrm{naive}}$ is also valid in $N_1^{\mathrm{naive}}$. Consequently, \emph{no} coherent theory in $\Sigma_{\mathrm{naive}}$ can admit $M_1^{\mathrm{naive}}$ while excluding $N_1^{\mathrm{naive}}$.
+  \item Even if one steps into classical first-order logic with $\neq$ to force exact fiber cardinality $2$, the $\Sigma_{\mathrm{naive}}$-homomorphism monoid satisfies $|\End_{\Sigma_{\mathrm{naive}}}(M_1^{\mathrm{naive}})| = 4 \neq 2 = |\End_{T_1}(M_1)|$.
+\end{enumerate}
+\end{invproposition}
+
+\begin{proof}
+(1) The inclusion $i = (0 \mapsto 0, \id_{\{*\}}) : N_1^{\mathrm{naive}} \to M_1^{\mathrm{naive}}$ and the fiber collapse $h = (!, \id_{\{*\}}) : M_1^{\mathrm{naive}} \to N_1^{\mathrm{naive}}$ are $\Sigma_{\mathrm{naive}}$-homomorphisms with $h \circ i = \id_{N_1^{\mathrm{naive}}}$, exhibiting $N_1^{\mathrm{naive}}$ as a \emph{retract} of $M_1^{\mathrm{naive}}$. Because coherent formulas are preserved forward along homomorphisms, if $M_1^{\mathrm{naive}} \models (\varphi \vdash_{\vec{v}} \psi)$ and $N_1^{\mathrm{naive}} \models \varphi(\vec{a})$, then $M_1^{\mathrm{naive}} \models \varphi(i(\vec{a}))$, whence $M_1^{\mathrm{naive}} \models \psi(i(\vec{a}))$ and therefore $N_1^{\mathrm{naive}} \models \psi(h(i(\vec{a})))$; since $h(i(\vec{a})) = \vec{a}$, this gives $N_1^{\mathrm{naive}} \models \psi(\vec{a})$.
+
+(2) A $\Sigma_{\mathrm{naive}}$-endomorphism $(f_X, \id_{\{*\}})$ of $M_1^{\mathrm{naive}}$ is an \emph{arbitrary} set map $f_X : \{0,1\} \to \{0,1\}$, including the constant maps $x \mapsto 0$ and $x \mapsto 1$ factoring through $N_1^{\mathrm{naive}}$. Thus $|\End_{\Sigma_{\mathrm{naive}}}(M_1^{\mathrm{naive}})| = 2^2 = 4$, obstructing any equivalence with $\Mod_{T_1}(\Set)$. By $\mathrm{inv}$ and $\mathrm{free}$, every finite $T_1$-model is isomorphic to $M_k$ for some $k \ge 0$ and has $|\End_{T_1}(M_k)| = (2k)^k \in \{1, 2, 16, 216, \dots\}$ ($|\End_{T_1}(M_0)| = 1 = 0^0$), since one chosen representative per pair maps independently to any of the $2k$ socks. Likewise, every infinite $T_1$-model decomposes into infinitely many $2$-element $s$-orbits and has infinitely many endomorphisms, so no $T_1$-model has four endomorphisms.
+\end{proof}
+
+\subsection{Ridge 2: The Repaired Bundle Theory \texorpdfstring{$T_2$}{T2}}
+Proposition~\ref{inv:prop:retract-trap} shows that any coherent bundle presentation must retain a fiberwise witness separating mated socks under homomorphisms. In plain English, we describe a sock-and-pair bundle $(X, Q, p, s)$ by three local conditions: (1) every pair $q \in Q$ contains some sock $x \in X$ whose mate $s(x)$ lies in the same pair $q$ and satisfies $s(s(x)) = x$; (2) no sock is its own mate; and (3) no pair contains three pairwise distinct socks (every fiber of $p$ has size at most $2$). Crucially, neither global involution $s(s(y)) = y$ nor global fiber preservation $p(s(y)) = p(y)$ is assumed as an axiom.
+
+\begin{invdefinition}[Bundle Chart $T_2$]\label{inv:def:T2}
+\textbf{Primitives ($\Sigma_2$):} two sorts $X$ (socks) and $Q$ (pairs), with unary function symbols $p : X \to Q$ (pair projection) and $s : X \to X$ (mate map).
+
+\noindent\textbf{Axioms ($A_2 = \{\mathrm{inv\_cover}, \mathrm{free}, \mathrm{fiber\_le\_2}\}$):}
+\begin{itemize}[leftmargin=1.1em,itemsep=3pt,topsep=3pt]
+  \item $(\mathrm{inv\_cover})\;\; \top \vdash_q \exists x : X.\, \bigl(p(x) = q \wedge p(s(x)) = q \wedge s(s(x)) = x\bigr)$\\[-1pt]
+    \emph{\footnotesize (involutive pair cover);}
+  \item $(\mathrm{free})\;\; s(x) = x \vdash_x \bot$\quad \emph{\footnotesize (no sock is its own mate);}
+  \item $(\mathrm{fiber\_le\_2})\;\; p(x) = p(y) \wedge p(y) = p(z) \vdash_{x,y,z} (x = y \vee x = z \vee y = z)$\\[-1pt]
+    \emph{\footnotesize (at most $2$ per pair).}
+\end{itemize}
+\end{invdefinition}
+
+Call an axiom set $A$ of $(\Sigma, A)$ \emph{irredundant} if dropping any single axiom yields a strictly larger class of isomorphism types of finite $\Set$-models. Within $\Sigma_1$ and $\Sigma_2$, $\mathbf{1}$ denotes the one-element terminal structure in the ambient signature: $\mathbf{1} = (\{0\}, [0])$ in $\Sigma_1$ (noting $[0] = \id_{\{0\}}$) and $\mathbf{1} = (\{0\}, \{0\}, [0], [0])$ in $\Sigma_2$ (distinct from the terminal object $1_{\Etop}$ of a classifying topos $\Etop$).
+
+\begin{invproposition}[Strict Irredundancy]\label{inv:prop:irredundancy}
+Each of the five axioms across $A_1$ and $A_2$ is irredundant:
+\begin{itemize}[leftmargin=1.4em]
+  \item $A_1 \setminus \{\mathrm{inv}\}$ admits the $3$-cycle $C_3 = (\{0,1,2\}, (0\;1\;2))$; $A_1 \setminus \{\mathrm{free}\}$ admits $\mathbf{1} = (\{0\}, [0])$.
+  \item $A_2 \setminus \{\mathrm{inv\_cover}\}$ admits the empty-fiber base $E_Q = (\emptyset, \{0\}, !, !)$; $A_2 \setminus \{\mathrm{free}\}$ admits $\mathbf{1} = (\{0\}, \{0\}, [0], [0])$; $A_2 \setminus \{\mathrm{fiber\_le\_2}\}$ admits $U_3^Q = (\{0,1,2\}, \{0\}, [0,0,0], [1,0,1])$, where $0 \leftrightarrow 1$ covers $q=0$ while sock $2$ maps into $1$ ($s(2) = 1$).
+\end{itemize}
+\end{invproposition}
+\begin{proof}
+Direct inspection verifies all remaining axioms and violation of the omitted axiom on each finite structure.
+\end{proof}
+
+\section{Thirty-One Misses Below the Summit}\label{inv:sec:misses}
+
+To prove that $(\Sigma_1, S_1)$ and $(\Sigma_2, S_2)$ fail Morita equivalence across all $31$ proper subset pairs, one must never compare model counts at a fixed carrier size: even at the summit, the two-pair model has $|X| = 4$ elements in $\Sigma_1$ versus $|X| + |Q| = 6$ elements in $\Sigma_2$. For $S \subseteq A_i$ over $\Sigma_i$ ($i \in \{1, 2\}$), write $\Mcat_{\Sigma_i, S} := \Mod_{(\Sigma_i, S)}(\Set)$, abbreviated $\Mcat_S$ when $\Sigma_i$ is clear from context. Every separator below is a pure \emph{categorical invariant} of $\Mcat_S$---a property or cardinality preserved under any equivalence $\Mcat_{S_1} \simeq \Mcat_{S_2}$. We write $M = (X_M, s_M)$ for $\Sigma_1$-structures and $M = (X_M, Q_M, p_M, s_M)$ for $\Sigma_2$-structures.
+
+\begin{invlemma}[Coproducts and Categorical Connectedness]\label{inv:lem:coproducts-connected}
+For each of the $12$ subtheories $S \subseteq A_1$ or $S \subseteq A_2$, $\Mcat_S$ admits small (set-indexed) coproducts $\bigsqcup_{j \in J} M_j$ and binary coproducts $M \sqcup N$ by sortwise disjoint union, with \emph{strict initial object} $I$ ($I = (\emptyset, !)$ in $\Sigma_1$; $I = (\emptyset, \emptyset, !, !)$ in $\Sigma_2$)---meaning $I$ is initial ($\forall M,\, |\Hom_{\Mcat_S}(I, M)| = 1$) and every morphism $M \to I$ is an isomorphism. Call $M \in \Mcat_S$ \emph{connected} iff $\Hom_{\Mcat_S}(M, -)$ preserves finite coproducts (forcing $\Hom_{\Mcat_S}(M, I) = \emptyset$ and hence $M \not\cong I$ since $|\Hom_{\Mcat_S}(I, I)| = 1 \neq 0$, and meaning every $M \to M_1 \sqcup M_2$ factors uniquely through $M_1$ or $M_2$). Then $M \not\cong I$ is connected iff its undirected incidence graph $G(M)$---on vertex set $V(G(M)) = X_M$ with edges $\{x, s_M(x)\}$ in $\Sigma_1$, and on $V(G(M)) = X_M \sqcup Q_M$ with edges $\{x, s_M(x)\}$ and $\{x, p_M(x)\}$ in $\Sigma_2$---is connected.
+\end{invlemma}
+
+\begin{proof}
+Sortwise disjoint unions obey $\mathrm{inv}$, $\mathrm{free}$, and $\mathrm{inv\_cover}$ componentwise, and obey $\mathrm{fiber\_le\_2}$ since $p_{M \sqcup N}^{-1}(Q_M) = X_M$ and $p_{M \sqcup N}^{-1}(Q_N) = X_N$ are disjoint. For $M \not\cong I$, at least one sort of $M$ is nonempty, so $\Hom_{\Mcat_S}(M, I) = \emptyset$ ($I$ is strictly initial). If $G(M)$ is connected and $f : M \to M_1 \sqcup M_2$ is a morphism, every edge $\{u, v\}$ satisfies $f(u) \in M_1 \iff f(v) \in M_1$ (as $s_{M_1 \sqcup M_2}$ and $p_{M_1 \sqcup M_2}$ restrict to $M_1$ and $M_2$), so $f$ factors uniquely through $M_1$ or $M_2$. Conversely, if $V(G(M)) = V_1 \sqcup V_2$ is a nontrivial partition with no crossing edges, each $(V_k \cap X_M, V_k \cap Q_M)$ is closed under $s_M$ and $p_M$ and inherits $S$ (any $\mathrm{inv\_cover}$ witness $x$ for $q \in V_k \cap Q_M$ satisfies $p_M(x) = q$, hence lies in $V_k \cap X_M$), decomposing $M \cong M_1 \sqcup M_2$ with $M_1, M_2 \not\cong I$ and refuting binary coproduct preservation on $\id_M$.
+\end{proof}
+
+Write $\mathrm{T}, \mathrm{F}$ for ``true'' and ``false'', $\mathbb{N} = \{0, 1, 2, \dots\}$, and for $\Mcat = \Mcat_S$, $\End_{\Mcat}(M) := \Hom_{\Mcat}(M, M)$ and $\Aut_{\Mcat}(M)$ for invertible endomorphisms. Define five categorical invariants of $\Mcat$ (across all sets, finite or infinite):
+\begin{enumerate}[leftmargin=1.6em]
+  \item $\mathsf{has\_term}(\Mcat) \in \{\mathrm{T}, \mathrm{F}\}$: existence of a terminal object $\mathbf{1} \in \Mcat$ ($\forall N \in \Mcat,\, |\Hom_{\Mcat}(N, \mathbf{1})| = 1$).
+  \item $\mathsf{subterm}(\Mcat) \in \mathbb{N} \cup \{\infty\}$: number of isomorphism classes of subterminals $U \in \Mcat$ ($\forall N \in \Mcat,\, |\Hom_{\Mcat}(N, U)| \le 1$).
+  \item $\mathsf{end\_rigid}(\Mcat) \in \mathbb{N} \cup \{\infty\}$: number of isomorphism classes of End-rigid objects $M \in \Mcat$ ($|\End_{\Mcat}(M)| = 1$).
+  \item $\mathsf{indec\_noninv}(\Mcat) \in \{\mathrm{T}, \mathrm{F}\}$: existence of a connected $M \in \Mcat$ with $\End_{\Mcat}(M) \neq \Aut_{\Mcat}(M)$. (By Lemma~\ref{inv:lem:coproducts-connected}, $M \not\cong I$ is connected iff it is \emph{coproduct-indecomposable}: $M \cong M_1 \sqcup M_2 \implies M_1 \cong I \text{ or } M_2 \cong I$.)
+  \item $\mathsf{hom\_orthog}(\Mcat) \in \{\mathrm{T}, \mathrm{F}\}$: existence of connected $M, N \in \Mcat$ with $\Hom_{\Mcat}(M, N) = \emptyset = \Hom_{\Mcat}(N, M)$.
+\end{enumerate}
+
+\begin{invlemma}[Global Invariant Evaluation]\label{inv:lem:five-sieves}
+Across all finite and infinite models in $\Set$, the twelve subtheories of $T_1$ and $T_2$ have the exact invariant profiles listed in Table~\ref{inv:tab:profiles}.
+\end{invlemma}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Subtheory $S$ & \begin{tabular}{@{}c@{}}$\mathsf{has\_}$\\$\mathsf{term}$\end{tabular} & \begin{tabular}{@{}c@{}}$\mathsf{sub-}$\\$\mathsf{term}$\end{tabular} & \begin{tabular}{@{}c@{}}$\mathsf{end\_}$\\$\mathsf{rigid}$\end{tabular} & \begin{tabular}{@{}c@{}}$\mathsf{indec\_}$\\$\mathsf{noninv}$\end{tabular} & \begin{tabular}{@{}c@{}}$\mathsf{hom\_}$\\$\mathsf{orthog}$\end{tabular} \\
+\midrule
+$(\Sigma_1, \emptyset)$ & $\mathrm{T}$ & $2$ & $2$ & $\mathrm{T}$ & $\mathrm{T}$ \\
+$(\Sigma_1, \{\mathrm{inv}\})$ & $\mathrm{T}$ & $2$ & $2$ & $\mathrm{F}$ & $\mathrm{F}$ \\
+$(\Sigma_1, \{\mathrm{free}\})$ & $\mathrm{F}$ & $1$ & $1$ & $\mathrm{T}$ & $\mathrm{T}$ \\
+$T_1 = (\Sigma_1, \{\mathrm{inv}, \mathrm{free}\})$ $\star$ & $\mathrm{F}$ & $1$ & $1$ & $\mathrm{F}$ & $\mathrm{F}$ \\
+\midrule
+$(\Sigma_2, \emptyset)$ & $\mathrm{T}$ & $3$ & $\infty$ & $\mathrm{T}$ & $\mathrm{T}$ \\
+$(\Sigma_2, \{\mathrm{ic}\})$ & $\mathrm{T}$ & $2$ & $\infty$ & $\mathrm{T}$ & $\mathrm{T}$ \\
+$(\Sigma_2, \{\mathrm{free}\})$ & $\mathrm{F}$ & $2$ & $\infty$ & $\mathrm{T}$ & $\mathrm{T}$ \\
+$(\Sigma_2, \{\mathrm{fib}_2\})$ & $\mathrm{T}$ & $3$ & $\infty$ & $\mathrm{T}$ & $\mathrm{T}$ \\
+$(\Sigma_2, \{\mathrm{ic}, \mathrm{free}\})$ & $\mathrm{F}$ & $1$ & $\infty$ & $\mathrm{T}$ & $\mathrm{T}$ \\
+$(\Sigma_2, \{\mathrm{ic}, \mathrm{fib}_2\})$ & $\mathrm{T}$ & $2$ & $2$ & $\mathrm{T}$ & $\mathrm{F}$ \\
+$(\Sigma_2, \{\mathrm{free}, \mathrm{fib}_2\})$ & $\mathrm{F}$ & $2$ & $\infty$ & $\mathrm{T}$ & $\mathrm{T}$ \\
+$T_2 = (\Sigma_2, \{\mathrm{ic}, \mathrm{free}, \mathrm{fib}_2\})$ $\star$ & $\mathrm{F}$ & $1$ & $1$ & $\mathrm{F}$ & $\mathrm{F}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact global categorical invariants of $\Mod_{(\Sigma_i, S)}(\Set)$ across all $12$ subtheories ($\mathrm{ic} := \mathrm{inv\_cover}$, $\mathrm{fib}_2 := \mathrm{fiber\_le\_2}$; stars $\star$ mark the two full-strength summit theories $T_1$ and $T_2$).}\label{inv:tab:profiles}
+\end{table}
+
+\begin{proof}
+Let $P_1$ denote the single-pair summit model ($P_1 := M_1 = (\{0,1\}, (0\;1))$ in $\Sigma_1$; $P_1 := N_1 = (\{0,1\}, \{0\}, [0,0], (0\;1))$ in $\Sigma_2$), which belongs to $\Mcat_S$ for all $12$ subtheories and carries the swap automorphism $\tau$ ($\tau = (0\;1)$ in $\Sigma_1$; $\tau = ((0\;1), \id_{\{0\}})$ in $\Sigma_2$).
+
+\smallskip\noindent\textbf{1. Terminal objects ($\mathsf{has\_term}$).}
+Whenever $\mathrm{free} \notin S$, $\mathbf{1}$ is terminal in $\Mcat_S$. Conversely, suppose $\mathrm{free} \in S$ and $Z \in \Mcat_S$ were terminal. Then $|\Hom(P_1, Z)| = 1$ forces the unique morphism $f : P_1 \to Z$ to satisfy $f = f \circ \tau$, so its sock component $f_X$ ($f_X := f$ in $\Sigma_1$) gives $f_X(0) = f_X(1) = f_X(s(0)) = s_Z(f_X(0))$, contradicting $\mathrm{free}$.
+
+\smallskip\noindent\textbf{2. Subterminals ($\mathsf{subterm}$).}
+In $\Sigma_1$, every $U = (X_U, s_U)$ satisfies $\{\id_{X_U}, s_U\} \subseteq \End(U)$ as $s_U$ commutes with itself. Subterminality forces $|\End(U)| \le 1$, so $s_U = \id_{X_U}$. If $\mathrm{free} \in S_1$, this forces $X_U = \emptyset$ ($1$ class: $I$). If $\mathrm{free} \notin S_1$, $|\Hom(\mathbf{1}, U)| = |X_U| \le 1$, giving $2$ classes ($I, \mathbf{1}$).
+
+In $\Sigma_2$, let $U = (X_U, Q_U, p_U, s_U)$ be subterminal. If $\mathrm{inv\_cover} \notin S_2$, then $E_Q = (\emptyset, \{0\}, !, !) \in \Mcat_{S_2}$ has $|\Hom(E_Q, U)| = |Q_U| \le 1$; if $\mathrm{inv\_cover} \in S_2$, fixing one involutive witness $w_q \in X_U$ over each $q \in Q_U$ produces at least $|Q_U|$ distinct morphisms $N_1 \to U$, again forcing $|Q_U| \le 1$. When $Q_U = \emptyset$, $X_U = \emptyset$ ($U \cong I$). When $|Q_U| = 1$, $p_U$ is constant, so $(s_U, \id_{Q_U}) \in \End(U)$ forces $s_U = \id_{X_U}$; thus if $\mathrm{free} \in S_2$ then $X_U = \emptyset$ ($U \cong E_Q$, present iff $\mathrm{inv\_cover} \notin S_2$), while if $\mathrm{free} \notin S_2$ then testing against $\mathbf{1}$ gives $|\Hom(\mathbf{1}, U)| = |X_U| \le 1$, leaving $U \cong E_Q$ or $U \cong \mathbf{1}$. Summing yields $3, 2, 1$ as tabulated.
+
+\smallskip\noindent\textbf{3. End-rigid objects ($\mathsf{end\_rigid}$).}
+End-rigidity ($|\End(M)| = 1$) is strictly stronger than \emph{Aut-rigidity} ($|\Aut(M)| = 1$): $(\mathbb{N}, n \mapsto n+1)$ is Aut-rigid yet has infinitely many shift endomorphisms. In $\Sigma_1$, $\{\id_X, s\} \subseteq \End(X, s)$ again forces $s = \id_X$ and $|X|^{|X|} = 1$, giving $2$ classes without $\mathrm{free}$ and $1$ with $\mathrm{free}$ across all cardinals.
+
+In $\Sigma_2$:
+\begin{itemize}[leftmargin=1.4em]
+  \item \emph{When $\mathrm{inv\_cover} \notin S_2$:} For every integer $r \ge 1$, define $O_{2r+1, r+1} := (\mathbb{Z}/(2r+1)\mathbb{Z},\allowbreak \{0,\dots,r\},\allowbreak p,\allowbreak s)$ ($|X| = 2r+1$, $|Q| = r+1$) with $s(x) = x + 1 \bmod (2r+1)$, $p(2i) = p(2i+1) = i$ ($0 \le i \le r-1$), and $p(2r) = r$. This satisfies $\mathrm{free}$ and $\mathrm{fiber\_le\_2}$. Let $\ker(p) := \{(x, x') \in X^2 : p(x) = p(x')\}$ be the \emph{equivalence kernel} of $p$ (generalized categorically as $\mathrm{kerpair}(p)$ in Section~\ref{inv:sec:summit}). Any $(f_X, f_Q) \in \End(O_{2r+1, r+1})$ commutes with the $(2r+1)$-cycle $s$, so $f_X(x) = x + d$ is a bijection on $X$. Since $p \circ f_X = f_Q \circ p$ embeds $\ker(p)$ into the equinumerous relation $(f_X \times f_X)^{-1}(\ker(p))$ on finite $X$, $f_X$ preserves $\ker(p)$-class sizes and fixes the unique singleton fiber $\{2r\}$. Thus $d \equiv 0 \pmod{2r+1}$, $f_X = \id_X$, and (by surjectivity of $p$) $f_Q = \id_Q$, giving $\infty$ End-rigid classes.
+  \item \emph{For $\{\mathrm{inv\_cover}\}$ and $\{\mathrm{inv\_cover}, \mathrm{free}\}$:} For every odd prime $\ell \ge 3$, let $R_\ell := (X_\ell, \{0, 1\}, p, s)$ on $X_\ell = \{a_0, a_1, b_0, b_1, c_0, c_1\} \sqcup \{v_0, \dots, v_{\ell-1}\}$ ($6 + \ell$ socks) be defined by $a_0 \leftrightarrow a_1$ over $q = 0$, $b_0 \leftrightarrow b_1$ over $q = 1$, tails $s(c_0) = a_0$ with $p(c_0) = 1$ and $s(c_1) = b_0$ with $p(c_1) = 0$, and an $\ell$-cycle $C_\ell$ with $s(v_j) = v_{(j+1)\bmod \ell}$, $p(v_{\ell-1}) = 1$, and $p(v_j) = 0$ for $0 \le j \le \ell - 2$. Both $\mathrm{inv\_cover}$ (via $a_0, b_0$) and $\mathrm{free}$ hold. Let $(f_X, f_Q) \in \End(R_\ell)$. Because $\ell$ is an odd prime and minimal periodic orbits of $s$ have sizes $2$ and $\ell$, $f_X$ restricts to a rotation of $C_\ell$. On $C_\ell$, $\ell - 1 \ge 2$ vertices have $p = 0$ while only $v_{\ell-1}$ has $p = 1$; since $f_X|_{C_\ell}$ is bijective and $p \circ f_X = f_Q \circ p$, $f_Q$ must be surjective and preserve fiber sizes on $C_\ell$, forcing $f_Q = \id_Q$ and $f_X|_{C_\ell} = \id_{C_\ell}$. Then $f_X(\{a_0, a_1\}) \subseteq \{a_0, a_1\}$ and $f_X(\{b_0, b_1\}) \subseteq \{b_0, b_1\}$ (as $\{a_0, a_1, b_0, b_1\}$ are the unique $s^2$-fixed points---solutions of $s^2(x) = x$, since $\ell$ is odd and $c_0, c_1$ are strictly preperiodic, i.e., $s^k(x) \neq x$ for all $k \ge 1$---and $f_Q = \id_Q$ preserves $p$-fibers). Among $p^{-1}(1) = \{b_0, b_1, c_0, v_{\ell-1}\}$, only $c_0$ maps into $\{a_0, a_1\}$ under $s$, forcing $f_X(c_0) = c_0$, hence $f_X(a_0) = a_0$ and $f_X(a_1) = a_1$; symmetrically $c_1$ is the unique sock in $p^{-1}(0)$ with $s(c_1) \in \{b_0, b_1\}$, forcing $f_X(c_1) = c_1$ and $f_X = \id_X$. Thus $|\End(R_\ell)| = 1$ for every odd prime $\ell$, giving $\infty$ classes.
+  \item \emph{For $\{\mathrm{inv\_cover}, \mathrm{fiber\_le\_2}\}$ and $T_2$:} If $M \models \{\mathrm{inv\_cover}, \mathrm{fiber\_le\_2}\}$ has a fixed point $e = s_M(e)$, then $(x \mapsto e, q \mapsto p_M(e)) \in \End(M)$ equals $\id_M$ iff $M \cong \mathbf{1}$; if $M$ has no fixed points, $M \models T_2$, where $(s_M, \id_{Q_M}) \in \End(M)$ (since $p_M \circ s_M = p_M$ and $p_M$ is surjective by Lemma~\ref{inv:lem:coherent-deduction} in Section~\ref{inv:sec:summit}, which uses nothing from this section) equals $\id_M$ iff $M \cong I$. This leaves $\{I, \mathbf{1}\}$ ($2$) and $\{I\}$ ($1$).
+\end{itemize}
+
+\smallskip\noindent\textbf{4. Non-invertible endomorphisms on connected models ($\mathsf{indec\_noninv}$).}
+In $(\Sigma_1, \{\mathrm{inv}\})$ and at the summit $T_1, T_2$ (anticipated by Section~\ref{inv:sec:summit}, which uses nothing from this section), every connected model is isomorphic to $\mathbf{1}$ or $P_1$, whose endomorphisms are bijective ($\mathrm{F}$). The remaining nine subtheories evaluate to $\mathrm{T}$ via explicit finite connected witnesses: $(\{0,1\}, [0,0])$ for $(\Sigma_1, \emptyset)$; $U_3 := (\{0,1,2\}, [1,0,1])$ (where $s \in \End(U_3) \setminus \Aut(U_3)$ is non-surjective) for $(\Sigma_1, \{\mathrm{free}\})$; $U_3^Q = (\{0,1,2\},\allowbreak \{0\},\allowbreak [0,0,0],\allowbreak [1,0,1])$ (whose $\Sigma_1$-reduct is $U_3$) for $(\Sigma_2, \emptyset)$, $\{\mathrm{free}\}$, and $\{\mathrm{inv\_cover}, \mathrm{free}\}$; $W_2 := (\{0,1\}, \{0\}, [0,0], [0,0])$ (with $([0,0], \id_{\{0\}}) \in \End(W_2) \setminus \Aut(W_2)$) for $\{\mathrm{inv\_cover}\}$, $\{\mathrm{fiber\_le\_2}\}$, and $\{\mathrm{inv\_cover}, \mathrm{fiber\_le\_2}\}$; and $U_4 := (\{0,1,2,3\}, \{0,1\}, [0,0,1,1], [1,0,0,1])$ (connected via $s(2)=0$, with non-invertible endomorphism $(s, [0,0])$) for $\{\mathrm{free}, \mathrm{fiber\_le\_2}\}$.
+
+\smallskip\noindent\textbf{5. Hom-orthogonal connected pairs ($\mathsf{hom\_orthog}$).}
+In $(\Sigma_1, \{\mathrm{inv}\})$ and at the summit $T_1, T_2$, connected models live in $\{\mathbf{1}, P_1\}$ and $\Hom(P_1, \mathbf{1}) \neq \emptyset$ ($\mathrm{F}$). In $(\Sigma_2, \{\mathrm{inv\_cover}, \mathrm{fiber\_le\_2}\})$, take connected $M, N$: if either has a fixed point $e$, the constant map into $(e, p(e))$ witnesses $\Hom \neq \emptyset$; if neither has a fixed point, both satisfy $\mathrm{free}$ and hence belong to $T_2$, where every connected model is isomorphic to $N_1$ (by Lemma~\ref{inv:lem:coherent-deduction}, $s^2 = \id_X$ and any witness pair $\{x, s(x)\} \to \{q\}$---surjective onto $\{q\}$---is closed under $s$, $s$-preimages, and $p^{-1}(q)$, forming a connected component), so $\Hom(M, N) \neq \emptyset$ ($\mathrm{F}$). For the other eight subtheories, recall the cycle-period rule in $\Sigma_1$: any morphism $f : C_m \to C_n$ satisfies $f(s^m(x)) = s^m(f(x))$, so $\Hom(C_m, C_n) \neq \emptyset \iff n \mid m$. Thus $(C_2, C_3)$ yields $\Hom(C_2, C_3) = \Hom(C_3, C_2) = \emptyset$ in $(\Sigma_1, \emptyset)$ and $\{\mathrm{free}\}$ (and over $Q = \{0\}$, as $(\{0,1\}, \{0\}, [0,0], (0\;1))$ and $(\{0,1,2\}, \{0\}, [0,0,0], (0\;1\;2))$, in $(\Sigma_2, \emptyset)$ and $\{\mathrm{free}\}$); $(N_1, O_{3,2})$ works for $\{\mathrm{fiber\_le\_2}\}$ and $\{\mathrm{free}, \mathrm{fiber\_le\_2}\}$ (as $2 \nmid 3$ and $3 \nmid 2$ on their $\Sigma_1$-reducts); and $H_5 := (\{0,1,2,3,4\},\allowbreak \{0\},\allowbreak [0,0,0,0,0],\allowbreak (0\;1)(2\;3\;4))$ vs.\ $H_7 := (\{0,\dots,6\},\allowbreak \{0\},\allowbreak [0,0,0,0,0,0,0],\allowbreak (0\;1)(2\;3\;4\;5\;6))$ works for $\{\mathrm{inv\_cover}\}$ and $\{\mathrm{inv\_cover}, \mathrm{free}\}$ (both are connected over the shared singleton base $Q = \{0\}$, while $C_3 \subseteq H_5$ cannot map to $C_2 \sqcup C_5$ since $2 \nmid 3, 5 \nmid 3$, and $C_5 \subseteq H_7$ cannot map to $C_2 \sqcup C_3$ since $2 \nmid 5, 3 \nmid 5$).
+\end{proof}
+
+\begin{invtheorem}[Thirty-One Proper-Subset Separations]\label{inv:thm:thirty-one-misses}
+For every proper subset pair $S_1 \subseteq A_1,\; S_2 \subseteq A_2$ with $(S_1, S_2) \neq (A_1, A_2)$, Table~\ref{inv:tab:matrix} exhibits a global categorical invariant taking distinct values on $\Mod_{(\Sigma_1, S_1)}(\Set)$ and $\Mod_{(\Sigma_2, S_2)}(\Set)$. Hence $\Btop(\Sigma_1, S_1) \not\simeq \Btop(\Sigma_2, S_2)$ across all $31$ proper subset pairs.
+\end{invtheorem}
+
+\begin{proof}
+Compare the rows of Table~\ref{inv:tab:profiles} entry-by-entry across Table~\ref{inv:tab:matrix}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\mcell}[2]{\begin{tabular}{@{}c@{}}\textsf{#1}\\(#2)\end{tabular}}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$S_1 / S_2$ & $\emptyset$ & $\{\mathrm{ic}\}$ & $\{\mathrm{free}\}$ & $\{\mathrm{fib}_2\}$ & $\{\mathrm{ic},\mathrm{free}\}$ & $\{\mathrm{ic},\mathrm{fib}_2\}$ & $\{\mathrm{free},\mathrm{fib}_2\}$ & $A_2$ ($T_2$) $\star$ \\
+\midrule
+$\emptyset$ & \mcell{sub}{$2/3$} & \mcell{rigid}{$2/\infty$} & \mcell{term}{$\mathrm{T}/\mathrm{F}$} & \mcell{sub}{$2/3$} & \mcell{term}{$\mathrm{T}/\mathrm{F}$} & \mcell{orthog}{$\mathrm{T}/\mathrm{F}$} & \mcell{term}{$\mathrm{T}/\mathrm{F}$} & \mcell{term}{$\mathrm{T}/\mathrm{F}$} \\
+\addlinespace[3pt]
+$\{\mathrm{inv}\}$ & \mcell{sub}{$2/3$} & \mcell{rigid}{$2/\infty$} & \mcell{term}{$\mathrm{T}/\mathrm{F}$} & \mcell{sub}{$2/3$} & \mcell{term}{$\mathrm{T}/\mathrm{F}$} & \mcell{noninv}{$\mathrm{F}/\mathrm{T}$} & \mcell{term}{$\mathrm{T}/\mathrm{F}$} & \mcell{term}{$\mathrm{T}/\mathrm{F}$} \\
+\addlinespace[3pt]
+$\{\mathrm{free}\}$ & \mcell{term}{$\mathrm{F}/\mathrm{T}$} & \mcell{term}{$\mathrm{F}/\mathrm{T}$} & \mcell{sub}{$1/2$} & \mcell{term}{$\mathrm{F}/\mathrm{T}$} & \mcell{rigid}{$1/\infty$} & \mcell{term}{$\mathrm{F}/\mathrm{T}$} & \mcell{sub}{$1/2$} & \mcell{noninv}{$\mathrm{T}/\mathrm{F}$} \\
+\addlinespace[3pt]
+$A_1$ ($T_1$) $\star$ & \mcell{term}{$\mathrm{F}/\mathrm{T}$} & \mcell{term}{$\mathrm{F}/\mathrm{T}$} & \mcell{sub}{$1/2$} & \mcell{term}{$\mathrm{F}/\mathrm{T}$} & \mcell{rigid}{$1/\infty$} & \mcell{term}{$\mathrm{F}/\mathrm{T}$} & \mcell{sub}{$1/2$} & \textbf{SUMMIT} \\
+\bottomrule
+\end{tabular}
+\caption{The $4 \times 8$ separation matrix ($\mathrm{ic} := \mathrm{inv\_cover}$, $\mathrm{fib}_2 := \mathrm{fiber\_le\_2}$; $\mathsf{term} := \mathsf{has\_term}$, $\mathsf{sub} := \mathsf{subterm}$, $\mathsf{rigid} := \mathsf{end\_rigid}$, $\mathsf{noninv} := \mathsf{indec\_noninv}$, $\mathsf{orthog} := \mathsf{hom\_orthog}$; stars $\star$ mark the full-strength summits $T_1$ and $T_2$), displaying $\mathsf{invariant}(S_1 / S_2)$ in each of the $31$ proper cells.}\label{inv:tab:matrix}
+\end{table}
+
+\begin{invremark}[Empty Versus Inhabited Sort Conventions]\label{inv:rem:inhabited}
+Classical model-theoretic treatments of Morita equivalence~\cite{BarrettHalvorson16,Tsementzis17} assume nonempty sort domains, adjoining $\top \vdash_{[]} \exists x : \sigma.\,\top$ for every sort $\sigma$ (yielding $T_i^{\mathrm{inh}}$ and the inhabited base theory $\Sigma_2^{\mathrm{inh}} := (\Sigma_2, \{\top \vdash_{[]} \exists x : \sigma.\,\top\}_{\sigma})$). Adjoining sort-inhabitedness cuts out the \emph{open subtopos} $\Etop_{\mathrm{inh}} \subsetneq \Etop$ corresponding to the open subterminal proposition $\exists x : X.\,\top$ in $\Etop$~\cite[\S\S A4.4--A4.5]{Johnstone02} (omitting $M_0$ while still satisfying Theorems~\ref{inv:thm:summit-morita} and~\ref{inv:thm:non-bi-interp}). Under inhabitedness, $I$ disappears (connectedness reduces to binary coproduct preservation), and excluding $I$ and $E_Q$ collapses all eight $\mathsf{subterm}$ separations in Table~\ref{inv:tab:matrix} ($1/1$ when $\mathrm{free} \notin S_1$, and $0/0$ when $\mathrm{free} \in S_1$, as any subterminal $U$ in $\Sigma_2^{\mathrm{inh}}$ still has $|Q_U| \le 1$: when $\mathrm{inv\_cover} \notin S_2$, testing $U$ against the inhabited test model $(X_U, Q_U \sqcup \{q^*\}, p_U, s_U)$---whose added pair $q^* \notin Q_U$ has empty fiber in $X_U$ and maps freely into $Q_U$---forces $|Q_U| \le 1$). Nevertheless, $O_{2r+1, r+1}$ uniformly rescues all eight cells via $\mathsf{end\_rigid}$ ($1$ or $0$ versus $\infty$), while the remaining $23$ cells retain their Table~\ref{inv:tab:matrix} separators.
+\end{invremark}
+
+\section{Emergent Involution at the Summit}\label{inv:sec:summit}
+
+At full strength $A_2 = \{\mathrm{inv\_cover}, \mathrm{free}, \mathrm{fiber\_le\_2}\}$, the three local bundle axioms force a global involution on $X$ constructively---without classical logic or Choice---and identify $Q$ with the quotient $X/\langle s \rangle$.
+
+\paragraph{Exactness, Pretopos, and Syntactic Preliminaries.}
+Recall from~\cite[\S\S A1.3--A1.4, \S D1.4]{Johnstone02}, \cite{MakkaiReyes77}, and~\cite{MacLane98}:
+\begin{itemize}[leftmargin=1.4em]
+  \item A morphism $m : E \rightarrowtail B$ is a \emph{monomorphism} ($m \circ g = m \circ h \implies g = h$), and $p : X \to Q$ is \emph{epic} ($g \circ p = h \circ p \implies g = h$). In a finitely complete category $\Fcat$, the \emph{kernel pair} of $p$ is the pullback $\mathrm{kerpair}(p) := X \times_Q X \rightarrowtail X \times X$ of $p$ along itself (generalizing $\ker(p)$), with projections $\pi_1, \pi_2 : \mathrm{kerpair}(p) \to X$; $f : X \to Y$ \emph{coequalizes} $\mathrm{kerpair}(p)$ when $f \circ \pi_1 = f \circ \pi_2$, and $p$ is a \emph{regular epimorphism} ($p : X \twoheadrightarrow Q$) if every such $f$ factors uniquely through $p$.
+  \item An \emph{internal equivalence relation} $E \rightarrowtail X \times X$ is a subobject satisfying reflexivity, symmetry, and transitivity \emph{internally} (in the internal coherent logic of $\Fcat$, i.e., via pullbacks and subobject inclusions). A coherent category $\Fcat$ is \emph{Barr-exact} if every internal equivalence relation is \emph{effective}---the kernel pair of its regular-epimorphic coequalizer $q : X \twoheadrightarrow X/E$. A \emph{pretopos} is a Barr-exact coherent category with finite disjoint universal coproducts, and a \emph{coherent functor} preserves finite limits, regular epimorphisms, and finite unions of subobjects.
+  \item For $s : X \to X$ in $\Fcat$, $\langle \id_X, s \rangle : X \to X \times X$ is the induced pairing, giving the diagonal $\Delta_X := \langle \id_X, \id_X \rangle$ and graph $\Gamma_s := \langle \id_X, s \rangle$. Writing $\Sub_{\Fcat}(A)$ for the poset of subobjects of $A$ with inclusion $\le$ and finite joins $\vee$, set $\langle s \rangle := E_X := \Delta_X \vee \Gamma_s$, and write $(f_X \times f_X)(E_X)$ for its regular-epimorphic direct image under $f_X \times f_X : X \times X \to X' \times X'$.
+  \item For a finitary coherent theory $T$, its \emph{coherent syntactic category} $\Ccat_T$~\cite[\S D1.4]{Johnstone02} has $\alpha$-equivalence classes (renaming bound and context variables) of coherent formulas $\{\vec{x} : \vec{\sigma} \mid \varphi(\vec{x})\}$ as objects (with empty context $[]$ giving $X^0 := \{[] \mid \top\}$ in $\Sigma_1$) and $T$-provably functional coherent relations $[\theta]$ (whose totality and single-valuedness are derivable in $T$) modulo $T$-provable equivalence as morphisms, satisfying $\Mod_T(\Fcat) \simeq \Coh(\Ccat_T, \Fcat)$ (coherent functors $\Ccat_T \to \Fcat$ and natural transformations). Its \emph{pretopos completion} $\Ptop(T)$ freely adjoins finite disjoint sums and quotients of $T$-definable equivalence relations, satisfying $\Mod_T(\Fcat) \simeq \Coh(\Ptop(T), \Fcat)$ for pretopoi $\Fcat$ and $\Btop(T) \simeq \mathbf{Sh}(\Ptop(T))$ (sheaves for the coherent topology on $\Ptop(T)$)~\cite[\S\S D1.4, D3.3]{Johnstone02}. A \emph{point} of $\Etop$ is a geometric morphism $\Set \to \Etop$ (corresponding to a $\Set$-model), while $\mathbf{1}_{\mathrm{top}}$ denotes the \emph{trivial one-object topos} (having zero points, unlike $\Set$).
+\end{itemize}
+
+\begin{invlemma}[Constructive Summit Deduction in $T_2$]\label{inv:lem:coherent-deduction}
+In intuitionistic coherent deduction, $T_2$ proves:
+\begin{gather*}
+  \top \vdash_y s(s(y)) = y, \qquad
+  \top \vdash_y p(s(y)) = p(y), \\
+  p(x) = p(y) \dashv\vdash_{x,y} \bigl(x = y \vee s(x) = y\bigr),
+\end{gather*}
+together with surjectivity $\top \vdash_q \exists x : X.\, p(x) = q$.
+\end{invlemma}
+
+\begin{proof}
+Surjectivity follows from $\mathrm{inv\_cover}$ by conjunction elimination. Substituting $q := p(y)$ into $\mathrm{inv\_cover}$ yields $\top \vdash_y \exists x : X.\, \theta(x, y)$, where $\theta(x, y) := (p(x) = p(y) \wedge p(s(x)) = p(y) \wedge s(s(x)) = x)$. In context $[x, y : X]$, $\theta(x, y)$ entails $p(y) = p(x) \wedge p(x) = p(s(x))$, so $\mathrm{fiber\_le\_2}$ applied to $(y, x, s(x))$ gives $y = x \vee y = s(x) \vee x = s(x)$. Axiom $\mathrm{free}$ eliminates $x = s(x)$, leaving $y = x \vee y = s(x)$. Under $y = x$, $\theta(x, y)$ immediately gives $s(s(y)) = y \wedge p(s(y)) = p(y)$; under $y = s(x)$, $\theta(x, y)$ gives $s(y) = s(s(x)) = x$, whence $s(s(y)) = s(x) = y$ and $p(s(y)) = p(x) = p(y)$. Disjunction and existential elimination yield the first two sequents. Finally, $p(s(x)) = p(x)$ gives $(x = y \vee s(x) = y) \vdash_{x,y} p(x) = p(y)$; conversely, given $p(x) = p(y)$, applying $\mathrm{fiber\_le\_2}$ to $(x, s(x), y)$ along $p(x) = p(s(x))$ and eliminating $x = s(x)$ via $\mathrm{free}$ gives $x = y \vee s(x) = y$.
+\end{proof}
+
+\begin{invtheorem}[Summit Morita Equivalence]\label{inv:thm:summit-morita}
+For every Barr-exact coherent category $\Fcat$, forgetting $(Q, p)$ induces an equivalence of categories
+\[
+  U_{\Fcat} : \Mod_{T_2}(\Fcat) \xrightarrow{\;\sim\;} \Mod_{T_1}(\Fcat), \qquad (X, Q, p, s) \longmapsto (X, s),
+\]
+natural in coherent functors between Barr-exact coherent categories. In particular, $\Ptop(T_1) \simeq \Ptop(T_2)$ and $\Etop := \Btop(T_1) \simeq \Btop(T_2)$, with $\Etop \not\simeq \mathbf{1}_{\mathrm{top}}$ and $\Etop \not\simeq \Set$.
+\end{invtheorem}
+
+\begin{proof}
+By Lemma~\ref{inv:lem:coherent-deduction}, $U_{\Fcat}$ lands in $\Mod_{T_1}(\Fcat)$, and in every $(X, Q, p, s) \in \Mod_{T_2}(\Fcat)$ the map $p : X \twoheadrightarrow Q$ is a regular epimorphism with kernel pair $E_X := \Delta_X \vee \Gamma_s \rightarrowtail X \times X$. If $(f_X, f_Q), (f_X, g_Q) : (X, Q, p, s) \to (X', Q', p', s')$ share $f_X$, then $f_Q \circ p = p' \circ f_X = g_Q \circ p$ forces $f_Q = g_Q$ since $p$ is epic; if $f_X : (X, s) \to (X', s')$ is any $T_1$-morphism, $(f_X \times f_X)(E_X) \le E_{X'}$ implies that $p' \circ f_X$ coequalizes $\mathrm{kerpair}(p) = E_X$, factoring uniquely through the regular epimorphism $p$ via $f_Q : Q \to Q'$. Thus $U_{\Fcat}$ is fully faithful.
+
+For essential surjectivity, let $(X, s) \in \Mod_{T_1}(\Fcat)$. Using $s(s(x)) = x$, the subobject $E_X = \Delta_X \vee \Gamma_s \rightarrowtail X \times X$ is an internal equivalence relation in $\Fcat$ (symmetric since $s(x) = y \Rightarrow s(y) = s(s(x)) = x$; transitive since $(x = y \vee s(x) = y) \wedge (y = z \vee s(y) = z)$ reduces via $s(s(x)) = x$ to $x = z \vee s(x) = z$). Because $\Fcat$ is Barr-exact, $E_X$ is the kernel pair of its regular-epimorphic coequalizer $q : X \twoheadrightarrow X/E_X$. Then $(x, s(x)) \in \Gamma_s \le E_X = \mathrm{kerpair}(q)$ gives $q(s(x)) = q(x)$, verifying $\mathrm{inv\_cover}$ along $q$; $\mathrm{free}$ holds by assumption; and $q(x) = q(y) = q(z)$ gives $(x = y \vee s(x) = y) \wedge (x = z \vee s(x) = z)$, which entails $x = y \vee x = z \vee y = z$ ($s(x) = y \wedge s(x) = z \Rightarrow y = z$). Hence $F_{\Fcat}(X, s) := (X, X/E_X, q, s) \in \Mod_{T_2}(\Fcat)$ lifts $(X, s)$. While $U_{\Fcat}$ is strictly natural as a forgetful functor, coherent functors preserve finite limits, finite joins of subobjects, and regular epimorphisms, ensuring that the quasi-inverse $F_{\Fcat}$ is natural in $\Fcat$ and yielding $\Ptop(T_1) \simeq \Ptop(T_2)$ and $\Btop(T_1) \simeq \Btop(T_2)$~\cite[\S\S D1.4, D3.3]{Johnstone02}. Finally, finite $\Set$-models $M_k$ ($k \ge 0$) satisfy $|\Aut_{T_1}(M_k)| = 2^k k!$ and $|\Hom_{T_1}(M_j, M_k)| = (2k)^j$, witnessing infinitely many non-isomorphic points of $\Etop$ ($\Etop \not\simeq \mathbf{1}_{\mathrm{top}}, \Set$).
+\end{proof}
+
+Write $:\equiv$ for syntactic definition. Following~\cite[Ch.~5]{Hodges93} and~\cite{BarrettHalvorson16,Tsementzis17}, a \emph{syntactic interpretation} of $T$ in $T'$ is a coherent functor $\Ptop(T) \to \Ptop(T')$ (translating sorts and symbols into $T'$-definable quotients and provably functional relations so all axioms of $T$ hold), and a \emph{bi-interpretation} $(I, J;\, \eta, \varepsilon)$ consists of mutual interpretations $J : \Ptop(T_1) \to \Ptop(T_2)$ and $I : \Ptop(T_2) \to \Ptop(T_1)$ with definable natural isomorphisms $\eta : \mathrm{Id}_{\Ptop(T_1)} \xrightarrow{\sim} I \circ J$ and $\varepsilon : J \circ I \xrightarrow{\sim} \mathrm{Id}_{\Ptop(T_2)}$. Under $\Mod_{T_i}(\Fcat) \simeq \Coh(\Ptop(T_i), \Fcat)$, precomposition defines the \emph{model-pullback} functors $J^*(N) := N \circ J$ and $I^*(M) := M \circ I$.
+
+\begin{invproposition}[Explicit Bi-Interpretation via One Definable Quotient]\label{inv:prop:explicit-bi-interp}
+Permitting a single definable quotient sort, $T_1$ and $T_2$ admit an explicit syntactic bi-interpretation $(I, J;\, \eta, \varepsilon)$ between their pretopos completions $\Ptop(T_2)$ and $\Ptop(T_1)$:
+\begin{enumerate}[leftmargin=1.6em]
+  \item $J : \Ccat_{T_1} \to \Ccat_{T_2}$ (extending to $\Ptop(T_1) \to \Ptop(T_2)$) is the quotient-free reduct $X \mapsto X$, $s \mapsto s$, valid in $T_2$ by Lemma~\ref{inv:lem:coherent-deduction}.
+  \item $I : \Ccat_{T_2} \to \Ptop(T_1)$ (extending to $\Ptop(T_2) \to \Ptop(T_1)$) sends $X \mapsto X$, $s \mapsto s$, and $Q \mapsto X/E$ for the $T_1$-definable equivalence relation $E(x, x') :\equiv (x = x' \vee s(x) = x')$, interpreting $p : X \to Q$ as the quotient projection $\pi_E : X \twoheadrightarrow X/E$ (represented by the functional relation $\pi_E(x) = u$ for $u : X/E$, equivalently $\exists x' : X.\, (E(x, x') \wedge u = \pi_E(x'))$).
+  \item The round-trip definable isomorphisms are $\eta_X(x, x') :\equiv (x = x')$ on $T_1$ (for $I \circ J$), and on $T_2$ (for $J \circ I$), $\varepsilon_X(x, x') :\equiv (x = x')$ together with the relation $\tilde{\varepsilon}_Q(x, q) :\equiv (p(x) = q)$, which descends via Lemma~\ref{inv:lem:coherent-deduction} to a $T_2$-provable isomorphism $\varepsilon_Q : X/E \xrightarrow{\sim} Q$ satisfying $\varepsilon_Q \circ \pi_E = p$.
+\end{enumerate}
+Under model-pullback, $J^* = U_{\Fcat}$ and $I^* = F_{\Fcat}$ recover Theorem~\ref{inv:thm:summit-morita}. Moreover, this bi-interpretation holds both in coherent logic with empty carriers permitted (since $X = \emptyset \Leftrightarrow Q = \emptyset \Leftrightarrow X/E = \emptyset$) and in classical first-order logic over $(T_1^{\mathrm{inh}}, T_2^{\mathrm{inh}})$~\cite[Ch.~5]{Hodges93} (as a one-step quotient Morita extension~\cite{BarrettHalvorson16,Tsementzis17}).
+\end{invproposition}
+
+\begin{proof}
+In $T_1$, $\mathrm{inv}$ proves that $E$ is symmetric and transitive, so $\pi_E : X \twoheadrightarrow X/E$ is well-defined and surjective with $\pi_E(x) = \pi_E(x') \dashv\vdash_{x, x'} E(x, x')$. Thus $T_1$ derives the $I$-translations of the three axioms of $T_2$: for $\mathrm{inv\_cover}$, any $u : X/E$ lifts along surjective $\pi_E$ to $x : X$ satisfying $\pi_E(x) = u = \pi_E(s(x))$ (since $E(x, s(x))$ holds) and $s(s(x)) = x$ (by $\mathrm{inv}$); $\mathrm{free}$ is identical; and for $\mathrm{fiber\_le\_2}$, $\pi_E(x) = \pi_E(y) \wedge \pi_E(x) = \pi_E(z)$ gives $(x = y \vee s(x) = y) \wedge (x = z \vee s(x) = z)$, which entails $x = y \vee x = z \vee y = z$ by functionality of $s$ ($s(x) = y \wedge s(x) = z \Rightarrow y = z$). Finally, $\eta_X = \id_X$ and $\varepsilon_X = \id_X$ are immediate, while in $T_2$ Lemma~\ref{inv:lem:coherent-deduction} establishes both $p(x) = p(x') \dashv\vdash_{x, x'} E(x, x')$ and surjectivity $\top \vdash_q \exists x : X.\, p(x) = q$, so $\tilde{\varepsilon}_Q(x, q) :\equiv (p(x) = q)$ descends uniquely to a $T_2$-definable bijection $\varepsilon_Q : X/E \xrightarrow{\sim} Q$ with $\varepsilon_Q \circ \pi_E = p$.
+\end{proof}
+
+\section{Same Topos, Incompatible Syntax: The Mod-\texorpdfstring{$4$}{4} Dihedral Proof}\label{inv:sec:non-bi-interp}
+
+Sharing a classifying topos equates pretopos completions $\Ptop(T_1) \simeq \Ptop(T_2)$ and yields the quotient bi-interpretation of Proposition~\ref{inv:prop:explicit-bi-interp}, where formal disjoint sums and quotients of definable equivalence relations have been freely adjoined~\cite[\S D1.4]{Johnstone02} (see also~\cite{Tsementzis17}). Does that equivalence already hold at the level of raw coherent formulas ($\Ccat_{T_1} \simeq \Ccat_{T_2}$) or formulas with disjoint sums ($\Ccat_{T_1}^+ \simeq \Ccat_{T_2}^+$)? Three lines of dihedral group actions say no.
+
+\paragraph{Syntactic Completions, Idempotents, and $D_4$.}
+Let $\Ccat_T^+$ be the \emph{finite formal coproduct completion} of $\Ccat_T$: objects are finite formal coproducts $\bigsqcup_{i=1}^m D_i$ with $D_i \in \Ccat_T$, and a morphism $\bigsqcup_{i=1}^m D_i \to \bigsqcup_{j=1}^n E_j$ is an $m$-tuple of morphisms $D_i \to \bigsqcup_{j=1}^n E_j$, each represented by an $n$-tuple of coherent relations $[\theta_{ij}]_{j=1}^n$ on $D_i \times E_j$ (modulo $T$-provable equivalence) that are $T$-provably total, single-valued, and pairwise disjoint across $j \neq j'$~\cite[\S D1.4]{Johnstone02}. Let $\Ccat_T^{\mathrm{FOL}}$~\cite[\S D1.4]{Johnstone02},~\cite[Ch.~5]{Hodges93} be the \emph{classical first-order syntactic category} constructed like $\Ccat_T$ from full classical formulas ($\top, \bot, \wedge, \vee, \exists, \neg, \to, \forall$) modulo classical $T$-provability, with coproduct completion $(\Ccat_T^{\mathrm{FOL}})^+$. An endomorphism $e : D \to D$ is \emph{idempotent} if $e^2 = e$; a category is \emph{idempotent-complete} if every idempotent splits ($e = i \circ r$, $r \circ i = \id_C$), and the \emph{idempotent (Karoubi) completion} freely adjoins formal splittings $(D, e)$ of all idempotents (cf.~\cite{MacLane98}). Write $\mathrm{Eq}(e, \id_D)$ for the \emph{equalizer} of $e$ and $\id_D$ (the universal subobject on which $e$ and $\id_D$ agree), $\Sub_{\Ccat}(A)$ for the subobject poset of $A$, and $\mathrm{im}(f) := f(S)$, $\mathrm{Fix}(f) := \{a \in S \mid f(a) = a\}$ for a set map $f : S \to S$. Theories $T_1, T_2$ are \emph{quotient-free bi-interpretable} if they admit a syntactic bi-interpretation landing in $\Ccat_{T_i}$ or $\Ccat_{T_i}^+$ (or their classical counterparts) without quotient sorts; \emph{intertranslatability}~\cite{BarrettHalvorson16} is the strictly stronger sort-preserving case.
+
+Concretely, define the two-pair $\Sigma_2$-model $N_2 := (\{0,1,2,3\}, \{q_0, q_1\}, p, s)$ (Figure~\ref{inv:fig:d4-model}) by $p(0) = p(1) = q_0$, $p(2) = p(3) = q_1$, and $s = (0\;1)(2\;3)$ (whose $\Sigma_1$-reduct is $M_2 = (\{0,1,2,3\}, (0\;1)(2\;3))$). Its automorphisms are generated by the pair-flips $\tau_1 := ((0\;1), \id_Q)$, $\tau_2 := ((2\;3), \id_Q)$ (abbreviated $(0\;1)$ and $(2\;3)$ on $X$), and the pair swap $\sigma := ((0\;2)(1\;3),\, (q_0\;q_1))$. Writing $S_2 \cong \mathbb{Z}/2\mathbb{Z}$ for the symmetric group on $2$ letters (generated by $\sigma$), $\sigma \tau_1 \sigma^{-1} = \tau_2$ yields $\Aut_{T_1}(M_2) \cong \Aut_{T_2}(N_2) \cong (\mathbb{Z}/2\mathbb{Z})^2 \rtimes S_2 \cong D_4$, the \emph{dihedral group of order $8$}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  sock/.style={circle, draw=CRMBlue, fill=CRMBlue!8, thick, minimum size=0.66cm, font=\footnotesize},
+  pair/.style={rectangle, rounded corners=3pt, draw=teal!65!black, fill=teal!8, thick, minimum width=1.05cm, minimum height=0.60cm, font=\footnotesize}
+]
+  \node[sock] (x0) at (-2.4, 1.45) {$0$};
+  \node[sock] (x1) at (-1.0, 1.45) {$1$};
+  \node[sock] (x2) at (1.0, 1.45) {$2$};
+  \node[sock] (x3) at (2.4, 1.45) {$3$};
+
+  \node[pair] (q0) at (-1.7, 0.0) {$q_0$};
+  \node[pair] (q1) at (1.7, 0.0) {$q_1$};
+
+  \draw[<->, semithick, CRMBlue] (x0) to[bend left=28] node[above, font=\scriptsize] {$\tau_1 = (0\;1)$} (x1);
+  \draw[<->, semithick, CRMBlue] (x2) to[bend left=28] node[above, font=\scriptsize] {$\tau_2 = (2\;3)$} (x3);
+
+  \draw[->, semithick, gray!70!black] (x0) -- (q0);
+  \draw[->, semithick, gray!70!black] (x1) -- (q0);
+  \draw[->, semithick, gray!70!black] (x2) -- (q1);
+  \draw[->, semithick, gray!70!black] (x3) -- (q1);
+
+  \draw[<->, thick, dashed, red!70!black] (q0) to[bend right=20] node[below, font=\scriptsize, align=center] {pair swap $\sigma = ((0\;2)(1\;3),\, (q_0\;q_1))$ \\ acts transitively on $Q$} (q1);
+\end{tikzpicture}
+\caption{The two-pair $\Sigma_2$-model $N_2$ ($|X| = 4$, $|Q| = 2$) with $\Aut_{T_2}(N_2) \cong (\mathbb{Z}/2\mathbb{Z})^2 \rtimes S_2 \cong D_4$ of order $8$ ($\tau_1, \tau_2$ fix $Q$ pointwise). Fixing any sock (first coordinate $a_1 \in X$ of $\vec{a} \in X^n$, $n \ge 1$) leaves only the opposite pair's flip ($\tau_2$ or $\tau_1$, order $2$), forcing every nonempty $D_4$-orbit in $X^n$ to have size $4$ or $8$.}\label{inv:fig:d4-model}
+\end{figure}
+
+\begin{invtheorem}[Syntactic and Coproduct Non-Equivalence]\label{inv:thm:non-bi-interp}
+At the summit $(T_1, T_2)$, neither $\Ccat_{T_1} \simeq \Ccat_{T_2}$ nor $\Ccat_{T_1}^+ \simeq \Ccat_{T_2}^+$ holds, and likewise for their classical first-order syntactic categories $\Ccat_{T_1}^{\mathrm{FOL}} \not\simeq \Ccat_{T_2}^{\mathrm{FOL}}$ and $(\Ccat_{T_1}^{\mathrm{FOL}})^+ \not\simeq (\Ccat_{T_2}^{\mathrm{FOL}})^+$. In fact, no object of $\Ccat_{T_1}$ or $\Ccat_{T_1}^{\mathrm{FOL}}$ (nor of their Karoubi idempotent completions) realizes the pair sort $Q$, so $T_1$ and $T_2$ are not quotient-free bi-interpretable (and in particular not intertranslatable~\cite{BarrettHalvorson16}).
+\end{invtheorem}
+
+\begin{proof}
+Suppose first that $\Phi : \Ccat_{T_2} \xrightarrow{\sim} \Ccat_{T_1}$ were an equivalence of coherent syntactic categories. Precomposition induces an equivalence $\Phi^* : \Mod_{T_1}(\Set) \simeq \Coh(\Ccat_{T_1}, \Set) \xrightarrow{\sim} \Coh(\Ccat_{T_2}, \Set) \simeq \Mod_{T_2}(\Set)$, where $\Coh(\Ccat_{T_1}, \Set)$ is the category of coherent functors $\Ccat_{T_1} \to \Set$ and natural transformations, and $M \in \Mod_{T_1}(\Set)$ evaluates on $D = \{\vec{x} : X^n \mid \varphi(\vec{x})\} \in \Ccat_{T_1}$ by $M(D) := \{\vec{a} \in M(X)^n \mid M \models \varphi(\vec{a})\}$ (with $M(X^0) = \{*\}$). Because every infinite $T_1$-model has infinitely many disjoint pairs and hence at least $2^{\aleph_0} > 8$ automorphisms while $|\Aut_{T_1}(M_k)| = 2^k k! = 8 \iff k = 2$, $M_2$ is the \emph{unique} isomorphism class in $\Mod_{T_1}(\Set)$ of automorphism order $8$ ($G := \Aut_{T_1}(M_2) \cong D_4$). Hence $\Phi^*(M_2)$ must be isomorphic to the unique order-$8$ bundle model $N_2$ (via Theorem~\ref{inv:thm:summit-morita}), forcing $D := \Phi(\{q : Q \mid \top\}) = \{\vec{x} : X^n \mid \varphi(\vec{x})\} \in \Ccat_{T_1}$ to satisfy $|M_2(D)| = |N_2(Q)| = 2$. Note that $\Ccat_{T_1}$ and $\Ccat_{T_1}^{\mathrm{FOL}}$ are already idempotent-complete because every idempotent $e : D \to D$ splits via its equalizer $i : \mathrm{Eq}(e, \id_D) \rightarrowtail D$ (since $e \circ e = e$, $e$ factors uniquely through $i$ as $e = i \circ r$ with $i \circ r \circ i = e \circ i = i \circ \id$, whence $r \circ i = \id$; directly, naturality of $g \in G$ with respect to $M_2(e)$ keeps $\mathrm{im}(M_2(e)) = \mathrm{Fix}(M_2(e)) \subseteq M_2(D)$ $G$-invariant).
+\begin{itemize}[leftmargin=1.4em]
+  \item If $n = 0$, $M_2(D) \subseteq M_2(X^0) = \{*\}$ has cardinality $0$ or $1 \neq 2$. (Indeed, syntactic reduction modulo $\mathrm{inv}$ and $\mathrm{free}$ collapses $\Sub_{\Ccat_{T_1}}(X^0)$ to the three-element chain $\{\bot < (\exists x : X.\,\top) < \top\}$.)
+  \item If $n \ge 1$, $M_2(D) \subseteq \{0,1,2,3\}^n$ is invariant under the diagonal action $g \cdot (a_1, \dots, a_n) := (g(a_1), \dots, g(a_n))$ of $G \cong D_4$ (including for any definable retract). For any tuple $\vec{a} = (a_1, \dots, a_n) \in \{0,1,2,3\}^n$, fixing $a_1$ restricts $\Stab_G(\vec{a}) := \{g \in G \mid g \cdot \vec{a} = \vec{a}\} \le \Stab_G(a_1)$ to at most the flip of the opposite pair ($\tau_2$ if $a_1 \in \{0,1\}$, $\tau_1$ if $a_1 \in \{2,3\}$), so $|\Stab_G(\vec{a})| \in \{1, 2\}$. By Orbit--Stabilizer, every $G$-orbit $G \cdot \vec{a} := \{g \cdot \vec{a} \mid g \in G\}$ in $\{0,1,2,3\}^n$ has size $|G|/|\Stab_G(\vec{a})| \in \{4, 8\}$, forcing $|M_2(D)| \equiv 0 \pmod 4$ and ruling out $|M_2(D)| = 2$.
+\end{itemize}
+
+Now suppose $\Psi : \Ccat_{T_2}^+ \xrightarrow{\sim} \Ccat_{T_1}^+$ were an equivalence of positive coherent (coproduct-completed) categories (and any quotient-free bi-interpretation lands in $\Ccat_{T_i}$ or $\Ccat_{T_i}^+$). Again $\Psi^*(M_2) \cong N_2$ via some isomorphism $\theta : \Psi^*(M_2) \xrightarrow{\sim} N_2$, inducing $\alpha : G \xrightarrow{\sim} \Aut_{T_2}(N_2)$ via $\alpha(g) := \theta \circ \Psi^*(g) \circ \theta^{-1}$ such that $\theta_Q : M_2(\Psi(\{q : Q \mid \top\})) \xrightarrow{\sim} \{q_0, q_1\}$ intertwines the $G$-action on $M_2(\Psi(\{q : Q \mid \top\}))$ with the $\alpha$-twisted action on $\{q_0, q_1\}$. Writing $\Psi(\{q : Q \mid \top\}) = D_1 \sqcup \dots \sqcup D_m$ with $D_i \in \Ccat_{T_1}$ and $\sum_{i=1}^m |M_2(D_i)| = 2$, because $G$ acts by natural automorphisms of $M_2$ and the coproduct inclusions $D_i \hookrightarrow \bigsqcup_{k=1}^m D_k$ are morphisms in $\Ccat_{T_1}^+$, each summand $M_2(D_i)$ is individually $G$-invariant. Hence the mod-$4$ bound forces every nonempty summand $M_2(D_i)$ to have arity $n_i = 0$ and size $1$. Because $G$ acts trivially on $M_2(X^0) = \{*\}$, $G$ acts as the identity on $M_2(\Psi(\{q : Q \mid \top\}))$, whereas $\alpha(G) = \Aut_{T_2}(N_2)$ swaps $q_0$ and $q_1$ transitively via $\sigma$---a contradiction.
+
+Finally, any equivalence $\Ccat_{T_2}^{\mathrm{FOL}} \xrightarrow{\sim} \Ccat_{T_1}^{\mathrm{FOL}}$ (or of their coproduct completions) preserves Boolean complements as well as finite limits, finite unions, and regular epimorphisms, inducing an equivalence between Boolean-coherent $\Set$-models and elementary embeddings~\cite[\S D1.4]{Johnstone02}; since equivalences preserve isomorphisms (and every $\Sigma_i$-isomorphism is elementary), it preserves $\Aut_{T_i}(M)$. Thus the exact same $D_4$-orbit obstruction rules out $\Ccat_{T_1}^{\mathrm{FOL}} \simeq \Ccat_{T_2}^{\mathrm{FOL}}$ and $(\Ccat_{T_1}^{\mathrm{FOL}})^+ \simeq (\Ccat_{T_2}^{\mathrm{FOL}})^+$ (including with inhabited sorts~\cite{BarrettHalvorson16}): any classical formula in $n \ge 1$ free variables still defines a $G$-invariant subset of $\{0,1,2,3\}^n$ of size divisible by $4$, any $n = 0$ sentence evaluates to at most $\{*\}$, and $M_2, N_2$ have nonempty carriers.
+\end{proof}
+
+\section{Categorical Reverse Mathematics in Miniature}\label{inv:sec:crm}
+
+Recall that the shared classifying topos $\Etop := \Btop(T_1) \simeq \Btop(T_2)$ carries a \emph{universal (generic) model} $(\mathbf{X}, \mathbf{Q}, \mathbf{p}, \mathbf{s}) \in \Mod_{T_2}(\Etop)$---the $T_2$-model classified by $\id_{\Etop} \in \Geom(\Etop, \Btop(T_2))$~\cite[\S D3.1]{Johnstone02}, from which every $T_2$-model in any Grothendieck topos arises by inverse-image pullback. In miniature, this generic object puts the central architecture of Categorical Reverse Mathematics (Chapter~\ref{ch:foundations}, \S\ref{sec:fundamental-equivalence}, Definition~\ref{def:residuum} and Proposition~\ref{prop:tri-modal-factorization}) onto one page:
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Morita Summits Versus Unequal-Strength CRM Residua.}
+  Here $\Etop := \Btop(T_1) \simeq \Btop(T_2)$ is the \emph{Morita-invariant geometric summit}~\cite{Caramello18} surviving signature change: Theorem~\ref{inv:thm:thirty-one-misses} shows why reverse-mathematical equivalence across distinct signatures cannot pair raw axiom subsets, since $T_1$ and $T_2$ share zero intermediate classifying topoi below $(A_1, A_2)$ yet coincide at $\Etop$. As emphasized in Chapter~\ref{ch:foundations} (\S\ref{sec:fundamental-equivalence}, Definition~\ref{def:residuum}), whereas Caramello's Morita bridges transfer properties across different presentations of a \emph{single} classifying topos $\Etop$, genuine \emph{CRM residua} measure homotopy-fiber defects across nested doctrines $\mathcal{D}_0 \supsetneq \mathcal{D}_1$ of strictly unequal foundational strength. Around the summit $\Etop$, those unequal-strength residua inhabit the \emph{Lawvere--Tierney subtopos lattice} $\LTT(\Etop)$ (the lattice of subtopoi classified by Lawvere--Tierney local operators---internal modal closure operators $j : \Omega \to \Omega$ on the subobject classifier of $\Etop$~\cite[\S\S A4.4--A4.5]{Johnstone02},~\cite{Caramello18}; cf.\ Chapter~\ref{ch:realizability-sites}) and the three obstruction modes of Proposition~\ref{prop:tri-modal-factorization}: adjoining inhabitedness ($\top \vdash_{[]} \exists x : X.\,\top$) cuts out the open subtopos $\Etop_{\mathrm{inh}} \subsetneq \Etop$ omitting $M_0 = (\emptyset, !)$, and further collapsing $\mathbf{Q}$ to a single pair ($\top \vdash_{q_1, q_2} q_1 = q_2$ over $\Etop_{\mathrm{inh}}$, equivalently adjoining $\top \vdash_{[]} \exists q : Q.\,\top$ and $\top \vdash_{q_1, q_2} q_1 = q_2$) cuts out the classifying subtopos $\mathbf{B}(\mathbb{Z}/2\mathbb{Z}) \simeq \Set^{\mathbb{Z}/2\mathbb{Z}}$ of $\mathbb{Z}/2\mathbb{Z}$-torsors---inhabited objects carrying a free, transitive $\mathbb{Z}/2\mathbb{Z}$-action.
+
+  \item \textbf{Mode~(i) --- Transcendent Splitting ($\mathrm{FAC}_2$ vs.\ $\mathrm{IFAC}_2$).}
+  Inside $\Etop$, the generic projection $\mathbf{p} : \mathbf{X} \twoheadrightarrow \mathbf{Q}$ is an epimorphism whose set of global sections $\Sect_{\Etop}(\mathbf{p}) := \{r : \mathbf{Q} \to \mathbf{X} \text{ in } \Etop \mid \mathbf{p} \circ r = \id_{\mathbf{Q}}\}$ is empty: $\Sect_{\Etop}(\mathbf{p}) = \emptyset$. Any section $r : \mathbf{Q} \to \mathbf{X}$ in $\Etop$ would evaluate under inverse-image pullback $\pt_{N_1}^* : \Etop \to \Set$ along the geometric point $\pt_{N_1} : \Set \to \Etop$ classifying $N_1 = (\{0,1\}, \{0\}, [0,0], (0\;1))$ (the $\Sigma_2$-model $P_1$ of Lemma~\ref{inv:lem:five-sieves}) to an $\Aut_{T_2}(N_1)$-equivariant map $\{0\} \to \{0,1\}$ (by naturality of $2$-cells on $\pt_{N_1}^*$), forcing its image to be fixed by $(0\;1)$. In the framework of Proposition~\ref{prop:tri-modal-factorization} (Mode~(i)), an epimorphism splitting locally over covers while admitting no global section realizes a strictly \emph{transcendent} (external) splitting obstruction---here Russell's finite Axiom of Choice for unordered pairs ($\mathrm{FAC}_2$)~\cite[Ch.~XII]{Russell19}. Indeed, even on the single-pair subtopos $\mathbf{B}(\mathbb{Z}/2\mathbb{Z}) \simeq \Set^{\mathbb{Z}/2\mathbb{Z}}$, \emph{internal} choice ($\mathrm{IAC}$ and $\mathrm{IFAC}_2$) holds whereas \emph{external} $\mathrm{FAC}_2$ fails ($\Gamma(\mathbb{Z}/2\mathbb{Z}) = \emptyset$); this contrasts sharply with Chapter~\ref{ch:realizability-sites} (Theorem~\ref{thm:permutation-topos}), where the non-discrete Fra\"iss\'e permutation topos $\mathbf{Nom} = \mathbf{Cont}(\mathrm{Sym}(\mathbb{N}))$ refutes \emph{both} external $\mathrm{FAC}_2$ and internal $\mathrm{IFAC}_2$ on the generic pair bundle $\mathbb{A}^{\#(2)} \twoheadrightarrow [\mathbb{A}]^2$, alongside the odd-finset parity torsor $[\mathcal{T}_{\mathrm{odd}}] = \partial(1) \neq 0 \in H^1(\mathbf{Nom}; \mathrm{EvenFinset})$ (Chapter~\ref{ch:choice-atlas}, \S2.4).
+
+  \item \textbf{Mode~(ii) --- Quotient Phantoms Along Completion.}
+  Along the canonical completion spine~\cite[\S D1.4, \S D3.1]{Johnstone02},~\cite{MakkaiReyes77}
+  \[
+    \Ccat_{T_1} \;\hookrightarrow\; \Ccat_{T_1}^+ \;\hookrightarrow\; \Ptop(T_1) \simeq \Coh(\Etop) \;\hookrightarrow\; \Etop,
+  \]
+  where $\Coh(\Etop)$ is the pretopos of coherent (compact and stably compact) objects in $\Etop$~\cite[\S D3.3]{Johnstone02} (distinct from the functor categories $\Coh(\Ccat, \Set)$ of Sections~\ref{inv:sec:summit}--\ref{inv:sec:non-bi-interp}), Theorem~\ref{inv:thm:non-bi-interp} shows that $\mathbf{Q} \cong \mathbf{X}/\langle \mathbf{s} \rangle$ is absent from $\Ccat_{T_1}$ and $\Ccat_{T_1}^+$. In the sense of Proposition~\ref{prop:tri-modal-factorization} (Mode~(ii)), an object of $\Etop$ outside the essential image of $\Ccat_{T_1}^+$ is a \emph{completion phantom}---and specifically a \emph{quotient phantom} when it materializes only when pretopos or sheaf completion \emph{effectivizes} an internal equivalence relation (here $\Delta_{\mathbf{X}} \vee \Gamma_{\mathbf{s}}$~\cite[\S A1.3]{Johnstone02}). In miniature, this is the exact mechanism behind profinite, Postnikov, and class-quotient phantoms studied in Chapters~\ref{ch:foundations}, \ref{ch:higher-crm}, and~\ref{ch:sets-residuum}.
+
+  \item \textbf{Mode~(iii) --- Residual $\mathbb{Z}/2\mathbb{Z}$ Isotropy.}
+  Following Proposition~\ref{prop:tri-modal-factorization} (Mode~(iii)) and Chapter~\ref{ch:choice-atlas} (\S2.4), nontrivial internal automorphism structure surviving in a classifying topos after base parameters are fixed is called \emph{residual isotropy}. Even after restricting to $\mathbf{B}(\mathbb{Z}/2\mathbb{Z}) \hookrightarrow \Etop$ where $\mathbf{Q}$ collapses to the terminal object $1_{\mathbf{B}(\mathbb{Z}/2\mathbb{Z})}$ (removing the base indeterminacy of varying pair counts), $\mathbf{X}$ retains $\Aut_{\mathbf{B}(\mathbb{Z}/2\mathbb{Z})}(\mathbf{X}) \cong \mathbb{Z}/2\mathbb{Z}$. Thus $\mathbf{B}(\mathbb{Z}/2\mathbb{Z}) \simeq \Set^{\mathbb{Z}/2\mathbb{Z}}$ is the classifying $1$-topos of $\mathbb{Z}/2\mathbb{Z}$-torsors---the $1$-topos shadow of the delooping $1$-gerbe $K(\mathbb{Z}/2\mathbb{Z}, 1)$~\cite{Johnstone02,Caramello18}, illustrating how torsor and gerbe isotropy survive after base indeterminacy is collapsed.
+\end{enumerate}
+
+\paragraph{Computational Audit.}
+Although every proof in Sections~\ref{inv:sec:trap}--\ref{inv:sec:crm} is self-contained and elementary, all finite-model enumerations, Z3 SMT solver (\texttt{z3-solver}) irredundancy and $D_4$-equivariance unsatisfiability checks (for arities $n \le 3$ across all twisting automorphisms $\alpha \in \Aut(D_4)$ as in Theorem~\ref{inv:thm:non-bi-interp}), and the $31/31$ separation matrix were independently audited in Python via the standalone companion scripts \texttt{sieve.py}, \texttt{verify\_summit.py}, \texttt{red\_team\_audit.py}, and \texttt{verify\_pack\_checks.py} bundled in \texttt{scripts/russells\_socks/}. This Python/Z3 finite-model suite is independent from the 22,024-line Lean~4 \texttt{HomotopyCRM} formalization library audited in Chapter~\ref{ch:master-atlas}, \S\ref{subsec:lean4-verification-ledger}.
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\endgroup
+\setcounter{secnumdepth}{-1}
+\setcounter{section}{0}\setcounter{subsection}{0}%
+\setcounter{figure}{0}\setcounter{table}{0}%

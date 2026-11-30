@@ -166,7 +166,7 @@
 }{%
   \popQED\end{remarkx}%
 }
-
+\IfFileExists{ch00_invitation_preamble.tex}{\input{ch00_invitation_preamble}}{\input{docs/ch00_invitation_preamble}}
 \renewcommand{\qedsymbol}{\textcolor{CRMBlue}{\rule{0.52em}{0.52em}}}
 \newcommand{\Eff}{\mathcal{E}\mathrm{ff}}
 \newcommand{\Prism}{\mathbf{\Delta}}
@@ -422,12 +422,12 @@ Time and again during the writing of this book, that formal microscope caught ge
 
 \section*{How to Read This Book}
 
-A reader coming from an undergraduate background in abstract algebra, point-set/algebraic topology, and introductory logic need not master higher topos theory before turning to Chapter~1. Whenever a high-altitude categorical machine appears in the text, look first for its \textbf{anchor witness} (\emph{Touchstone})---the parity torsor $\mathcal{T}_{\mathrm{odd}}$ on finite sets, the $2$-torsion ring $\mathbb{Z}[\eta]/(2\eta, \eta^2)$, the step-product $\mathcal{Q}$ on the two-object carrier $\{0, 1\}$, the facet-supported directed triangle $F_3 = \partial\Delta^2$, and the light-condensed Cantor tail quotient $\mathcal{Q}_{E_0} = 2^{\mathbb{N}}/E_0$ with its noncommutative CAR algebra $\mathrm{UHF}(2^\infty)$. Like Connes's irrational rotation algebra or Mac Lane's basis-free vector spaces, those small, completely explicit witnesses contain the entire subject in miniature.
+A reader coming from an undergraduate background in abstract algebra, point-set/algebraic topology, and introductory logic need not master higher topos theory before turning to Chapter~1. Whenever a high-altitude categorical machine appears in the text, look first for its \textbf{anchor witness} (\emph{Touchstone})---the parity torsor $\mathcal{T}_{\mathrm{odd}}$ on finite sets, the $2$-torsion ring $\mathbb{Z}[\eta]/(2\eta, \eta^2)$, the step-product $\mathcal{Q}$ on the two-object carrier $\{0, 1\}$, the facet-supported directed triangle $F_3 = \partial\Delta^2$, and the light-condensed Cantor tail quotient $\mathcal{Q}_{E_0} = 2^{\mathbb{N}}/E_0$ with its noncommutative CAR algebra $\mathrm{UHF}(2^\infty)$. Like Connes's irrational rotation algebra or Mac Lane's basis-free vector spaces, those small, completely explicit witnesses contain the entire subject in miniature. Before entering Part~I, the self-contained \emph{Invitation: Russell's Socks, Two Ways} immediately following this Preface works out an entire five-axiom universe by hand---exhibiting two finite coherent axiomatizations of paired socks that diverge across all $31$ proper axiom-subset pairs, lock into the same classifying topos at full strength, and still resist quotient-free syntactic bi-interpretability. Readers seeking an immediate, self-contained laboratory of Morita summits, transcendent pair-choice failure ($\mathrm{FAC}_2$), quotient phantoms, and residual $\mathbb{Z}/2\mathbb{Z}$ isotropy should begin there; specialists may proceed directly to the Notation Glossary and Chapter~1.
 
 \bigskip
 \noindent\emph{James F.\ Walters}\\
 \emph{Port Townsend, Washington, November 2026}
-
+\IfFileExists{ch00_invitation_russells_socks.tex}{\input{ch00_invitation_russells_socks}}{\input{docs/ch00_invitation_russells_socks}}
 \chapter{Notation and Symbol Glossary}
 \markboth{Notation and Symbol Glossary}{Notation and Symbol Glossary}
 \label{ch:notation-glossary}
@@ -3196,7 +3196,7 @@ To read mathematics through the lens of Categorical Reverse Mathematics is to ab
 
 Across nine chapters, five canonical anchor witnesses (\textbf{Touchstones}) have materialized this obstruction calculus on the page and in the kernel of Lean~4, anchoring full \texttt{\textbackslash leanok} theorems alongside \texttt{\textbackslash leanwitness} surrogates while analytic and topos constructions such as condensed $\mathrm{Ext}^1_{\mathbf{CondAb}_{\mathrm{light}}}$ and $\mathrm{UHF}(2^\infty)$ are proved in prose. First, the odd-finset parity torsor $[\mathcal{T}_{\mathrm{odd}}] = \partial(1) \neq 0 \in H^1(\mathbf{Nom}; \mathrm{EvenFinset})$ blocks external projectivity of $1_{\mathbf{Nom}}$ even in a Boolean atomic topos, while the $2$-torsion $\delta$-ring $R_2 = \mathbb{Z}[\eta]/(2\eta, \eta^2)$ ($\mathbb{Z}\oplus\mathbb{F}_2$ additively) and torsion-free \texttt{DualInt} pin relative slice perfection $A_{\mathrm{perf}}$ precisely against the Nygaard filtration. Next, the gaunt Noetherian rank-$\omega$ step-product $\mathcal{Q} \subset \prod_{k \ge 1}\mathcal{A}_k$ generates the pure Postnikov phantom $X_\bullet \in RL(\mathcal{Q}) \setminus \mathcal{Q}$ refuting Conjecture~C1, and the directed facet cycles $F_n$ erect an uncrossable $n \ge 3$ cubical amalgamation wall past binary two-clause flow-convexity. Finally, the light-condensed Cantor tail quotient $\mathcal{Q}_{E_0} = \underline{2^{\mathbb{N}}} \sslash \underline{\mathbb{F}_2^{<\omega}}$ with CAR convolution algebra $\mathrm{UHF}(2^\infty)$ ($K_0 \cong \mathbb{Z}[\tfrac{1}{2}]$) exhibits a non-splitting $\mathrm{Ext}^1_{\mathbf{CondAb}_{\mathrm{light}}}$ presentation class witnessing \textbf{Amphoteric Dissolution} between Polish \textbf{Scotoma} and $\mathrm{ZFC}$ Vitali splitting, bridging via the announced Borel-coding reduction $E_0 \le_B \mathrm{Diff}(\mathcal{R}^4)$ to Casson-handle topological collapse ($M_x \cong_{\mathrm{Top}} \mathbb{R}^4$) on radial exotic $\mathbb{R}^4$'s.
 
-Backing these theorems stands the 22,024-line, eleven-module \texttt{HomotopyCRM} library in Lean~4 (\texttt{leanprover/lean4:v4.28.0}) over \texttt{mathlib4}, audited under a strict four-layer kernel verification gate with zero \texttt{sorry}, zero custom axioms, and zero \texttt{opaque} declarations across 234 \texttt{\#guard\_msgs in \#print axioms} checks. Whether the seventeen open problems across Horizons~I--VIII yield new \textbf{Prime Transversals} of the witness-separation hypergraph $\mathcal{H}_{H,W}$ (Glossary) and fixed points of \textbf{Stasis} for Pareto frontiers, Weihrauch--Lawvere--Tierney dualities, higher cubical invariants, or condensed exotic-$\mathbb{R}^4$ obstructions, the guiding principle remains unchanged: mathematical necessity is never an accident of syntax, but the geometry of the obstructions that vanish when universes align. Dissecting ``$\mathbf{Sets}$'' itself as a double-clamped locus inside $(\mathcal{C}, \mathcal{S})$---bridging to univalent universes $(\mathcal{X}, \mathcal{U})$ and a Volume~II elementary class-anima horizon $(\mathcal{C}_\infty, \mathcal{S}_\infty)$ alongside the Prime Transversal and Stasis theory of doctrinal philosophies---thus completes the foundational arc of Volume~I and launches Volume~II (\emph{Universes, Classes, and Higher Fixed Points}).
+Backing these theorems stands the 22,024-line, eleven-module \texttt{HomotopyCRM} library in Lean~4 (\texttt{leanprover/lean4:v4.28.0}) over \texttt{mathlib4}, audited under a strict four-layer kernel verification gate with zero \texttt{sorry}, zero custom axioms, and zero \texttt{opaque} declarations across 234 \texttt{\#guard\_msgs in \#print axioms} checks. Whether the seventeen open problems across Horizons~I--VIII yield new \textbf{Prime Transversals} of the witness-separation hypergraph $\mathcal{H}_{H,W}$ (Glossary) and fixed points of \textbf{Stasis} for Pareto frontiers, Weihrauch--Lawvere--Tierney dualities, higher cubical invariants, or condensed exotic-$\mathbb{R}^4$ obstructions, the guiding principle remains unchanged: mathematical necessity is never an accident of syntax, but the geometry of the obstructions that vanish when universes align. Dissecting ``$\mathbf{Sets}$'' itself as a double-clamped locus inside $(\mathcal{C}, \mathcal{S})$---bridging to univalent universes $(\mathcal{X}, \mathcal{U})$ and a Volume~II elementary class-anima horizon $(\mathcal{C}_\infty, \mathcal{S}_\infty)$ alongside the Prime Transversal and Stasis theory of doctrinal philosophies---thus completes the foundational arc of Volume~I and launches Volume~II.
 
 \backmatter
 \setcounter{secnumdepth}{-1}
@@ -3233,6 +3233,11 @@ Journal of Pure and Applied Algebra \textbf{5} (1974), 265--280.
 M.~G.~Barratt and S.~B.~Priddy,
 \emph{On the homology of non-connected monoids and their associated groups},
 Commentarii Mathematici Helvetici \textbf{47} (1972), 1--14.
+
+\bibitem{BarrettHalvorson16}
+T.~W.~Barrett and H.~Halvorson,
+\emph{Morita equivalence},
+The Review of Symbolic Logic \textbf{9} (2016), no.~3, 556--582.
 
 \bibitem{BCM26}
 T.~Benjamin, C.~Champin, and I.~Markakis,
@@ -3644,6 +3649,11 @@ M.~Makkai,
 \emph{Avoiding the axiom of choice in general category theory},
 Journal of Pure and Applied Algebra \textbf{108} (1996), no.~2, 109--173.
 
+\bibitem{MakkaiReyes77}
+M.~Makkai and G.~E.~Reyes,
+\emph{First Order Categorical Logic: Model-Theoretical Methods in the Theory of Topoi and Related Categories},
+Lecture Notes in Mathematics, vol.~611, Springer-Verlag, Berlin, 1977.
+
 \bibitem{Martin75}
 D.~A.~Martin,
 \emph{Borel determinacy},
@@ -3710,6 +3720,11 @@ L.~Rieger,
 \emph{A contribution to G\"odel's axiomatic set theory, I},
 Czechoslovak Mathematical Journal \textbf{7 (82)} (1957), no.~3, 323--357.
 
+\bibitem{Russell19}
+B.~Russell,
+\emph{Introduction to Mathematical Philosophy},
+George Allen \& Unwin, London, 1919.
+
 \bibitem{Schreiber13}
 U.~Schreiber,
 \emph{Differential cohomology in a cohesive $\infty$-topos},
@@ -3749,6 +3764,11 @@ S.~G.~Simpson,
 T.~Skolem,
 \emph{A critical remark on foundational research} (1955),
 in \emph{Selected Works in Logic}, Universitetsforlaget, Oslo, 1970, pp.~581--586.
+
+\bibitem{Tsementzis17}
+D.~Tsementzis,
+\emph{A syntactic characterization of Morita equivalence},
+Journal of Symbolic Logic \textbf{82} (2017), no.~4, 1181--1198.
 
 \bibitem{Usuba21}
 T.~Usuba,

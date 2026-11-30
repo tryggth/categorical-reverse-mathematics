@@ -128,6 +128,10 @@ def normalize_title(t: str) -> str:
 
 
 INPUT_PREFIX_MAP = {
+    "ch00_invitation_russells_socks": ("ch00", DOCS / "ch00_invitation_russells_socks.tex"),
+    "ch00_invitation_russells_socks.tex": ("ch00", DOCS / "ch00_invitation_russells_socks.tex"),
+    "docs/ch00_invitation_russells_socks": ("ch00", DOCS / "ch00_invitation_russells_socks.tex"),
+    "docs/ch00_invitation_russells_socks.tex": ("ch00", DOCS / "ch00_invitation_russells_socks.tex"),
     "ch07_sets_residuum": ("ch07", DOCS / "ch07_sets_residuum.tex"),
     "ch07_sets_residuum.tex": ("ch07", DOCS / "ch07_sets_residuum.tex"),
     "docs/ch07_sets_residuum": ("ch07", DOCS / "ch07_sets_residuum.tex"),

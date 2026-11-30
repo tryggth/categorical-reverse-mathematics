@@ -2,21 +2,21 @@
 
 **Monograph:** *Categorical Reverse Mathematics — Volume I: Obstructions, Residuums, and the Geometry of Necessity*  
 **Sole Author & Imprint:** **James F. Walters**, *Port Townsend, Washington* (CC BY 4.0)  
-**Primary Sources:** `docs/categorical_reverse_mathematics.tex` (3,777 lines) + `docs/ch07_sets_residuum.tex` (392 lines)  
+**Primary Sources:** `docs/categorical_reverse_mathematics.tex` (3,797 lines) + `docs/ch00_invitation_russells_socks.tex` (452 lines) + `docs/ch07_sets_residuum.tex` (392 lines)  
 **Lean Formalization Library:** `HomotopyCRM/` (11 production modules, 22,024 lines; 22,043 lines across all 12 `.lean` files including 19-line `HomotopyCRM/Basic.lean`; 234 `#guard_msgs in #print axioms` checks under the 4-Layer Definition Check Gate; `blueprint/lean_decls`: 152 unique declarations across 26 nodes under the Two-Tier Blueprint Standard—2 strict `\leanok` + 24 `\leanwitness`)  
-**Bibliography Source:** `references.bib` (113 verified bibliography items)  
+**Bibliography Source:** `references.bib` (117 verified bibliography items)  
 **Verification Tooling:** `scripts/verify_technical_claims.py` integrated into `scripts/verify_monograph.py`
 
 ---
 
 ## 1. Executive Summary & Purpose
 
-This exhaustive master catalog indexes **every technical claim, formal environment, definition, mechanized remark, open problem, inline prose assertion, diagram claim, and table row** across Preface, Glossary, Chapters 1–9, and Epilogue of *Categorical Reverse Mathematics — Volume I: Obstructions, Residuums, and the Geometry of Necessity*. The monograph calibrates deductive necessity via **Grothendieck doctrinal fibrations** (`Functor.IsFibered`), **doctrinal comparison data & mutually inverse adjoint mate squares**, **Doctrinal Comparison Triples** $\mathfrak{T} = (\mathcal{D}_0 \supseteq \mathcal{D}_1,\; \kappa : \Phi \Rightarrow \Psi) \in \mathrm{Dom}(\mathrm{Res})$, and **truncated core/mapping-anima homotopy-fiber defects** $\lVert\mathrm{hofib}_y(F_X^{\simeq})\rVert_n$ and $\lVert\mathrm{hofib}_g(F_{X;a,a'})\rVert_n$ ($n \in \{-1, 0, \infty\}$) across all **Seven Foundational Coordinate Axes** (Axes I–V established in Chapter 1 plus Universe Axes VI–VII introduced in Chapter 7).
+This exhaustive master catalog indexes **every technical claim, formal environment, definition, mechanized remark, open problem, inline prose assertion, diagram claim, and table row** across Preface, Front-Matter Invitation, Glossary, Chapters 1–9, and Epilogue of *Categorical Reverse Mathematics — Volume I: Obstructions, Residuums, and the Geometry of Necessity*. The monograph calibrates deductive necessity via **Grothendieck doctrinal fibrations** (`Functor.IsFibered`), **doctrinal comparison data & mutually inverse adjoint mate squares**, **Doctrinal Comparison Triples** $\mathfrak{T} = (\mathcal{D}_0 \supseteq \mathcal{D}_1,\; \kappa : \Phi \Rightarrow \Psi) \in \mathrm{Dom}(\mathrm{Res})$, and **truncated core/mapping-anima homotopy-fiber defects** $\lVert\mathrm{hofib}_y(F_X^{\simeq})\rVert_n$ and $\lVert\mathrm{hofib}_g(F_{X;a,a'})\rVert_n$ ($n \in \{-1, 0, \infty\}$) across all **Seven Foundational Coordinate Axes** (Axes I–V established in Chapter 1 plus Universe Axes VI–VII introduced in Chapter 7).
 
 This document is organized into four machine-verified parts plus summary ledgers:
 1. **Part I (51 Formal Result Environments):** All 29 `theorem`, 15 `proposition`, 4 `conjecture`, 2 `principle`, and 1 `lemma` environments across Chapters 1–8.
 2. **Part II (38 Structural & Horizon Environments):** All 10 formal `definition` environments, 11 formal `remark` environments, and 17 `problem` environments (`prob:open-1`–`prob:open-17` across Horizons I–VIII).
-3. **Part III (174 Atomic Inline Prose & Table Technical Claims):** Every distinct technical assertion across Preface, Glossary, Chapters 1–9, and Epilogue—decomposed atomically wherever multiple mathematical claims or distinct foundations appear, preserving required nodes `thm:finset-infinity-residua` (section label `sec:finset-infinity`, promoted to Blueprint node `thm:finset-infinity-residua`; 10 Lean declarations) and Core Conjecture 5 (`prose:ch7-adjoint-closure-conjecture`).
+3. **Part III (175 Atomic Inline Prose & Table Technical Claims):** Every distinct technical assertion across Preface, Front-Matter Invitation, Glossary, Chapters 1–9, and Epilogue—decomposed atomically wherever multiple mathematical claims or distinct foundations appear, preserving required nodes `thm:finset-infinity-residua` (section label `sec:finset-infinity`, promoted to Blueprint node `thm:finset-infinity-residua`; 10 Lean declarations) and Core Conjecture 5 (`prose:ch7-adjoint-closure-conjecture`).
 4. **Part IV (13-Table Cross-Reference Matrix):** Maps all 13 `xltabular`/`tabularx` tables (5 Glossary tables including `tab:lexicon-of-necessity`, and 8 body summary/dictionary/audit tables) to their exact cataloged Claim IDs.
 
 ---
@@ -41,7 +41,7 @@ All result, remark, and inline prose claims (Part I, Part II `remark`s, and Part
 4. **`English language proof in monograph`:** Complete proof, explicit counterexample construction, or algebraic derivation authored in English prose inside `docs/categorical_reverse_mathematics.tex` or `docs/ch07_sets_residuum.tex`.
 5. **`Unfounded`:** Stated open conjecture (`conjecture` environment or unproved core/table assertion) awaiting proof or refutation.
 
-Additionally, Part II `definition` and `problem` environments carry exact structural groundings (`Authorial framework definition`, `Standard definition (external)`, `Open problem`). Bare integer `Line` locators denote `docs/categorical_reverse_mathematics.tex`, while `ch07:<line>` locators denote `docs/ch07_sets_residuum.tex`.
+Additionally, Part II `definition` and `problem` environments carry exact structural groundings (`Authorial framework definition`, `Standard definition (external)`, `Open problem`). Bare integer `Line` locators denote `docs/categorical_reverse_mathematics.tex`, `ch00:<line>` locators denote `docs/ch00_invitation_russells_socks.tex`, and `ch07:<line>` locators denote `docs/ch07_sets_residuum.tex`.
 
 > **On-the-Nose Dual-Founding Rule:** Whenever a claim rests on multiple foundations (e.g., an external theorem paired with a monograph proof/adaptation, a Lean-verified theorem resolving or refining an external question, or an English monograph proof built over classic literature results), its primary category reflects its decisive verification tier in the monograph and `Grounding Evidence / Location` records **every contributing source with exact, purpose-matched theorem numbers, sections, and verified page ranges** plus exact monograph lines and all relevant `HomotopyCRM.*` Lean declarations.
 
@@ -172,12 +172,13 @@ Catalogs 100% of `definition` (10), `remark` (11), and `problem` (17) environmen
 
 ---
 
-## 5. Part III: Atomic Inline Prose & Table Technical Claims (174 Claims)
+## 5. Part III: Atomic Inline Prose & Table Technical Claims (175 Claims)
 
-Catalogs every atomic mathematical claim made in explanatory prose, opening examples, displayed tables, and figure annotations across Preface, Glossary, Chapters 1–9, and Epilogue (maintaining strict 1-to-1 atomicity across all distinct proof obligations and preserving `thm:finset-infinity-residua` and `prose:ch7-adjoint-closure-conjecture`).
+Catalogs every atomic mathematical claim made in explanatory prose, opening examples, displayed tables, and figure annotations across Preface, Front-Matter Invitation, Glossary, Chapters 1–9, and Epilogue (maintaining strict 1-to-1 atomicity across all distinct proof obligations and preserving `thm:finset-infinity-residua` and `prose:ch7-adjoint-closure-conjecture`).
 
 | ID / Label | Type | Line | Claim Title | Axis | Foundational Grounding | Grounding Evidence / Location | Characterization Types |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
+| `prose:ch0-russells-socks-morita-gateway` | Inline Claim | ch00:49 | Front-Matter Gateway: Five-Axiom Russell's Socks Morita Summit, 31-Subset Separation, and $D_4$ Mod-$4$ Quotient-Free Non-Bi-Interpretability | Axis I | English language proof in monograph | Dual-founded: self-contained English proofs across Front-Matter Invitation `docs/ch00_invitation_russells_socks.tex` (Theorems I.1, I.8, I.11, I.13; Propositions I.3, I.5, I.12; Lemmas I.6, I.7, I.10; Remark I.9) citing [Russell19], [Simpson09], [Johnstone02], [MakkaiReyes77], [MacLane98], [Caramello18], [Hodges93], [BarrettHalvorson16], and [Tsementzis17], independently audited by finite-model and Z3 SMT verifiers in `scripts/russells_socks/` (`sieve.py`, `verify_summit.py`, `red_team_audit.py`, `verify_pack_checks.py`; distinct from the Lean 4 `HomotopyCRM` kernel) | Categorical Equivalence; Choice Calibration; Counterexample / Disproof |
 | `prose:ch0-elementary-section-obstructions` | Inline Claim | 279 | Algebraic and Topological Non-Splitting of $\mathbb{Z} \twoheadrightarrow \mathbb{Z}/2\mathbb{Z}$ and $\mathbb{R} \twoheadrightarrow S^1$ | Cross-Axis | English language proof in monograph | Preface (Lines 282–287): proves $q : \mathbb{Z} \twoheadrightarrow \mathbb{Z}/2\mathbb{Z}$ splits in $\mathbf{Set}$ ($s(0)=0, s(1)=1$) yet admits no abelian group homomorphism right inverse ($2 \cdot s(1) = s(0) = 0$ in torsion-free $\mathbb{Z}$), precipitating $0 \to 2\mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$; and proves $p : \mathbb{R} \twoheadrightarrow S^1$ splits on $[0,1)$ in $\mathbf{Set}$ yet admits no continuous section $S^1 \to \mathbb{R}$ in $\mathbf{Top}$, precipitating the winding number $1 \in \mathbb{Z} \cong \pi_1(S^1)$ | Choice Calibration; Cohomological / Spectral Obstruction; Counterexample / Disproof |
 | `prose:ch0-connes-foliation-and-linear-duals` | Inline Claim | 286 | Indiscrete Collapse of Irrational Torus Foliation $\mathbb{T}^2/\mathcal{F}_\theta$ and Basis-Dependent Single Dualization | Cross-Axis | External theorem | Dual-founded: Preface (Line 286) records dense-leaf indiscrete collapse of the naive quotient topology on $\mathbb{T}^2/\mathcal{F}_\theta$ per [Connes94] (Ch. II, motivation for noncommutative leaf-space $C^*$-algebras and tracial $\mathrm{II}_1$ factor $\mathcal{R}$ matched with $\mathcal{Q}_{E_0}$ at Ch. 4, Lines 1609 & 1683–1703), alongside linear-algebra folklore contrasting canonical $V \cong V^{**}$ with non-canonical choice-of-basis isomorphism $V \cong V^*$ for finite-dimensional vector spaces | Topological Separation; Categorical Equivalence |
 | `prose:ch1-classical-constructive-rm-baselines` | Inline Claim | 610 | Classical $\mathrm{RCA}_0$ "Big Five" Calibration and Constructive $\mathrm{BISH}$ Factorization ($\mathrm{WLEM}$, $\mathrm{LLPO}$, $\mathrm{CC}$, $\mathrm{DC}$) | Axis II | External theorem | Ch. 1 (\S1.1, Lines 610–614) and Glossary Table 3 (Lines 539–542): summarizes classical calibration over $\mathrm{RCA}_0$ into the linearly ordered "Big Five" ($\mathrm{RCA}_0, \mathrm{WKL}_0, \mathrm{ACA}_0, \mathrm{ATR}_0, \Pi^1_1\text{-}\mathrm{CA}_0$) per [Friedman75] (pp. 235–242) and [Simpson09], and constructive factorization over $\mathrm{BISH}$ into constructive cores plus $\mathrm{WLEM}$, $\mathrm{LLPO}$, $\mathrm{CC}$, or $\mathrm{DC}$ per [Bishop67] and [Ishihara06] (pp. 43–59) | Choice Calibration; Duality |
@@ -379,35 +380,35 @@ Every `tabularx` and `xltabular` table across the entire monograph (13/13) is ma
 
 ## 7. Summary Ledgers
 
-### 7.1 Overall Census Coverage (263 Entries Across All Technical Claims & Environments + 13 Tables)
+### 7.1 Overall Census Coverage (264 Entries Across All Technical Claims & Environments + 13 Tables)
 | Monograph Cohort | Environment / Scope | Count | Grounding Breakdown |
 | :--- | :--- | :---: | :--- |
 | **Part I: Formal Results** | `theorem` (29), `proposition` (15), `conjecture` (4), `principle` (2), `lemma` (1) | **51** | `External theorem`: 3 · `English language proof in monograph`: 41 · `Proved by Lean code`: 2 · `Unfounded`: 4 · `Folklore`: 1 |
 | **Part II: Definitions & Remarks** | `definition` (10), `remark` (11) | **21** | `Authorial framework definition`: 8 · `Standard definition (external)`: 2 · `External theorem` (remarks): 3 · `English language proof in monograph` (remarks): 8 · `Proved by Lean code` (remarks): 0 · `Unfounded` (remarks): 0 · `Folklore` (remarks): 0 |
 | **Part II: Open Problems** | `problem` (17, Horizons I–VIII) | **17** | `Open problem`: 17 |
-| **Part III: Atomic Inline Prose & Table Claims** | Preface, Glossary, Ch. 1–9 & Epilogue atomic assertions + §1.6 `thm:finset-infinity-residua` | **174** | See §7.2 exact distribution |
-| **Total Claim / Environment Rows** | Parts I + II + III | **263** | **100% of 89 body environments + 174 atomic prose/table claims** |
+| **Part III: Atomic Inline Prose & Table Claims** | Preface, Front-Matter Invitation, Glossary, Ch. 1–9 & Epilogue atomic assertions + §1.6 `thm:finset-infinity-residua` | **175** | See §7.2 exact distribution |
+| **Total Claim / Environment Rows** | Parts I + II + III | **264** | **100% of 89 body environments + 175 atomic prose/table claims** |
 | **Part IV: Table Coverage Matrix** | All `xltabular` + `tabularx` tables | **13** | 5 Glossary tables + 8 body summary/dictionary/audit tables |
 | **Lean Blueprint Declarations** | `blueprint/lean_decls` | **152 / 152 (100%)** | 118 unique across Part I (`26` across `2` strict `\leanok` theorems: `15` on `thm:slice-perfection-chirality`, `11` on `thm:directed-cubical-amalgamation`; `92` across `18` `\leanwitness` results with `0` shared declarations) · 24 across 5 Part II `\leanwitness` definitions/remarks (`6` on `def:comparison-triple`, `7` on `rem:guardrail-2`, `2` on `rem:leray-transgressive-cancellation`, `5` on `rem:pauli-z-parity`, `4` on `def:set-projection-fibration`) · 10 on Part III §1.6 `\leanwitness` `thm:finset-infinity-residua` (section label `sec:finset-infinity`, promoted to Blueprint node `thm:finset-infinity-residua`; all 152 unique declarations verified) |
 
-### 7.2 Distribution Across Canonical Result Categories (236 Result, Remark & Inline Claims)
-*(Encompasses all 51 Part I formal results, 11 Part II remarks, and 174 Part III inline prose/table claims = **236** evaluated mathematical assertions.)*
+### 7.2 Distribution Across Canonical Result Categories (237 Result, Remark & Inline Claims)
+*(Encompasses all 51 Part I formal results, 11 Part II remarks, and 175 Part III inline prose/table claims = **237** evaluated mathematical assertions.)*
 
 | Canonical Foundational Grounding Category | Part I | Part II (`remark`) | Part III (Inline / §1.6) | Total |
 | :--- | :---: | :---: | :---: | :---: |
 | **`External theorem`** | 3 | 3 | 94 | **100** |
-| **`English language proof in monograph`** | 41 | 8 | 37 | **86** |
+| **`English language proof in monograph`** | 41 | 8 | 38 | **87** |
 | **`Proved by Lean code`** | 2 | 0 | 16 | **18** |
 | **`Unfounded`** | 4 | 0 | 2 | **6** |
 | **`Folklore`** | 1 | 0 | 25 | **26** |
-| **Subtotal** | **51** | **11** | **174** | **236** |
+| **Subtotal** | **51** | **11** | **175** | **237** |
 
-*(Structural environments in Part II add 8 `Authorial framework definition`, 2 `Standard definition (external)`, and 17 `Open problem`, bringing the grand total cataloged across Parts I–III to **263 rows**.)*
+*(Structural environments in Part II add 8 `Authorial framework definition`, 2 `Standard definition (external)`, and 17 `Open problem`, bringing the grand total cataloged across Parts I–III to **264 rows**.)*
 
-### 7.3 Distribution Across Parts I–III by Foundational Coordinate Axis (263 Entries)
-| Foundational Coordinate Axis | Part I Count | Part II Count | Part III Count | Total (263) |
+### 7.3 Distribution Across Parts I–III by Foundational Coordinate Axis (264 Entries)
+| Foundational Coordinate Axis | Part I Count | Part II Count | Part III Count | Total (264) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Axis I (Choice / Splitting)** | 14 | 5 | 50 | **69** |
+| **Axis I (Choice / Splitting)** | 14 | 5 | 51 | **70** |
 | **Axis IV (Characteristic / $p$-Torsion / Geometry)** | 7 | 6 | 26 | **39** |
 | **Axis VI (Quotient-Image Descent / Replacement)** | 3 | 5 | 6 | **14** |
 | **Axis VII (Foundation vs. Anti-Foundation / Truncation)** | 3 | 2 | 5 | **10** |
@@ -415,4 +416,4 @@ Every `tabularx` and `xltabular` table across the entire monograph (13/13) is ma
 | **Axis III (Arithmetic Infinity / NNO)** | 1 | 0 | 15 | **16** |
 | **Cross-Axis / Metamathematical** | 6 | 10 | 16 | **32** |
 | **Axis V (Directional Invertibility / Higher Category Theory)** | 11 | 7 | 30 | **48** |
-| **Total** | **51** | **38** | **174** | **263** |
+| **Total** | **51** | **38** | **175** | **264** |

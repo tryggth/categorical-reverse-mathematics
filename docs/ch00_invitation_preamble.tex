@@ -1,0 +1,21 @@
+% Front-matter Gateway environments for Invitation: Russell's Socks, Two Ways
+\theoremstyle{crmplain}
+\newtheorem{invtheorem}{Theorem}
+\renewcommand{\theinvtheorem}{I.\arabic{invtheorem}}
+\providecommand{\theHinvtheorem}{inv.\arabic{invtheorem}}
+\newtheorem{invproposition}[invtheorem]{Proposition}
+\newtheorem{invlemma}[invtheorem]{Lemma}
+\theoremstyle{crmdef}
+\newtheorem{invdefinition}[invtheorem]{Definition}
+\surroundwithmdframed[style=crmleftbar]{invtheorem}
+\surroundwithmdframed[style=crmleftbar]{invproposition}
+\surroundwithmdframed[style=crmleftbar]{invlemma}
+\surroundwithmdframed[style=crmleftbar]{invdefinition}
+\theoremstyle{crmremark}
+\newtheorem{invremarkx}[invtheorem]{Remark}
+\newenvironment{invremark}[1][]{%
+  \ifstrempty{#1}{\begin{invremarkx}}{\begin{invremarkx}[#1]}%
+  \pushQED{\qed}\renewcommand{\qedsymbol}{\textcolor{CRMBlue}{$\diamond$}}%
+}{%
+  \popQED\end{invremarkx}%
+}

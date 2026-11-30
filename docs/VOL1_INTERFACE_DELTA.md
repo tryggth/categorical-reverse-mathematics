@@ -2,7 +2,7 @@
 
 **Baseline:** Tag `v2.2` (`60137a9`; synced on `main` at `b849be7`)  
 **Target:** Branch `remediate/v2.2.1-group-a` (Group A surgical remediation, Waves 1–3)  
-**Purpose:** Read-only Volume I contract audit for downstream Volume II (*Universes, Classes, and Higher Fixed Points*) dependencies.
+**Purpose:** Read-only Volume I contract audit for downstream Volume II dependencies.
 
 ## Invariants Guaranteed Across `v2.2` → `v2.2.1`
 - **Numbering Lock:** `0` added labels, `0` removed labels, and `0` environment/section display-number shifts across all `159` `\newlabel` entries in `docs/categorical_reverse_mathematics.aux` (Chapters 1–9).
@@ -43,7 +43,7 @@
 ---
 
 ## Downstream Volume II Audit Checklist
-Volume II (*Universes, Classes, and Higher Fixed Points*) citations to Volume I should verify compatibility with five tightened interfaces:
+Volume II citations to Volume I should verify compatibility with five tightened interfaces:
 1. **Base–Fiber Conservation (`prin:conservation`, `thm:conservation-law`):** Cite as an organizing heuristic realized formally by `thm:bdf-deformed`, `thm:deligne-deformed`, and `thm:quantitative-conservation` (never as a standalone meta-theorem asserting strict necessity without $\mathrm{BPI}$).
 2. **Choiceless Forcing vs. Maximum Principle (`thm:bdf-deformed`(c)):** Distinguish fixed-$\mathbb{B}$ $\mathbf{Sh}_M(\mathbb{B}) \models \mathrm{AC}$ (which enforces the Maximum Principle) from $M^{\mathbb{B}} \models \mathsf{ZFC}$ alone; only the existential statement $\exists \mathbb{B}$ is bi-implicational with $M \models \mathsf{SVC}$.
 3. **Class-Theory Trace Scoping (`ch07:79`, `thm:scale-invariance`(ii)):** Distinguish $\mathsf{ETR}_\omega$ ($\mathrm{Con}(\mathsf{ZFC})$ leak) from $T^* := \mathrm{Th}_{\mathcal{L}_\in}(\mathsf{NBG} + \mathsf{ETR}_{\mathrm{Ord}})$, and write $\mathsf{ETCS} - \mathrm{AC}$ when referencing the Choice-free well-pointed pinch $\mathbf{Set}_{\mathsf{ZF}}$.
