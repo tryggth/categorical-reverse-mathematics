@@ -2,7 +2,7 @@
 \theoremstyle{crmplain}
 \newtheorem{invtheorem}{Theorem}
 \renewcommand{\theinvtheorem}{I.\arabic{invtheorem}}
-\providecommand{\theHinvtheorem}{inv.\arabic{invtheorem}}
+\makeatletter\@ifundefined{theHinvtheorem}{\newcommand{\theHinvtheorem}{inv.\arabic{invtheorem}}}{\renewcommand{\theHinvtheorem}{inv.\arabic{invtheorem}}}\makeatother
 \newtheorem{invproposition}[invtheorem]{Proposition}
 \newtheorem{invlemma}[invtheorem]{Lemma}
 \theoremstyle{crmdef}
@@ -19,3 +19,4 @@
 }{%
   \popQED\end{invremarkx}%
 }
+\theoremstyle{crmplain}

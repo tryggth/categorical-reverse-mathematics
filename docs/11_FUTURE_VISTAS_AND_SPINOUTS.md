@@ -318,3 +318,13 @@ Following Chapter 1 (`def:doctrinal-philosophy`, `prop:anti-casuistry-schism`), 
    - **Q5 (Higher-$\mathcal{M}_k$ Absorbing Slice Dichotomies):** Extend `M1SliceLTT.m1_slice_lt_count` from the $2$-element monoid $\mathcal{M}_1$ to the full rank-$\omega$ absorbing monoid family $\mathcal{M}_k$ (`HomotopyCRM/StepProductPhantom.lean`), classifying non-localic slice Lawvere--Tierney topologies across $k \ge 2$.
    - **Q6 (Compactness Failure Without Finite-Degree Probes):** Classify transfinite descending chains and non-existent minimal Pareto bounds when infinitary cohomological or $(\infty, 1)$-postnikov probes drop Scott continuity.
    - **Q7 (Coherence of Four-Flow Coupling F1–F4):** Establish convergence and obstruction-invariance criteria coupling probe filtrations (F1), $\mathbf{LTT}(\mathcal{E})$ trajectories (F2), witness–closure iteration (F3), and Conversion spans (F4) across Volume II's $\mathrm{ProbeSuite.lean}$ formalization.
+
+---
+
+## 11. Spinout Engineering Specification: Interactive Web Reader & Countermodel MCQ Tutor (Spec 07)
+
+For the static web companion blueprint integrating the **264**-entry verified claim ledger (`docs/technical_claims_foundations.md`), the **61**-node concept prerequisite DAG (`docs/concept_graph.json`), the **152** Blueprint Lean 4 declarations, and the **Phase-1 Vertical Slice** anchored on the front-matter *Invitation: Russell's Socks, Two Ways* (using the companion `scripts/russells_socks/` finite-model profiles and $D_4$ mod-$4$ orbits) alongside Chapter 1, see:
+
+- [`docs/specs/07_INTERACTIVE_READER_AND_MCQ_TUTOR_SPEC.md`](specs/07_INTERACTIVE_READER_AND_MCQ_TUTOR_SPEC.md)
+
+All Spec 07 build artifacts are designed as zero-backend static bundles read-only on monograph LaTeX/Lean sources, validated against `verify_technical_claims.py --check` and `verify_curriculum.py`.

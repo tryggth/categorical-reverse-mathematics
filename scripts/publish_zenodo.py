@@ -78,7 +78,7 @@ def upload_to_bucket(bucket_url: str, pdf_path: pathlib.Path, token: str) -> dic
         raise RuntimeError(f"Zenodo upload HTTP {exc.code}: {detail}") from None
 
 
-def build_metadata(version: str = "2.2.1", license_id: str = "cc-by-4.0") -> dict:
+def build_metadata(version: str = "2.3", license_id: str = "cc-by-4.0") -> dict:
     return {
         "metadata": {
             "title": "Categorical Reverse Mathematics — Volume I: Obstructions, Residuums, and the Geometry of Necessity",
@@ -93,12 +93,13 @@ def build_metadata(version: str = "2.2.1", license_id: str = "cc-by-4.0") -> dic
             ],
             "description": (
                 "<p><strong>Categorical Reverse Mathematics — Volume I: Obstructions, Residuums, and the Geometry of Necessity</strong> "
-                "develops a structural, geometric theory of deductive strength inside the 2-category of categorical "
-                "doctrines. Evaluating Doctrinal Comparison Triples across Five Foundational Coordinate Axes "
-                "(Choice/Splitting, Constructive Logic, Arithmetic Infinity, Characteristic/<em>p</em>-Torsion, and "
-                "Directional Invertibility, extended in Chapter 7 along Axes VI–VII), the treatise establishes a "
-                "tri-modal residuum calculus backed by eleven kernel-verified Lean 4 / mathlib4 modules "
-                "(<code>HomotopyCRM</code>, 22,024 production lines, 152 blueprint declarations).</p>"
+                "opens with the self-contained five-axiom front-matter gateway <em>Invitation: Russell's Socks, Two Ways</em> "
+                "(audited via standalone Python/Z3 finite-model and equivariant obstruction verifiers) and develops a structural, "
+                "geometric theory of deductive strength inside the 2-category of categorical doctrines. Evaluating Doctrinal "
+                "Comparison Triples across Five Foundational Coordinate Axes (Choice/Splitting, Constructive Logic, Arithmetic "
+                "Infinity, Characteristic/<em>p</em>-Torsion, and Directional Invertibility, extended in Chapter 7 along Axes VI–VII), "
+                "the treatise establishes a tri-modal residuum calculus backed by eleven kernel-verified Lean 4 / mathlib4 modules "
+                "(<code>HomotopyCRM</code>, 22,024 production lines, 152 blueprint declarations), 264 audited claims, and 117 references.</p>"
             ),
             "access_right": "open",
             "license": license_id,
@@ -251,7 +252,7 @@ def main() -> int:
     ap.add_argument("--new-version", action="store_true", help="Publish a new version under existing Concept DOI")
     ap.add_argument("--sync-gh-secret", action="store_true", help="Store ZENODO_TOKEN in GitHub Actions secrets")
     ap.add_argument("--pdf", type=pathlib.Path, default=DEFAULT_PDF, help="Path to monograph PDF")
-    ap.add_argument("--version", default="1.0.0", help="Version tag for --new-version")
+    ap.add_argument("--version", default="2.3", help="Version tag for --new-version")
     args = ap.parse_args()
 
     token = load_token()
