@@ -1,0 +1,15 @@
+{
+  "name": "CRM Reader",
+  "short_name": "CRM Reader",
+  "description": "Interactive reader and countermodel MCQ tutor for Categorical Reverse Mathematics, Vol. I",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#1B365D",
+  "background_color": "#F8FAFC",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

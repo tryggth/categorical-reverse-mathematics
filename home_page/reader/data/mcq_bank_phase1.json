@@ -1,0 +1,2184 @@
+{
+  "schema_version": "1.0",
+  "bank_id": "mcq_bank_phase1",
+  "reader_version": "0.1.0-alpha",
+  "monograph_tag": "v2.3",
+  "rung_names": {
+    "1": "Type / Polarity Check",
+    "2": "Touchstone Elimination",
+    "3": "Load-Bearing Hypothesis / Heresy Probe"
+  },
+  "deck_count": 18,
+  "question_count": 54,
+  "distractor_count": 162,
+  "decks": [
+    {
+      "id": "D01",
+      "slug": "signatures-and-encodings",
+      "module": "invitation",
+      "title": "Signatures $\\Sigma_1$ vs. $\\Sigma_2$: sort-free vs. two-sorted encoding",
+      "target_id": "inv:def:T2",
+      "related_ids": [
+        "inv:def:T1",
+        "inv:prop:retract-trap"
+      ],
+      "touchstones": [
+        "LT_NAIVE",
+        "LT_M1",
+        "LT_U3Q",
+        "LT_ONE"
+      ],
+      "rungs": [
+        {
+          "id": "D01-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "In coherent logic, how is the classical axiom $\\forall x \\in X,\\ s(x) \\neq x$ of $T_1$ encoded?",
+          "correct": {
+            "id": "D01-R1-C",
+            "option_tex": "As the outer sequent $s(x) = x \\vdash_x \\bot$: negation moves out of the inner formula language into an entailment whose consequent is $\\bot$.",
+            "confirmation": "Coherent formulas use only $=, \\top, \\bot, \\wedge, \\vee, \\exists$, so $\\neq$ cannot occur inside a formula, and $s(x) = x \\vdash_x \\bot$ asserts absurdity whenever $s(x) = x$. Outer sequents absorb both $\\forall \\vec{x}$ and top-level implication, which makes $(\\mathrm{free})$ a legitimate coherent axiom."
+          },
+          "distractors": [
+            {
+              "id": "D01-R1-X1",
+              "option_tex": "As the sequent $\\top \\vdash_x \\neg(s(x) = x)$, since coherent formulas may use $\\neg$ as long as no $\\forall$ occurs.",
+              "misconception_tag": "negation-inside-coherent-formula",
+              "refuting_touchstone": "The fiber collapse $h = (!, \\mathrm{id}_{\\{*\\}}) : M_1^{\\mathrm{naive}} \\to N_1^{\\mathrm{naive}}$",
+              "two_sentence_diagnosis": "Coherent formulas exclude $\\neg$, $\\forall$ and $\\to$ precisely so that they are preserved forward along all $\\Sigma$-homomorphisms. The fiber collapse $h$ sends the distinct socks $0 \\neq 1$ to $0 = 0$, so a negated equation inside a formula would break that preservation."
+            },
+            {
+              "id": "D01-R1-X2",
+              "option_tex": "As the empty-context sequent $\\top \\vdash_{[]} \\exists x : X.\\, s(x) \\neq x$.",
+              "misconception_tag": "empty-context-vs-variable-context",
+              "refuting_touchstone": "The empty model $M_0 = (\\emptyset, !)$",
+              "two_sentence_diagnosis": "An empty-context existential asserts that some sock exists, which fails on $M_0 = (\\emptyset, !)$ even though $M_0$ vacuously satisfies $\\forall x,\\ s(x) \\neq x$. It also still places $\\neq$ inside a formula, which coherent logic forbids."
+            },
+            {
+              "id": "D01-R1-X3",
+              "option_tex": "It cannot be encoded coherently, so $T_1$ is really a classical first-order theory.",
+              "misconception_tag": "free-not-coherent",
+              "refuting_touchstone": "The fixed point $\\mathbf{1} = (\\{0\\}, [0])$ admitted by $A_1 \\setminus \\{\\mathrm{free}\\}$",
+              "two_sentence_diagnosis": "Axiom $(\\mathrm{free})$ is exactly the coherent sequent $s(x) = x \\vdash_x \\bot$, and Proposition I.5 shows it is irredundant because dropping it admits the fixed point $\\mathbf{1} = (\\{0\\}, [0])$. Both $T_1$ and $T_2$ are finitary coherent theories, which is what gives them classifying Grothendieck topoi."
+            }
+          ]
+        },
+        {
+          "id": "D01-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Why does the naive two-sorted signature $\\Sigma_{\\mathrm{naive}} = (X, Q;\\, p : X \\to Q)$ fail to axiomatize a single pair of socks coherently?",
+          "correct": {
+            "id": "D01-R2-C",
+            "option_tex": "The one-sock structure $N_1^{\\mathrm{naive}}$ is a retract of the two-sock fiber $M_1^{\\mathrm{naive}}$, so every coherent sequent valid in $M_1^{\\mathrm{naive}}$ is valid in $N_1^{\\mathrm{naive}}$.",
+            "confirmation": "The inclusion $i$ and the fiber collapse $h$ satisfy $h \\circ i = \\mathrm{id}$, and coherent formulas transport forward along $i$ and then along $h$. Hence no coherent theory over $\\Sigma_{\\mathrm{naive}}$ can admit $M_1^{\\mathrm{naive}}$ while excluding its one-sock retract (Proposition I.3(1))."
+          },
+          "distractors": [
+            {
+              "id": "D01-R2-X1",
+              "option_tex": "Because coherent logic cannot express that $p$ is surjective.",
+              "misconception_tag": "surjectivity-inexpressible",
+              "refuting_touchstone": "The surjectivity sequent $\\top \\vdash_q \\exists x : X.\\, p(x) = q$ of Lemma I.10",
+              "two_sentence_diagnosis": "Surjectivity is coherent: $\\top \\vdash_q \\exists x : X.\\, p(x) = q$ is even derived in $T_2$ by conjunction elimination from $\\mathrm{inv\\_cover}$. The real obstruction is that the one-sock retract $N_1^{\\mathrm{naive}}$ satisfies every coherent sequent that $M_1^{\\mathrm{naive}}$ does, surjectivity included."
+            },
+            {
+              "id": "D01-R2-X2",
+              "option_tex": "Because $\\Sigma_{\\mathrm{naive}}$-homomorphisms are too few: they cannot swap the two socks.",
+              "misconception_tag": "endomorphism-count-polarity",
+              "refuting_touchstone": "$|\\mathrm{End}_{\\Sigma_{\\mathrm{naive}}}(M_1^{\\mathrm{naive}})| = 4$",
+              "two_sentence_diagnosis": "The polarity is reversed: every set map $\\{0,1\\} \\to \\{0,1\\}$ over $\\mathrm{id}_{\\{*\\}}$ is a homomorphism, giving $2^2 = 4$ endomorphisms including both constant maps. The single-pair $T_1$-model $M_1$ has exactly $2$ endomorphisms, so the naive signature has too many morphisms, not too few."
+            },
+            {
+              "id": "D01-R2-X3",
+              "option_tex": "It fails only coherently: classical axioms with $\\neq$ forcing fibers of size exactly $2$ yield a category equivalent to $\\mathrm{Mod}_{T_1}(\\mathbf{Set})$.",
+              "misconception_tag": "classical-repair-suffices",
+              "refuting_touchstone": "The constant endomorphism $x \\mapsto 0$ of $M_1^{\\mathrm{naive}}$",
+              "two_sentence_diagnosis": "Even with fiber cardinality forced to be $2$, the constant maps $x \\mapsto 0$ and $x \\mapsto 1$ remain $\\Sigma_{\\mathrm{naive}}$-endomorphisms, so $|\\mathrm{End}(M_1^{\\mathrm{naive}})| = 4$. No $T_1$-model has exactly four endomorphisms, since finite ones have $(2k)^k \\in \\{1, 2, 16, 216, \\dots\\}$ and infinite ones have infinitely many."
+            }
+          ]
+        },
+        {
+          "id": "D01-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "Which feature of $T_2$ is load-bearing in escaping the naive bundle trap?",
+          "correct": {
+            "id": "D01-R3-C",
+            "option_tex": "The mate map $s : X \\to X$ in $\\Sigma_2$, constrained by $\\mathrm{inv\\_cover}$, $\\mathrm{free}$ and $\\mathrm{fiber\\_le\\_2}$, so homomorphisms must commute with $s$ and cannot collapse mated socks.",
+            "confirmation": "A homomorphism $f$ with $f(0) = f(1) = e$ would give $s(e) = s(f(0)) = f(s(0)) = f(1) = e$, violating $\\mathrm{free}$ in the target. This fiberwise witness is exactly what Proposition I.3 says any coherent bundle presentation must retain."
+          },
+          "distractors": [
+            {
+              "id": "D01-R3-X1",
+              "option_tex": "Global fiber preservation $p(s(y)) = p(y)$, which must be assumed as an axiom of $T_2$.",
+              "misconception_tag": "global-axioms-assumed",
+              "refuting_touchstone": "Lemma I.10 (constructive summit deduction)",
+              "two_sentence_diagnosis": "Neither global involution nor global fiber preservation is an axiom of $T_2$; both are derived intuitionistically in Lemma I.10 from the three local axioms. Treating them as primitive misidentifies what carries the load and hides the emergent involution at the summit."
+            },
+            {
+              "id": "D01-R3-X2",
+              "option_tex": "Nothing beyond $\\mathrm{inv\\_cover}$ and $\\mathrm{free}$: the axiom $\\mathrm{fiber\\_le\\_2}$ is redundant.",
+              "misconception_tag": "fiber-bound-redundant",
+              "refuting_touchstone": "$U_3^Q = (\\{0,1,2\\}, \\{0\\}, [0,0,0], [1,0,1])$",
+              "two_sentence_diagnosis": "$U_3^Q$ satisfies $\\mathrm{inv\\_cover}$ (via $0 \\leftrightarrow 1$ over $q = 0$) and $\\mathrm{free}$, yet places three socks over one pair, so dropping $\\mathrm{fiber\\_le\\_2}$ strictly enlarges the finite models. Proposition I.5 certifies that all five axioms are irredundant."
+            },
+            {
+              "id": "D01-R3-X3",
+              "option_tex": "Requiring every sort to be inhabited, which removes the one-sock retract.",
+              "misconception_tag": "inhabitedness-repairs-trap",
+              "refuting_touchstone": "$N_1^{\\mathrm{naive}} = (\\{0\\}, \\{*\\}, !)$",
+              "two_sentence_diagnosis": "The one-sock retract $N_1^{\\mathrm{naive}}$ has both sorts inhabited, so adjoining inhabitedness cannot exclude it. Inhabitedness only cuts out the open subtopos $\\mathcal{E}_{\\mathrm{inh}}$ omitting empty models such as $M_0$ (Remark I.9)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "slug": "thirty-one-separations",
+      "module": "invitation",
+      "title": "The $31/31$ proper-subset separations and why partial theories diverge",
+      "target_id": "inv:thm:thirty-one-misses",
+      "related_ids": [
+        "inv:lem:five-sieves",
+        "inv:tab:matrix",
+        "inv:tab:profiles",
+        "inv:lem:coproducts-connected",
+        "inv:rem:inhabited"
+      ],
+      "touchstones": [
+        "LT_O",
+        "LT_R",
+        "LT_W2",
+        "LT_H",
+        "LT_EQ",
+        "LT_C3"
+      ],
+      "rungs": [
+        {
+          "id": "D02-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "What kind of evidence does Theorem I.8 use to show $\\mathcal{B}(\\Sigma_1, S_1) \\not\\simeq \\mathcal{B}(\\Sigma_2, S_2)$ for each of the $31$ proper pairs?",
+          "correct": {
+            "id": "D02-R1-C",
+            "option_tex": "A global categorical invariant of $\\mathrm{Mod}_{(\\Sigma_i, S_i)}(\\mathbf{Set})$, such as $\\mathsf{has\\_term}$ or $\\mathsf{subterm}$, that takes different values on the two model categories.",
+            "confirmation": "Each separator is preserved by every equivalence of categories, so a mismatch rules out $\\mathrm{Mod}_{(\\Sigma_1, S_1)}(\\mathbf{Set}) \\simeq \\mathrm{Mod}_{(\\Sigma_2, S_2)}(\\mathbf{Set})$ and hence Morita equivalence. The values come from Table I.1 and the separator for each cell from Table I.2."
+          },
+          "distractors": [
+            {
+              "id": "D02-R1-X1",
+              "option_tex": "Counting isomorphism classes of models of a fixed carrier size $n$ in each theory.",
+              "misconception_tag": "fixed-carrier-count",
+              "refuting_touchstone": "The two-pair summit model: $|X| = 4$ in $\\Sigma_1$ vs. $|X| + |Q| = 6$ in $\\Sigma_2$",
+              "two_sentence_diagnosis": "Carrier size is not a categorical invariant: even at the summit, where the model categories are equivalent, the two-pair model has $4$ elements in $\\Sigma_1$ but $6$ in $\\Sigma_2$. Separators must be properties preserved by every equivalence, not counts tied to a presentation."
+            },
+            {
+              "id": "D02-R1-X2",
+              "option_tex": "Exhibiting an axiom of $S_1$ that is not provable from $S_2$.",
+              "misconception_tag": "syntactic-nonprovability",
+              "refuting_touchstone": "The summit pair $(A_1, A_2)$ with $\\mathcal{B}(T_1) \\simeq \\mathcal{B}(T_2)$",
+              "two_sentence_diagnosis": "Axioms in different signatures cannot be compared by provability, and at the summit $T_1$ and $T_2$ share no axiom verbatim yet are Morita-equivalent. Non-provability across signatures says nothing about classifying topoi."
+            },
+            {
+              "id": "D02-R1-X3",
+              "option_tex": "Showing that the two subtheories have different numbers of axioms, $|S_1| \\neq |S_2|$.",
+              "misconception_tag": "axiom-count-strength",
+              "refuting_touchstone": "$|A_1| = 2 \\neq 3 = |A_2|$ yet $\\mathcal{B}(T_1) \\simeq \\mathcal{B}(T_2)$",
+              "two_sentence_diagnosis": "The summit theories have $2$ and $3$ axioms yet classify the same topos, so axiom counts are not invariants. Conversely, the cell $(\\emptyset, \\emptyset)$ has equal axiom counts and is still separated by $\\mathsf{subterm}$ ($2/3$)."
+            }
+          ]
+        },
+        {
+          "id": "D02-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Which invariant separates the cell $(S_1, S_2) = (\\{\\mathrm{free}\\}, \\{\\mathrm{ic}, \\mathrm{free}\\})$, and with what values?",
+          "correct": {
+            "id": "D02-R2-C",
+            "option_tex": "$\\mathsf{end\\_rigid}$: $1$ End-rigid class over $\\Sigma_1$ versus $\\infty$ over $\\Sigma_2$.",
+            "confirmation": "With $\\mathrm{free}$, the only End-rigid $\\Sigma_1$-model is the strict initial object $I$, since $\\{\\mathrm{id}_X, s\\} \\subseteq \\mathrm{End}(X, s)$ forces $s = \\mathrm{id}_X$. Over $\\{\\mathrm{ic}, \\mathrm{free}\\}$ the models $R_\\ell$ ($\\ell$ an odd prime) are pairwise non-isomorphic with $|\\mathrm{End}(R_\\ell)| = 1$."
+          },
+          "distractors": [
+            {
+              "id": "D02-R2-X1",
+              "option_tex": "$\\mathsf{has\\_term}$: $\\Sigma_1$ has a terminal object but $\\Sigma_2$ does not.",
+              "misconception_tag": "wrong-separator-term",
+              "refuting_touchstone": "The single-pair model $P_1$ with swap $\\tau$",
+              "two_sentence_diagnosis": "Both subtheories contain $\\mathrm{free}$, and then $f = f \\circ \\tau$ on $P_1$ forces any would-be terminal object to have a fixed point, so $\\mathsf{has\\_term} = \\mathrm{F}$ on both sides. A shared value cannot separate the cell."
+            },
+            {
+              "id": "D02-R2-X2",
+              "option_tex": "$\\mathsf{subterm}$: $1$ versus $2$ subterminal classes.",
+              "misconception_tag": "wrong-separator-subterm",
+              "refuting_touchstone": "$E_Q = (\\emptyset, \\{0\\}, !, !)$, excluded by $\\mathrm{inv\\_cover}$",
+              "two_sentence_diagnosis": "With $\\mathrm{inv\\_cover}$ present the empty-fiber pair $E_Q$ is no longer a model, and with $\\mathrm{free}$ the subterminal $\\mathbf{1}$ is excluded, leaving only $I$ on both sides. The value $1/2$ belongs to cells such as $(\\{\\mathrm{free}\\}, \\{\\mathrm{free}\\})$, where $E_Q$ survives."
+            },
+            {
+              "id": "D02-R2-X3",
+              "option_tex": "$\\mathsf{hom\\_orthog}$: $\\mathrm{F}$ versus $\\mathrm{T}$.",
+              "misconception_tag": "wrong-separator-orthog",
+              "refuting_touchstone": "$C_2$ vs. $C_3$ under the cycle-period rule $\\mathrm{Hom}(C_m, C_n) \\neq \\emptyset \\iff n \\mid m$",
+              "two_sentence_diagnosis": "In $(\\Sigma_1, \\{\\mathrm{free}\\})$ the cycles $C_2$ and $C_3$ are connected with no maps either way, so $\\mathsf{hom\\_orthog} = \\mathrm{T}$, and $H_5$ vs. $H_7$ give $\\mathrm{T}$ over $\\{\\mathrm{ic}, \\mathrm{free}\\}$ too. Both sides read $\\mathrm{T}$, so this invariant cannot separate the cell."
+            }
+          ]
+        },
+        {
+          "id": "D02-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "Remark I.9 adjoins sort-inhabitedness. What survives, and which hypothesis was load-bearing for the original $\\mathsf{subterm}$ separators?",
+          "correct": {
+            "id": "D02-R3-C",
+            "option_tex": "The eight $\\mathsf{subterm}$ cells collapse because they relied on the empty-carrier objects $I$ and $E_Q$, but $O_{2r+1,r+1}$ rescues all eight via $\\mathsf{end\\_rigid}$, so all $31$ separations survive.",
+            "confirmation": "Under inhabitedness the subterminal counts become $1/1$ or $0/0$, so permitting empty carriers was load-bearing for $\\mathsf{subterm}$. The inhabited models $O_{2r+1,r+1}$ give infinitely many End-rigid classes over $\\Sigma_2$ against $1$ or $0$ over $\\Sigma_1$."
+          },
+          "distractors": [
+            {
+              "id": "D02-R3-X1",
+              "option_tex": "All $31$ separations collapse, since every separator secretly depended on the empty model.",
+              "misconception_tag": "all-separators-need-empty",
+              "refuting_touchstone": "$P_1$ and the $\\mathsf{has\\_term}$ argument (inhabited witnesses)",
+              "two_sentence_diagnosis": "Only the eight $\\mathsf{subterm}$ cells depended on $I$ and $E_Q$; the other $23$ keep their separators, such as $\\mathsf{has\\_term}$, which is decided by $\\mathrm{free}$ and the swap on $P_1$. Remark I.9 explicitly preserves the full $31/31$ count."
+            },
+            {
+              "id": "D02-R3-X2",
+              "option_tex": "Inhabitedness merges the ridges below the summit, creating a Morita equivalence at $(\\{\\mathrm{inv}\\}, \\{\\mathrm{ic}, \\mathrm{fib}_2\\})$.",
+              "misconception_tag": "inhabitedness-creates-equivalence",
+              "refuting_touchstone": "$W_2 = (\\{0,1\\}, \\{0\\}, [0,0], [0,0])$",
+              "two_sentence_diagnosis": "That cell is separated by $\\mathsf{indec\\_noninv}$ ($\\mathrm{F}/\\mathrm{T}$), witnessed by the inhabited connected model $W_2$ whose constant endomorphism is not invertible. Inhabitedness removes no inhabited witness, so the separation stands."
+            },
+            {
+              "id": "D02-R3-X3",
+              "option_tex": "The $\\mathsf{subterm}$ cells survive unchanged, because subterminal counting never involves empty carriers.",
+              "misconception_tag": "subterm-carrier-blind",
+              "refuting_touchstone": "The subterminals $I$ and $E_Q = (\\emptyset, \\{0\\}, !, !)$",
+              "two_sentence_diagnosis": "The subterminal classes counted in Table I.1 are exactly $I$, $\\mathbf{1}$ and $E_Q$, and two of them have empty carriers. Removing them collapses the counts to $1/1$ or $0/0$, which is why these cells need the $\\mathsf{end\\_rigid}$ rescue."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "slug": "coherent-deduction-ridge",
+      "module": "invitation",
+      "title": "Coherent deduction and the Syntactic Ridge comparison",
+      "target_id": "inv:lem:coherent-deduction",
+      "related_ids": [
+        "inv:prop:explicit-bi-interp",
+        "inv:thm:summit-morita"
+      ],
+      "touchstones": [
+        "LT_U3Q",
+        "LT_ONE",
+        "LT_N2",
+        "LT_M0"
+      ],
+      "rungs": [
+        {
+          "id": "D03-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "What is the logical status of the global involution $\\top \\vdash_y s(s(y)) = y$ in $T_2$?",
+          "correct": {
+            "id": "D03-R1-C",
+            "option_tex": "It is a theorem of $T_2$, derived in intuitionistic coherent deduction from $\\mathrm{inv\\_cover}$, $\\mathrm{free}$ and $\\mathrm{fiber\\_le\\_2}$ without classical logic or Choice.",
+            "confirmation": "Substituting $q := p(y)$ into $\\mathrm{inv\\_cover}$ yields a witness $x$ with $p(x) = p(s(x)) = p(y)$ and $s(s(x)) = x$; then $\\mathrm{fiber\\_le\\_2}$ on $(y, x, s(x))$ plus $\\mathrm{free}$ leaves $y = x \\vee y = s(x)$, and both branches give $s(s(y)) = y$. Disjunction and existential elimination are constructive, so the involution emerges at the summit."
+          },
+          "distractors": [
+            {
+              "id": "D03-R1-X1",
+              "option_tex": "It is one of the axioms of $T_2$.",
+              "misconception_tag": "involution-is-axiom",
+              "refuting_touchstone": "$A_2 = \\{\\mathrm{inv\\_cover}, \\mathrm{free}, \\mathrm{fiber\\_le\\_2}\\}$",
+              "two_sentence_diagnosis": "The three axioms of $T_2$ are local, and $\\mathrm{inv\\_cover}$ only asks for one involutive witness per pair. Global involution is derived in Lemma I.10, which is the whole point of the Emergent Involution section."
+            },
+            {
+              "id": "D03-R1-X2",
+              "option_tex": "It holds classically in every $\\mathbf{Set}$-model of $T_2$ but is not intuitionistically derivable.",
+              "misconception_tag": "needs-lem",
+              "refuting_touchstone": "The generic model of $T_2$ in $\\mathcal{E}$ (Lemma I.10 holds in every coherent category)",
+              "two_sentence_diagnosis": "The derivation uses only $\\wedge$, $\\vee$, $\\exists$-elimination and the three axioms, all valid intuitionistically. That is why it holds in every Barr-exact coherent category and not just in $\\mathbf{Set}$."
+            },
+            {
+              "id": "D03-R1-X3",
+              "option_tex": "It fails in some $T_2$-models, which is why $\\mathrm{fiber\\_le\\_2}$ had to be added.",
+              "misconception_tag": "involution-fails-in-T2",
+              "refuting_touchstone": "$U_3^Q$, with $s(s(2)) = s(1) = 0 \\neq 2$",
+              "two_sentence_diagnosis": "$U_3^Q$ does break global involution, but it violates $\\mathrm{fiber\\_le\\_2}$ and so is not a $T_2$-model. Inside $T_2$ the three axioms together prove the involution for every sock."
+            }
+          ]
+        },
+        {
+          "id": "D03-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "In Lemma I.10, which step eliminates the disjunct $x = s(x)$ from $y = x \\vee y = s(x) \\vee x = s(x)$?",
+          "correct": {
+            "id": "D03-R2-C",
+            "option_tex": "Axiom $\\mathrm{free}$, $s(x) = x \\vdash_x \\bot$, which turns that disjunct into $\\bot$.",
+            "confirmation": "Applying $\\mathrm{fiber\\_le\\_2}$ to $(y, x, s(x))$ yields three disjuncts, and $\\mathrm{free}$ derives $\\bot$ from $x = s(x)$. Without $\\mathrm{free}$, the fixed point $\\mathbf{1} = (\\{0\\}, \\{0\\}, [0], [0])$ satisfies the other two axioms."
+          },
+          "distractors": [
+            {
+              "id": "D03-R2-X1",
+              "option_tex": "Axiom $\\mathrm{inv\\_cover}$, because the witness satisfies $s(s(x)) = x$.",
+              "misconception_tag": "wrong-axiom-ic",
+              "refuting_touchstone": "$\\mathbf{1} = (\\{0\\}, \\{0\\}, [0], [0])$, where $x = 0$ is involutive and fixed",
+              "two_sentence_diagnosis": "An involutive witness may still be a fixed point: in $\\mathbf{1}$, $x = 0$ satisfies both $s(s(x)) = x$ and $x = s(x)$. Only $\\mathrm{free}$ rules out the third disjunct."
+            },
+            {
+              "id": "D03-R2-X2",
+              "option_tex": "Axiom $\\mathrm{fiber\\_le\\_2}$, applied a second time to $(x, x, s(x))$.",
+              "misconception_tag": "wrong-axiom-fib",
+              "refuting_touchstone": "The trivial instance $x = x$ of $\\mathrm{fiber\\_le\\_2}$",
+              "two_sentence_diagnosis": "Instantiating $\\mathrm{fiber\\_le\\_2}$ at $(x, x, s(x))$ yields the trivially true disjunct $x = x$ and carries no information. $\\mathrm{fiber\\_le\\_2}$ bounds fiber size but cannot exclude fixed points; $\\mathrm{free}$ does."
+            },
+            {
+              "id": "D03-R2-X3",
+              "option_tex": "The Law of Excluded Middle applied to $x = s(x)$.",
+              "misconception_tag": "lem-step",
+              "refuting_touchstone": "Validity of Lemma I.10 in every Barr-exact coherent category (Theorem I.11)",
+              "two_sentence_diagnosis": "Excluded middle is neither available nor needed: $\\mathrm{free}$ derives $\\bot$ from $x = s(x)$, and $\\bot$-elimination discharges that branch constructively. The deduction therefore holds in every coherent category, not only in Boolean ones."
+            }
+          ]
+        },
+        {
+          "id": "D03-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "What does the bi-interpretation of Proposition I.12 actually need on the $T_1$ side?",
+          "correct": {
+            "id": "D03-R3-C",
+            "option_tex": "A single definable quotient sort $X/E$ for $E(x, x') :\\equiv (x = x' \\vee s(x) = x')$, whose equivalence-relation properties follow from $\\mathrm{inv}$.",
+            "confirmation": "$I$ sends $Q \\mapsto X/E$ and $p \\mapsto \\pi_E$, and symmetry and transitivity of $E$ use $s(s(x)) = x$. Theorem I.13 shows the quotient is load-bearing: no quotient-free object of $\\mathcal{C}_{T_1}$ or $\\mathcal{C}_{T_1}^+$ realizes $Q$."
+          },
+          "distractors": [
+            {
+              "id": "D03-R3-X1",
+              "option_tex": "Nothing beyond $\\mathcal{C}_{T_1}$: the reduct $J$ alone is already a bi-interpretation.",
+              "misconception_tag": "reduct-is-bi-interpretation",
+              "refuting_touchstone": "The $D_4$ mod-$4$ orbit bound on $N_2$",
+              "two_sentence_diagnosis": "$J$ forgets $(Q, p)$, but an inverse needs an object realizing $Q$ in $T_1$, and $D_4$-orbit sizes $\\{4, 8\\}$ forbid any $T_1$-formula with exactly $2$ solutions in $M_2$. A quotient sort is unavoidable."
+            },
+            {
+              "id": "D03-R3-X2",
+              "option_tex": "Classical first-order logic with $\\neq$, so that $Q$ can be carved out as a subset of $X$.",
+              "misconception_tag": "classical-defines-Q",
+              "refuting_touchstone": "$(\\mathcal{C}_{T_1}^{\\mathrm{FOL}})^+$ and the $D_4$-action on $\\{0,1,2,3\\}^n$",
+              "two_sentence_diagnosis": "Theorem I.13 also rules out classical first-order syntactic categories: every classical formula in $n \\ge 1$ variables defines a $D_4$-invariant subset of size divisible by $4$. The quotient, not classical logic, is what realizes $Q$."
+            },
+            {
+              "id": "D03-R3-X3",
+              "option_tex": "Inhabited sorts, since the quotient $X/E$ is ill-defined on empty carriers.",
+              "misconception_tag": "quotient-needs-inhabited",
+              "refuting_touchstone": "$M_0 = (\\emptyset, !)$ with $X/E = \\emptyset$",
+              "two_sentence_diagnosis": "Proposition I.12 holds with empty carriers permitted, because $X = \\emptyset \\iff Q = \\emptyset \\iff X/E = \\emptyset$. Inhabitedness is optional and enters only for the classical comparison with Barrett–Halvorson."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "slug": "morita-summit-vs-residua",
+      "module": "invitation",
+      "title": "Morita summit $\\mathcal{E}(T_1) \\simeq \\mathcal{E}(T_2)$ vs. unequal-strength CRM residua",
+      "target_id": "inv:thm:summit-morita",
+      "related_ids": [
+        "inv:sec:crm",
+        "def:residuum",
+        "prose:ch1-residuum-pseudocomplement-morita"
+      ],
+      "touchstones": [
+        "LT_M1",
+        "LT_N2",
+        "BL_BZ2",
+        "LT_M0"
+      ],
+      "rungs": [
+        {
+          "id": "D04-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "What does Theorem I.11 establish about $T_1$ and $T_2$?",
+          "correct": {
+            "id": "D04-R1-C",
+            "option_tex": "Forgetting $(Q, p)$ gives an equivalence $\\mathrm{Mod}_{T_2}(\\mathcal{F}) \\simeq \\mathrm{Mod}_{T_1}(\\mathcal{F})$ natural over every Barr-exact coherent $\\mathcal{F}$, so $\\mathcal{P}(T_1) \\simeq \\mathcal{P}(T_2)$ and $\\mathcal{E} := \\mathcal{B}(T_1) \\simeq \\mathcal{B}(T_2)$.",
+            "confirmation": "Full faithfulness uses that $p$ is a regular epimorphism with kernel pair $\\Delta_X \\vee \\Gamma_s$, and essential surjectivity uses Barr-exactness to form $X/E_X$. Naturality in coherent functors upgrades the equivalence to pretopos completions and classifying topoi."
+          },
+          "distractors": [
+            {
+              "id": "D04-R1-X1",
+              "option_tex": "That $\\mathcal{C}_{T_1} \\simeq \\mathcal{C}_{T_2}$: the coherent syntactic categories agree.",
+              "misconception_tag": "summit-implies-syntactic",
+              "refuting_touchstone": "$N_2$ with $\\mathrm{Aut}_{T_2}(N_2) \\cong D_4$",
+              "two_sentence_diagnosis": "Theorem I.13 proves $\\mathcal{C}_{T_1} \\not\\simeq \\mathcal{C}_{T_2}$ using $D_4$-orbit sizes on $N_2$. Morita equivalence lives at the level of $\\mathcal{P}(T_i)$ and $\\mathcal{B}(T_i)$, where quotients have been adjoined."
+            },
+            {
+              "id": "D04-R1-X2",
+              "option_tex": "That $T_1$ is strictly stronger than $T_2$, so the summit itself measures a residuum.",
+              "misconception_tag": "summit-is-residuum",
+              "refuting_touchstone": "The equivalence $U_{\\mathcal{F}}$ for every Barr-exact $\\mathcal{F}$",
+              "two_sentence_diagnosis": "An equivalence of model categories in every Barr-exact $\\mathcal{F}$ means neither theory is stronger; they are two presentations of one topos. CRM residua instead compare doctrines $\\mathcal{D}_0 \\supsetneq \\mathcal{D}_1$ of genuinely unequal strength."
+            },
+            {
+              "id": "D04-R1-X3",
+              "option_tex": "That $\\mathcal{E} \\simeq \\mathbf{Set}$, because both theories have essentially one model.",
+              "misconception_tag": "summit-degenerate",
+              "refuting_touchstone": "$M_k$ with $|\\mathrm{Aut}_{T_1}(M_k)| = 2^k k!$",
+              "two_sentence_diagnosis": "The models $M_k$ ($k \\ge 0$) are pairwise non-isomorphic points of $\\mathcal{E}$, so $\\mathcal{E} \\not\\simeq \\mathbf{Set}$ and $\\mathcal{E} \\not\\simeq \\mathbf{1}_{\\mathrm{top}}$. The summit is a non-degenerate classifying topos."
+            }
+          ]
+        },
+        {
+          "id": "D04-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Chapter 1 contrasts CRM with Caramello's toposes-as-bridges. Which situation is a genuine CRM residuum rather than a Morita bridge?",
+          "correct": {
+            "id": "D04-R2-C",
+            "option_tex": "Comparing $\\mathcal{D}_0 = \\mathbf{Mod}(\\mathrm{IAC})$ with $\\mathcal{D}_1 = \\mathbf{Mod}(\\mathrm{AC})$, where $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}} \\in \\mathcal{D}_0 \\setminus \\mathcal{D}_1$ witnesses unequal strength.",
+            "confirmation": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ validates $\\mathrm{IAC}$ while $\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$ refutes external $\\mathrm{AC}$, so the inclusion is strict and a residuum such as external projectivity of $1$ measures the gap. Morita bridges instead transfer properties between presentations of a single topos."
+          },
+          "distractors": [
+            {
+              "id": "D04-R2-X1",
+              "option_tex": "Transferring properties between $T_1$ and $T_2$ through $\\mathcal{E} = \\mathcal{B}(T_1) \\simeq \\mathcal{B}(T_2)$.",
+              "misconception_tag": "morita-as-residuum",
+              "refuting_touchstone": "The summit $\\mathcal{E}$ of Theorem I.11",
+              "two_sentence_diagnosis": "This is exactly Caramello's bridge methodology: two theories, one classifying topos, alternative sites. A CRM residuum requires doctrines of strictly unequal strength, not two presentations of the same invariant."
+            },
+            {
+              "id": "D04-R2-X2",
+              "option_tex": "Comparing $\\mathcal{B}(\\Sigma_1, \\emptyset)$ with $\\mathcal{B}(\\Sigma_2, \\emptyset)$, since they are inequivalent.",
+              "misconception_tag": "inequivalent-means-residuum",
+              "refuting_touchstone": "The $(\\emptyset, \\emptyset)$ cell, separated by $\\mathsf{subterm}$ $2/3$",
+              "two_sentence_diagnosis": "Two unrelated inequivalent topoi do not form a comparison triple: there is no nested $\\mathcal{D}_0 \\supseteq \\mathcal{D}_1$ and no $\\kappa$ that becomes an equivalence on $\\mathcal{D}_1$. The $31$ misses show that subset pairing fails, not that each miss is a residuum."
+            },
+            {
+              "id": "D04-R2-X3",
+              "option_tex": "Taking the Assertoric Closure $T = (\\mathbf{Topos} \\setminus \\mathbf{Mod}(\\mathrm{IAC})) \\cup \\mathbf{Mod}(\\mathrm{AC})$ itself as the residuum.",
+              "misconception_tag": "assertoric-closure-as-residuum",
+              "refuting_touchstone": "The four-topos suite, where $\\mathrm{Res}_{\\mathcal{P}}^{\\min}$ is the pair $\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}\\}), \\mathrm{Ext}(\\{\\mathrm{Localic}\\})$",
+              "two_sentence_diagnosis": "$T$ is the Assertoric Closure bound, generally non-admissible (Dogma), and it carries zero structural insight. Admissible residua are probe-closed extents inside $T$, which in the four-topos suite form the Pareto pair $\\{\\mathrm{Proj}_{\\mathrm{sub}}, \\mathrm{Localic}\\}$."
+            }
+          ]
+        },
+        {
+          "id": "D04-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "Around the summit $\\mathcal{E}$, where do the unequal-strength residua of the Invitation's miniature live?",
+          "correct": {
+            "id": "D04-R3-C",
+            "option_tex": "In the Lawvere–Tierney subtopos lattice $\\mathbf{LTT}(\\mathcal{E})$, e.g. the open subtopos $\\mathcal{E}_{\\mathrm{inh}}$ and the single-pair subtopos $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\simeq \\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$.",
+            "confirmation": "Adjoining inhabitedness cuts out $\\mathcal{E}_{\\mathrm{inh}} \\subsetneq \\mathcal{E}$, and collapsing $\\mathbf{Q}$ to one pair cuts out $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z})$, where Modes (i)–(iii) become hand-computable. These subtopoi classify genuinely stronger theories than $T_1$, unlike the Morita-equivalent $T_2$."
+          },
+          "distractors": [
+            {
+              "id": "D04-R3-X1",
+              "option_tex": "Among the $31$ proper-subset classifying topoi $\\mathcal{B}(\\Sigma_i, S_i)$.",
+              "misconception_tag": "residua-in-subset-lattice",
+              "refuting_touchstone": "Theorem I.8: zero shared intermediate classifying topoi",
+              "two_sentence_diagnosis": "The proper-subset theories are weaker theories in separate signatures, and Theorem I.8 shows they share no intermediate classifying topoi. Residua around $\\mathcal{E}$ are measured by quotient theories, i.e. subtopoi of $\\mathcal{E}$, not by subset pairing."
+            },
+            {
+              "id": "D04-R3-X2",
+              "option_tex": "In the difference between $\\mathcal{C}_{T_1}$ and $\\mathcal{C}_{T_2}$.",
+              "misconception_tag": "syntactic-gap-is-strength-gap",
+              "refuting_touchstone": "$\\mathcal{P}(T_1) \\simeq \\mathcal{P}(T_2)$",
+              "two_sentence_diagnosis": "The syntactic gap is a Mode (ii) quotient phantom along the completion spine, not a difference in strength, since both theories have the same models in every pretopos. A strength gap appears only when extra axioms cut out proper subtopoi."
+            },
+            {
+              "id": "D04-R3-X3",
+              "option_tex": "Nowhere, because a Morita summit has no proper subtopoi.",
+              "misconception_tag": "summit-has-no-subtopoi",
+              "refuting_touchstone": "$\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\hookrightarrow \\mathcal{E}$",
+              "two_sentence_diagnosis": "Every non-degenerate topos has a lattice of Lawvere–Tierney subtopoi, and $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\hookrightarrow \\mathcal{E}$ is an explicit proper one. Morita equivalence identifies $\\mathcal{B}(T_1)$ with $\\mathcal{B}(T_2)$; it does not trivialize $\\mathbf{LTT}(\\mathcal{E})$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "slug": "quotient-free-gap-phantom",
+      "module": "invitation",
+      "title": "Quotient-free pretopos gap $\\mathcal{C}_{T_1}^+ \\hookrightarrow \\mathcal{P}(T_1)$ and the Mode (ii) phantom $Q$",
+      "target_id": "inv:thm:non-bi-interp",
+      "related_ids": [
+        "inv:sec:crm",
+        "inv:prop:explicit-bi-interp",
+        "prop:tri-modal-factorization"
+      ],
+      "touchstones": [
+        "LT_N2",
+        "LT_M1"
+      ],
+      "rungs": [
+        {
+          "id": "D05-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "Along the completion spine $\\mathcal{C}_{T_1} \\hookrightarrow \\mathcal{C}_{T_1}^+ \\hookrightarrow \\mathcal{P}(T_1) \\simeq \\mathrm{Coh}(\\mathcal{E}) \\hookrightarrow \\mathcal{E}$, where does $\\mathbf{Q} \\cong \\mathbf{X}/\\langle \\mathbf{s} \\rangle$ first appear?",
+          "correct": {
+            "id": "D05-R1-C",
+            "option_tex": "In $\\mathcal{P}(T_1)$, when pretopos completion effectivizes the internal equivalence relation $\\Delta_{\\mathbf{X}} \\vee \\Gamma_{\\mathbf{s}}$.",
+            "confirmation": "Theorem I.13 shows $\\mathbf{Q}$ is absent from $\\mathcal{C}_{T_1}$ and $\\mathcal{C}_{T_1}^+$, while pretopos completion freely adjoins quotients of definable equivalence relations. That makes $\\mathbf{Q}$ a quotient phantom in the sense of Mode (ii)."
+          },
+          "distractors": [
+            {
+              "id": "D05-R1-X1",
+              "option_tex": "Already in $\\mathcal{C}_{T_1}$, as the formula $\\{x : X \\mid \\exists y.\\, s(y) = x\\}$.",
+              "misconception_tag": "Q-is-formula",
+              "refuting_touchstone": "$|M_2(D)| \\equiv 0 \\pmod 4$ for every $D$ of arity $n \\ge 1$",
+              "two_sentence_diagnosis": "Any object of $\\mathcal{C}_{T_1}$ in $n \\ge 1$ variables evaluates in $M_2$ to a $D_4$-invariant set made of orbits of size $4$ or $8$, never exactly $2$ elements like $N_2(Q)$. This particular formula is all of $X$, with $4$ elements in $M_2$."
+            },
+            {
+              "id": "D05-R1-X2",
+              "option_tex": "In $\\mathcal{C}_{T_1}^+$, as the coproduct $X^0 \\sqcup X^0$ of two copies of the terminal object.",
+              "misconception_tag": "Q-is-two-points",
+              "refuting_touchstone": "The pair swap $\\sigma = ((0\\;2)(1\\;3), (q_0\\;q_1))$",
+              "two_sentence_diagnosis": "$D_4$ acts trivially on each summand $M_2(X^0) = \\{*\\}$, whereas $\\sigma$ swaps $q_0$ and $q_1$, and an equivalence would have to intertwine these actions. This mismatch is exactly the contradiction in the coproduct half of Theorem I.13."
+            },
+            {
+              "id": "D05-R1-X3",
+              "option_tex": "Only in $\\mathcal{E}$ itself, as a non-coherent sheaf outside $\\mathcal{P}(T_1)$.",
+              "misconception_tag": "Q-not-coherent",
+              "refuting_touchstone": "The explicit quotient $I(Q) = X/E$ of Proposition I.12",
+              "two_sentence_diagnosis": "$X/E$ is an object of $\\mathcal{P}(T_1)$, the pretopos of coherent objects of $\\mathcal{E}$, and Proposition I.12 uses it to interpret $Q$. The phantom materializes at the pretopos stage, not as a non-coherent sheaf."
+            }
+          ]
+        },
+        {
+          "id": "D05-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Why is every $D_4$-orbit in $\\{0,1,2,3\\}^n$ ($n \\ge 1$) of size $4$ or $8$?",
+          "correct": {
+            "id": "D05-R2-C",
+            "option_tex": "Fixing the first coordinate $a_1$ leaves at most the flip of the opposite pair, so $|\\mathrm{Stab}_G(\\vec{a})| \\in \\{1, 2\\}$ and Orbit–Stabilizer gives $8 / |\\mathrm{Stab}_G(\\vec{a})| \\in \\{4, 8\\}$.",
+            "confirmation": "If $a_1 \\in \\{0, 1\\}$ only $\\tau_2$ can fix it, and if $a_1 \\in \\{2, 3\\}$ only $\\tau_1$. Hence $|M_2(D)| \\equiv 0 \\pmod 4$, which rules out $|M_2(D)| = 2$."
+          },
+          "distractors": [
+            {
+              "id": "D05-R2-X1",
+              "option_tex": "Because $D_4$ acts freely on $X^n$, so every orbit has size $8$.",
+              "misconception_tag": "free-action",
+              "refuting_touchstone": "$\\vec{a} = (0, 1)$, fixed by $\\tau_2 = (2\\;3)$",
+              "two_sentence_diagnosis": "The action is not free: $\\tau_2$ fixes every tuple with entries in $\\{0, 1\\}$, such as $(0, 1)$, whose orbit has size $4$. The proof uses the mod-$4$ bound, not freeness."
+            },
+            {
+              "id": "D05-R2-X2",
+              "option_tex": "Because $D_4$ is abelian, so orbit sizes divide $4$.",
+              "misconception_tag": "D4-abelian",
+              "refuting_touchstone": "$\\sigma \\tau_1 \\sigma^{-1} = \\tau_2$",
+              "two_sentence_diagnosis": "$D_4$ is non-abelian: conjugation by the pair swap $\\sigma$ exchanges $\\tau_1$ and $\\tau_2$. Orbit sizes come from Orbit–Stabilizer with $|G| = 8$, not from commutativity."
+            },
+            {
+              "id": "D05-R2-X3",
+              "option_tex": "Because the arity $n = 0$ also produces orbits of size $4$.",
+              "misconception_tag": "arity-zero-included",
+              "refuting_touchstone": "$M_2(X^0) = \\{*\\}$",
+              "two_sentence_diagnosis": "For $n = 0$, $M_2(X^0) = \\{*\\}$ is a single fixed point, so $|M_2(D)| \\in \\{0, 1\\}$; the mod-$4$ bound needs $n \\ge 1$. The proof treats $n = 0$ separately, using $1 \\neq 2$."
+            }
+          ]
+        },
+        {
+          "id": "D05-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "Which hypothesis is load-bearing in ruling out $\\mathcal{C}_{T_1}^+ \\simeq \\mathcal{C}_{T_2}^+$?",
+          "correct": {
+            "id": "D05-R3-C",
+            "option_tex": "That $G = \\mathrm{Aut}_{T_1}(M_2) \\cong D_4$ acts by natural automorphisms on each coproduct summand $M_2(D_i)$ separately, forcing every summand to be $G$-invariant.",
+            "confirmation": "The coproduct inclusions are morphisms of $\\mathcal{C}_{T_1}^+$, so each $M_2(D_i)$ is $G$-invariant, and the mod-$4$ bound forces each nonempty summand to be $\\{*\\}$ with trivial action. That contradicts the transitive action of $\\sigma$ on $\\{q_0, q_1\\}$."
+          },
+          "distractors": [
+            {
+              "id": "D05-R3-X1",
+              "option_tex": "That $T_1$ has only finitely many models, so $M_2$ can be located by enumeration.",
+              "misconception_tag": "finitely-many-models",
+              "refuting_touchstone": "Infinite $T_1$-models have at least $2^{\\aleph_0}$ automorphisms",
+              "two_sentence_diagnosis": "$T_1$ has infinitely many finite models $M_k$ and infinite ones too; the proof singles out $M_2$ as the unique class with $|\\mathrm{Aut}| = 8$, since $2^k k! = 8 \\iff k = 2$. Uniqueness of the automorphism order, not finiteness of the model class, carries the load."
+            },
+            {
+              "id": "D05-R3-X2",
+              "option_tex": "That $\\mathcal{C}_{T_1}$ is not idempotent-complete, so a retract might realize $Q$.",
+              "misconception_tag": "karoubi-gap",
+              "refuting_touchstone": "Splitting of idempotents through $\\mathrm{Eq}(e, \\mathrm{id}_D)$",
+              "two_sentence_diagnosis": "The polarity is reversed: $\\mathcal{C}_{T_1}$ is already idempotent-complete, since every idempotent splits through its equalizer with $\\mathrm{id}_D$. Karoubi completion adds no new objects, and the theorem covers it explicitly."
+            },
+            {
+              "id": "D05-R3-X3",
+              "option_tex": "That the equivalence is sort-preserving, sending $Q$ to a formula in the sort $X$ only.",
+              "misconception_tag": "sort-preservation-assumed",
+              "refuting_touchstone": "An arbitrary image $\\Psi(\\{q : Q \\mid \\top\\}) = D_1 \\sqcup \\dots \\sqcup D_m$",
+              "two_sentence_diagnosis": "The proof lets $\\Psi$ send $Q$ to an arbitrary finite coproduct of arbitrary formulas, so no sort-preservation is assumed. Sort-preserving intertranslatability is the strictly stronger notion and is ruled out a fortiori."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "slug": "fac2-vs-ifac2",
+      "module": "invitation",
+      "title": "External $\\mathrm{FAC}_2$ failure vs. internal $\\mathrm{IFAC}_2$ on $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\simeq \\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$, contrasted with $\\mathbf{Nom}$",
+      "target_id": "inv:sec:crm",
+      "related_ids": [
+        "prop:tri-modal-factorization",
+        "prose:ch0-russells-socks-morita-gateway",
+        "rem:anchor-witnesses"
+      ],
+      "touchstones": [
+        "BL_BZ2",
+        "TS_T_ODD",
+        "LT_N1",
+        "BL_FINSET",
+        "BL_SHB"
+      ],
+      "rungs": [
+        {
+          "id": "D06-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "In the single-pair subtopos $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\simeq \\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$, what is the polarity of pair-choice on the free transitive $\\mathbb{Z}/2\\mathbb{Z}$-set restricting $\\mathbf{X}$?",
+          "correct": {
+            "id": "D06-R1-C",
+            "option_tex": "Internal $\\mathrm{IFAC}_2$ (indeed $\\mathrm{IAC}$) holds, while external $\\mathrm{FAC}_2$ fails because $\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$.",
+            "confirmation": "Every epimorphism splits locally over the cover $\\mathbb{Z}/2\\mathbb{Z} \\twoheadrightarrow 1$, validating $\\mathrm{IAC}$, but the fixed-point functor $\\Gamma = \\mathrm{Hom}(1, -)$ vanishes on the free orbit. This isolates a purely external, transcendent splitting obstruction."
+          },
+          "distractors": [
+            {
+              "id": "D06-R1-X1",
+              "option_tex": "Both internal $\\mathrm{IFAC}_2$ and external $\\mathrm{FAC}_2$ fail, exactly as in $\\mathbf{Nom}$.",
+              "misconception_tag": "bz2-equals-nom",
+              "refuting_touchstone": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}} \\models \\mathrm{IAC}$ (discrete group action)",
+              "two_sentence_diagnosis": "Discrete group-action topoi $\\mathbf{Set}^G$ satisfy $\\mathrm{IAC}$, so internal pair-choice holds in $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$. Only the non-discrete $\\mathbf{Nom}$ refutes both polarities."
+            },
+            {
+              "id": "D06-R1-X2",
+              "option_tex": "External $\\mathrm{FAC}_2$ holds, but internal $\\mathrm{IFAC}_2$ fails.",
+              "misconception_tag": "polarity-reversed",
+              "refuting_touchstone": "$\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = (\\mathbb{Z}/2\\mathbb{Z})^{\\mathbb{Z}/2\\mathbb{Z}} = \\emptyset$",
+              "two_sentence_diagnosis": "A global section of the free orbit would be a fixed point of the swap, and there is none, so external $\\mathrm{FAC}_2$ fails. Internally the cover $\\mathbb{Z}/2\\mathbb{Z} \\twoheadrightarrow 1$ trivializes the torsor, so $\\mathrm{IFAC}_2$ holds; the polarity is the opposite."
+            },
+            {
+              "id": "D06-R1-X3",
+              "option_tex": "Both hold, because $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ is Boolean and two-valued.",
+              "misconception_tag": "boolean-two-valued-implies-ac",
+              "refuting_touchstone": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$: Boolean, two-valued, $\\neg\\mathrm{AC}$",
+              "two_sentence_diagnosis": "Two-valuedness does not imply external projectivity of $1$: $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ is Boolean and two-valued yet $\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$. It is $\\mathrm{IAC}$ plus external projectivity of $1$, not Booleanness, that yields $\\mathrm{AC}$."
+            }
+          ]
+        },
+        {
+          "id": "D06-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Which Touchstone refutes both external $\\mathrm{FAC}_2$ and internal $\\mathrm{IFAC}_2$?",
+          "correct": {
+            "id": "D06-R2-C",
+            "option_tex": "Schanuel's nominal topos $\\mathbf{Nom} = \\mathbf{Cont}(\\mathrm{Sym}(\\mathbb{N}))$, on the generic pair bundle $\\mathbb{A}^{\\#(2)} \\twoheadrightarrow [\\mathbb{A}]^2$.",
+            "confirmation": "Any local section would have finite support, yet a pair of atoms fresh for that support can be swapped without moving the support, so no orientation can be chosen even locally. The Invitation contrasts this with $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z})$, which refutes only the external form."
+          },
+          "distractors": [
+            {
+              "id": "D06-R2-X1",
+              "option_tex": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$, on its free orbit.",
+              "misconception_tag": "discrete-refutes-internal",
+              "refuting_touchstone": "The cover $\\mathbb{Z}/2\\mathbb{Z} \\twoheadrightarrow 1$",
+              "two_sentence_diagnosis": "Over the cover $\\mathbb{Z}/2\\mathbb{Z} \\twoheadrightarrow 1$ the free orbit acquires a section, so $\\mathrm{IFAC}_2$ holds there. $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ refutes only external $\\mathrm{FAC}_2$."
+            },
+            {
+              "id": "D06-R2-X2",
+              "option_tex": "$\\mathbf{FinSet}$, since it lacks a natural numbers object.",
+              "misconception_tag": "no-nno-implies-no-choice",
+              "refuting_touchstone": "$\\mathbf{FinSet} \\models \\mathrm{AC}$",
+              "two_sentence_diagnosis": "In $\\mathbf{FinSet}$ every epimorphism has a global section, so every Choice residuum vanishes identically. Its missing $\\mathrm{NNO}$ produces Axis III residua, not Axis I failures."
+            },
+            {
+              "id": "D06-R2-X3",
+              "option_tex": "$\\mathbf{Sh}(B)$ for a complete Boolean algebra $B$.",
+              "misconception_tag": "boolean-sheaves-refute",
+              "refuting_touchstone": "Barr–Diaconescu–Freyd: $\\mathcal{E} \\models \\mathrm{AC} \\iff \\mathcal{E} \\simeq \\mathbf{Sh}(B)$ over $\\mathbf{Set}_{\\mathrm{AC}}$",
+              "two_sentence_diagnosis": "Over $\\mathbf{Set}_{\\mathrm{AC}}$, the Boolean localic topoi $\\mathbf{Sh}(B)$ are exactly the topoi satisfying $\\mathrm{AC}$, so both forms of pair-choice hold there. Booleanness plus localicity is the Axis I trivializing property."
+            }
+          ]
+        },
+        {
+          "id": "D06-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "In the summit $\\mathcal{E}$ itself, why is $\\mathrm{Sect}_{\\mathcal{E}}(\\mathbf{p}) = \\emptyset$ for the generic projection $\\mathbf{p} : \\mathbf{X} \\twoheadrightarrow \\mathbf{Q}$?",
+          "correct": {
+            "id": "D06-R3-C",
+            "option_tex": "Pulling a section back along the point $\\mathrm{pt}_{N_1}$ would give an $\\mathrm{Aut}_{T_2}(N_1)$-equivariant map $\\{0\\} \\to \\{0,1\\}$, whose image would have to be fixed by $(0\\;1)$.",
+            "confirmation": "Naturality of $2$-cells makes $\\mathrm{pt}_{N_1}^*(r)$ equivariant for the swap, and the swap fixes no sock. Hence external $\\mathrm{FAC}_2$ fails in $\\mathcal{E}$ even though $\\mathbf{p}$ is an epimorphism."
+          },
+          "distractors": [
+            {
+              "id": "D06-R3-X1",
+              "option_tex": "Because $\\mathbf{p}$ is not an epimorphism in $\\mathcal{E}$.",
+              "misconception_tag": "p-not-epi",
+              "refuting_touchstone": "$\\mathbf{p}$ splits tautologically after pullback along itself",
+              "two_sentence_diagnosis": "$\\mathbf{p}$ is an epimorphism, and it even splits after pulling back along $\\mathbf{p}$. The failure is the absence of a global section, not of epimorphicity."
+            },
+            {
+              "id": "D06-R3-X2",
+              "option_tex": "Because $\\mathcal{E}$ is not Boolean, and global sections of epimorphisms exist only in Boolean topoi.",
+              "misconception_tag": "sections-need-boolean",
+              "refuting_touchstone": "$\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z})$: Boolean, with $\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$",
+              "two_sentence_diagnosis": "Booleanness neither produces nor forbids global sections: the Boolean subtopos $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z})$ still has $\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$. The obstruction is equivariance at the point $\\mathrm{pt}_{N_1}$."
+            },
+            {
+              "id": "D06-R3-X3",
+              "option_tex": "Because internal $\\mathrm{IFAC}_2$ holds in $\\mathcal{E}$, and internal choice forbids external sections.",
+              "misconception_tag": "internal-forbids-external",
+              "refuting_touchstone": "Fresh pair-flips on the extensions $M_k \\hookrightarrow M_{k+1}$",
+              "two_sentence_diagnosis": "The Invitation shows that $\\mathrm{IFAC}_2$ also fails in $\\mathcal{E}$, since extensions $M_k \\hookrightarrow M_{k+1}$ carry fresh pair-flips fixing $M_k$. And internal choice never forbids external sections; $\\mathbf{Set}$ satisfies both."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "slug": "d4-model-pair-swap",
+      "module": "invitation",
+      "title": "The $4$-sock model $N_2$, its dihedral group $D_4$, and the pair-swap action",
+      "target_id": "inv:fig:d4-model",
+      "related_ids": [
+        "inv:thm:non-bi-interp"
+      ],
+      "touchstones": [
+        "LT_N2"
+      ],
+      "rungs": [
+        {
+          "id": "D07-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "What is $\\mathrm{Aut}_{T_2}(N_2)$ for the two-pair model $N_2 = (\\{0,1,2,3\\}, \\{q_0, q_1\\}, p, (0\\;1)(2\\;3))$?",
+          "correct": {
+            "id": "D07-R1-C",
+            "option_tex": "$(\\mathbb{Z}/2\\mathbb{Z})^2 \\rtimes \\mathfrak{S}_2 \\cong D_4$ of order $8$, generated by the flips $\\tau_1, \\tau_2$ and the pair swap $\\sigma$.",
+            "confirmation": "The flips fix $Q$ pointwise, while $\\sigma = ((0\\;2)(1\\;3), (q_0\\;q_1))$ swaps the pairs and satisfies $\\sigma \\tau_1 \\sigma^{-1} = \\tau_2$. This agrees with $|\\mathrm{Aut}_{T_1}(M_k)| = 2^k k!$ at $k = 2$."
+          },
+          "distractors": [
+            {
+              "id": "D07-R1-X1",
+              "option_tex": "$(\\mathbb{Z}/2\\mathbb{Z})^2$ of order $4$, since automorphisms must fix each pair.",
+              "misconception_tag": "pairs-fixed",
+              "refuting_touchstone": "$\\sigma = ((0\\;2)(1\\;3), (q_0\\;q_1))$",
+              "two_sentence_diagnosis": "$\\Sigma_2$-automorphisms only need to commute with $p$ and $s$, so they may permute $Q$, and $\\sigma$ swaps $q_0$ and $q_1$. Omitting it loses the transitive action on $Q$ that the coproduct argument exploits."
+            },
+            {
+              "id": "D07-R1-X2",
+              "option_tex": "$\\mathfrak{S}_4$ of order $24$, since any permutation of the socks works.",
+              "misconception_tag": "all-permutations",
+              "refuting_touchstone": "The transposition $(0\\;2)$, which does not commute with $s = (0\\;1)(2\\;3)$",
+              "two_sentence_diagnosis": "An automorphism must commute with $s$, so it must send mates to mates; $(0\\;2)$ sends the pair $\\{0,1\\}$ to $\\{2,1\\}$, which is not a pair. Only the $8$ permutations preserving the pairing survive."
+            },
+            {
+              "id": "D07-R1-X3",
+              "option_tex": "The cyclic group $\\mathbb{Z}/8\\mathbb{Z}$.",
+              "misconception_tag": "cyclic-order-8",
+              "refuting_touchstone": "$\\tau_1 \\sigma$ is a $4$-cycle on socks; no element has order $8$",
+              "two_sentence_diagnosis": "Every element of $\\mathrm{Aut}_{T_2}(N_2)$ has order at most $4$ (for instance $\\tau_1 \\sigma$ has order $4$), so the group is not cyclic. Its non-commuting generators $\\tau_1$ and $\\sigma$ realize the dihedral group $D_4$."
+            }
+          ]
+        },
+        {
+          "id": "D07-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "What is the stabilizer of sock $0$ in $G = \\mathrm{Aut}_{T_2}(N_2)$?",
+          "correct": {
+            "id": "D07-R2-C",
+            "option_tex": "$\\{\\mathrm{id}, \\tau_2\\}$: only the flip of the opposite pair fixes sock $0$.",
+            "confirmation": "Fixing $0$ forces fixing its mate $1$ and the pair $q_0$, hence also $q_1$, leaving only the option to flip $\\{2,3\\}$. Orbit–Stabilizer gives an orbit $\\{0,1,2,3\\}$ of size $8/2 = 4$."
+          },
+          "distractors": [
+            {
+              "id": "D07-R2-X1",
+              "option_tex": "$\\{\\mathrm{id}, \\tau_1\\}$.",
+              "misconception_tag": "wrong-flip",
+              "refuting_touchstone": "$\\tau_1(0) = 1$",
+              "two_sentence_diagnosis": "$\\tau_1 = (0\\;1)$ moves sock $0$ to its mate $1$, so it is not in the stabilizer. The surviving flip is $\\tau_2 = (2\\;3)$ on the opposite pair."
+            },
+            {
+              "id": "D07-R2-X2",
+              "option_tex": "$\\{\\mathrm{id}, \\sigma\\}$.",
+              "misconception_tag": "swap-fixes",
+              "refuting_touchstone": "$\\sigma(0) = 2$",
+              "two_sentence_diagnosis": "The pair swap sends sock $0$ to sock $2$, so it moves $0$. Any element fixing $0$ must fix $q_0$ and therefore cannot swap the pairs."
+            },
+            {
+              "id": "D07-R2-X3",
+              "option_tex": "The trivial group, so the orbit of sock $0$ has size $8$.",
+              "misconception_tag": "trivial-stabilizer",
+              "refuting_touchstone": "$\\tau_2 = (2\\;3)$ fixes sock $0$",
+              "two_sentence_diagnosis": "$\\tau_2$ fixes sock $0$, so the stabilizer has order $2$ and the orbit has size $4$, matching $|X| = 4$. An orbit of size $8$ inside a $4$-element set is impossible."
+            }
+          ]
+        },
+        {
+          "id": "D07-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "Why does the pair swap $\\sigma$ decide the coproduct case of Theorem I.13?",
+          "correct": {
+            "id": "D07-R3-C",
+            "option_tex": "It acts transitively on $N_2(Q) = \\{q_0, q_1\\}$, whereas $G$ acts trivially on every summand $M_2(X^0) = \\{*\\}$, so no $G$-equivariant bijection can exist.",
+            "confirmation": "Once the mod-$4$ bound forces each nonempty summand of $\\Psi(Q)$ to be a point with trivial action, the $\\alpha$-twisted action on $\\{q_0, q_1\\}$ must also be trivial. But $\\alpha(G) = \\mathrm{Aut}_{T_2}(N_2)$ contains $\\sigma$, which swaps the two pairs."
+          },
+          "distractors": [
+            {
+              "id": "D07-R3-X1",
+              "option_tex": "Because $\\sigma$ is the only element of order $2$ in $D_4$.",
+              "misconception_tag": "unique-involution",
+              "refuting_touchstone": "The involutions $\\tau_1$, $\\tau_2$ and $\\tau_1 \\tau_2$",
+              "two_sentence_diagnosis": "$D_4$ has five involutions, including $\\tau_1$, $\\tau_2$ and $\\tau_1 \\tau_2$. What matters is that $\\sigma$ moves $Q$, not its order."
+            },
+            {
+              "id": "D07-R3-X2",
+              "option_tex": "Because $\\sigma$ fixes $Q$ pointwise, so $Q$ behaves like $X^0$.",
+              "misconception_tag": "swap-fixes-Q",
+              "refuting_touchstone": "$\\sigma|_Q = (q_0\\;q_1)$",
+              "two_sentence_diagnosis": "It is the flips $\\tau_1, \\tau_2$ that fix $Q$ pointwise, while $\\sigma$ restricts to $(q_0\\;q_1)$. If $G$ fixed $Q$ pointwise, two copies of $X^0$ would realize it and the argument would collapse."
+            },
+            {
+              "id": "D07-R3-X3",
+              "option_tex": "Because $N_2$ is a $T_2$-model only after $\\sigma$ is added to the signature.",
+              "misconception_tag": "swap-in-signature",
+              "refuting_touchstone": "$N_2 \\models \\mathrm{inv\\_cover} \\wedge \\mathrm{free} \\wedge \\mathrm{fiber\\_le\\_2}$",
+              "two_sentence_diagnosis": "$N_2$ satisfies all three axioms of $T_2$, and $\\sigma$ is an automorphism, not a symbol of $\\Sigma_2$. Automorphisms are computed in $\\mathrm{Mod}_{T_2}(\\mathbf{Set})$ and act on every definable set by naturality."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "slug": "residual-isotropy-ltt",
+      "module": "invitation",
+      "title": "Mode (iii) residual $\\mathbb{Z}/2\\mathbb{Z}$ isotropy on $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\to \\mathbf{1}$ and Lawvere–Tierney localizations",
+      "target_id": "inv:sec:crm",
+      "related_ids": [
+        "inv:rem:inhabited",
+        "prop:tri-modal-factorization"
+      ],
+      "touchstones": [
+        "BL_BZ2",
+        "LT_N1",
+        "LT_M0",
+        "TS_R2"
+      ],
+      "rungs": [
+        {
+          "id": "D08-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "After restricting to $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\hookrightarrow \\mathcal{E}$, what survives of the generic socks?",
+          "correct": {
+            "id": "D08-R1-C",
+            "option_tex": "$\\mathbf{Q}$ collapses to $1$, but $\\mathrm{Aut}_{\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z})}(\\mathbf{X}) \\cong \\mathbb{Z}/2\\mathbb{Z}$ survives as residual isotropy.",
+            "confirmation": "Collapsing the pair object removes the base indeterminacy in the number of pairs, yet the free $\\mathbb{Z}/2\\mathbb{Z}$-torsor $\\mathbf{X}$ keeps its swap automorphism. This is Mode (iii) isotropy: $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z})$ classifies $\\mathbb{Z}/2\\mathbb{Z}$-torsors."
+          },
+          "distractors": [
+            {
+              "id": "D08-R1-X1",
+              "option_tex": "Everything collapses: $\\mathbf{X} \\cong 1 \\sqcup 1$ with only trivial automorphisms.",
+              "misconception_tag": "torsor-trivial",
+              "refuting_touchstone": "$\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$",
+              "two_sentence_diagnosis": "$1 \\sqcup 1$ has two global sections, but the restricted $\\mathbf{X}$ is the free transitive $\\mathbb{Z}/2\\mathbb{Z}$-set with none, so $\\mathbf{X} \\not\\cong 1 \\sqcup 1$. Its swap is a non-trivial automorphism."
+            },
+            {
+              "id": "D08-R1-X2",
+              "option_tex": "$\\mathbf{Q}$ survives with two global points, while $\\mathbf{X}$ becomes terminal.",
+              "misconception_tag": "roles-swapped",
+              "refuting_touchstone": "The axioms $\\top \\vdash_{[]} \\exists q : Q.\\,\\top$ and $\\top \\vdash_{q_1, q_2} q_1 = q_2$",
+              "two_sentence_diagnosis": "The subtopos is cut out by forcing $\\mathbf{Q}$ to be a single inhabited pair, so $\\mathbf{Q} \\cong 1$ and $\\mathbf{X}$ is its two-sock fiber. The roles are reversed."
+            },
+            {
+              "id": "D08-R1-X3",
+              "option_tex": "The isotropy is $\\mathfrak{S}_2 \\times \\mathfrak{S}_2$, one swap for each sort.",
+              "misconception_tag": "isotropy-per-sort",
+              "refuting_touchstone": "$\\mathrm{Aut}_{T_2}(N_1) = \\{\\mathrm{id}, ((0\\;1), \\mathrm{id})\\}$",
+              "two_sentence_diagnosis": "With one pair, $Q$ is a point and admits no non-trivial permutation, so the only automorphism is the sock swap: $\\mathrm{Aut}(N_1) \\cong \\mathbb{Z}/2\\mathbb{Z}$. The isotropy is a single $\\mathbb{Z}/2\\mathbb{Z}$."
+            }
+          ]
+        },
+        {
+          "id": "D08-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Chapter 1 evaluates Mode (iii) along $1 \\to \\mathbf{B}G$ and along $\\mathbf{B}G \\to 1$. Which pairing is correct?",
+          "correct": {
+            "id": "D08-R2-C",
+            "option_tex": "Along $1 \\to \\mathbf{B}G$: $\\pi_0\\,\\mathrm{hofib} \\cong G$, $\\pi_1 = 0$ and one species; along $\\mathbf{B}G \\to 1$: $\\pi_0\\,\\mathrm{hofib} = *$ with loop isotropy $\\pi_1 \\cong G$.",
+            "confirmation": "Framed lifts along $1 \\to \\mathbf{B}G$ are classified by $G$ and collapse to a single isomorphism class modulo $\\mathrm{Aut}_{\\mathbf{B}G}(*)$. Along $\\mathbf{B}G \\to 1$ there is one lift, but it carries $G$ as residual isotropy, which is the shape of the Invitation's $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z})$."
+          },
+          "distractors": [
+            {
+              "id": "D08-R2-X1",
+              "option_tex": "Both have $\\pi_0\\,\\mathrm{hofib} \\cong G$ and $\\pi_1 \\cong G$.",
+              "misconception_tag": "modes-conflated",
+              "refuting_touchstone": "$\\pi_1(\\mathrm{hofib}_*(1 \\to \\mathbf{B}G)) = 0$",
+              "two_sentence_diagnosis": "The homotopy fiber of $1 \\to \\mathbf{B}G$ is the discrete set $G$, with no loops. Only $\\mathbf{B}G \\to 1$ has fiber $\\mathbf{B}G$ itself, with $\\pi_0 = *$ and $\\pi_1 \\cong G$."
+            },
+            {
+              "id": "D08-R2-X2",
+              "option_tex": "$1 \\to \\mathbf{B}G$ carries isotropy $\\pi_1 \\cong G$, while $\\mathbf{B}G \\to 1$ has $\\pi_0 \\cong G$.",
+              "misconception_tag": "fiber-polarity-reversed",
+              "refuting_touchstone": "$\\mathrm{hofib}_*(\\mathbf{B}G \\to 1) \\simeq \\mathbf{B}G$",
+              "two_sentence_diagnosis": "The polarity is reversed: the fiber of $\\mathbf{B}G \\to 1$ is the connected $\\mathbf{B}G$ with $\\pi_1 \\cong G$. The fiber of $1 \\to \\mathbf{B}G$ is $\\Omega \\mathbf{B}G \\simeq G$, which is discrete."
+            },
+            {
+              "id": "D08-R2-X3",
+              "option_tex": "Species and framed lifts coincide in both cases, because $G$ is abelian.",
+              "misconception_tag": "species-equals-framed",
+              "refuting_touchstone": "$16$ rigidified lifts vs. $6$ $\\mathrm{GL}_2(\\mathbb{F}_2)$-orbits on $(R_{2,2}, \\phi_{\\mathrm{aug}})$",
+              "two_sentence_diagnosis": "Species are the orbit quotient $\\pi_0\\,\\mathrm{hofib} / \\mathrm{Aut}(B)$, which can be strictly smaller than the set of framed lifts: along $1 \\to \\mathbf{B}G$, $|G|$ framed lifts give one species. Chapter 1's $R_{2,2}$ example has $16$ framed lifts collapsing to $6$ species."
+            }
+          ]
+        },
+        {
+          "id": "D08-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "Which statement about Lawvere–Tierney localizations around $\\mathcal{E}$ is correct?",
+          "correct": {
+            "id": "D08-R3-C",
+            "option_tex": "Inhabitedness $\\top \\vdash_{[]} \\exists x : X.\\,\\top$ cuts out an open subtopos $\\mathcal{E}_{\\mathrm{inh}} \\subsetneq \\mathcal{E}$ omitting $M_0$, and Theorems I.11 and I.13 still hold there.",
+            "confirmation": "The open subterminal $\\exists x : X.\\,\\top$ determines an open Lawvere–Tierney topology, and Remark I.9 notes that Morita equivalence and syntactic non-equivalence both survive. Only the $\\mathsf{subterm}$ separators need rescuing by $\\mathsf{end\\_rigid}$."
+          },
+          "distractors": [
+            {
+              "id": "D08-R3-X1",
+              "option_tex": "Adjoining inhabitedness is a Morita-invariant operation that leaves $\\mathcal{E}$ unchanged.",
+              "misconception_tag": "inhabitedness-trivial",
+              "refuting_touchstone": "$M_0 = (\\emptyset, !)$",
+              "two_sentence_diagnosis": "The empty model $M_0$ is a point of $\\mathcal{E}$ but not of $\\mathcal{E}_{\\mathrm{inh}}$, so the subtopos is proper. Inhabitedness is a genuinely stronger theory, i.e. a non-trivial localization."
+            },
+            {
+              "id": "D08-R3-X2",
+              "option_tex": "$\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z})$ is the open subtopos cut out by inhabitedness alone.",
+              "misconception_tag": "bz2-from-inhabitedness",
+              "refuting_touchstone": "The two-pair model $M_2$, a point of $\\mathcal{E}_{\\mathrm{inh}}$",
+              "two_sentence_diagnosis": "Inhabitedness keeps every nonempty $M_k$, such as $M_2$, so it does not collapse $\\mathbf{Q}$ to one pair. Reaching $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z})$ also requires $\\top \\vdash_{q_1, q_2} q_1 = q_2$."
+            },
+            {
+              "id": "D08-R3-X3",
+              "option_tex": "Lawvere–Tierney subtopoi of $\\mathcal{E}$ correspond to proper axiom subsets of $A_1$.",
+              "misconception_tag": "subtopoi-are-subsets",
+              "refuting_touchstone": "$\\mathcal{E} \\hookrightarrow \\mathcal{B}(\\Sigma_1, S_1)$ for $S_1 \\subseteq A_1$",
+              "two_sentence_diagnosis": "Subtopoi of $\\mathcal{E}$ classify quotient theories obtained by adding axioms to $T_1$, not removing them. Dropping axioms gives weaker theories whose classifying topoi contain $\\mathcal{E}$ as a subtopos, the opposite direction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "slug": "comparison-triples",
+      "module": "chapter1",
+      "title": "Doctrinal comparison triples: fibrations, the non-fibered $\\mathbf{1} \\hookrightarrow (\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}))_\\bot$, and adjoint mate squares",
+      "target_id": "def:comparison-triple",
+      "related_ids": [
+        "rem:framed-equipments",
+        "def:residuum"
+      ],
+      "touchstones": [
+        "BL_BZ2"
+      ],
+      "rungs": [
+        {
+          "id": "D09-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "In Definition 1.2.1, what is required of a doctrinal fibration $p : \\mathcal{E} \\to \\mathcal{B}$?",
+          "correct": {
+            "id": "D09-R1-C",
+            "option_tex": "It is a Grothendieck fibration (Cartesian lifts exist, with no chosen cleavage) whose fibers carry doctrinal structure preserved by Cartesian reindexing; it need not admit adjoints.",
+            "confirmation": "Lean wraps $\\texttt{Functor.IsFibered}$ through the mere existence of Cartesian lifts, and the definition stresses that an arbitrary fibration need not admit left or right adjoints. Mate squares are reserved for the separate case where adjunctions are present."
+          },
+          "distractors": [
+            {
+              "id": "D09-R1-X1",
+              "option_tex": "It must be a bifibration whose reindexing functors have both left and right adjoints.",
+              "misconception_tag": "fibration-needs-adjoints",
+              "refuting_touchstone": "$\\texttt{DoctrinalFibration.toTerminal}$, the projection $! : \\mathcal{D} \\to \\mathbf{1}$",
+              "two_sentence_diagnosis": "The definition states that an arbitrary fibration need not admit adjoints, and the terminal projection $! : \\mathcal{D} \\to \\mathbf{1}$ is a doctrinal fibration for every bare doctrine. Adjoints enter only in the mate-square clause (ii)."
+            },
+            {
+              "id": "D09-R1-X2",
+              "option_tex": "It must come equipped with a chosen cleavage of Cartesian lifts.",
+              "misconception_tag": "cleavage-required",
+              "refuting_touchstone": "$\\texttt{DoctrinalFibration E B}$ wrapping $\\texttt{Functor.IsFibered}$",
+              "two_sentence_diagnosis": "The Lean structure records only the existence of Cartesian lifts, without fixing a cleavage. Requiring a chosen cleavage would add non-canonical data that the definition deliberately avoids."
+            },
+            {
+              "id": "D09-R1-X3",
+              "option_tex": "Any functor into $\\mathcal{B}$ qualifies, for instance the inclusion $\\mathbf{1} \\hookrightarrow (\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}))_\\bot$.",
+              "misconception_tag": "any-functor-fibered",
+              "refuting_touchstone": "$\\texttt{not\\_isFibered\\_bz2BotStarIncl}$",
+              "two_sentence_diagnosis": "Lean certifies that the inclusion $\\mathbf{1} \\hookrightarrow (\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}))_\\bot$ is not fibered, so not every functor is a doctrinal fibration. Existence of Cartesian lifts is a genuine condition."
+            }
+          ]
+        },
+        {
+          "id": "D09-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Given adjunctions $L \\dashv R$, $L' \\dashv R'$ and vertical functors $u, F$, what is the Beck–Chevalley mate of $\\alpha : L' \\circ u \\Rightarrow F \\circ L$?",
+          "correct": {
+            "id": "D09-R2-C",
+            "option_tex": "$\\mu_\\alpha : u \\circ R \\Rightarrow R' \\circ F$, obtained by unit–counit transposition, with $\\alpha$ recovered by the inverse of $\\texttt{mateEquiv}$.",
+            "confirmation": "The mate correspondence is a bijection between $2$-cells $L'u \\Rightarrow FL$ and $uR \\Rightarrow R'F$, certified involutive by $\\texttt{mateDoubleSquare\\_mate\\_involutive}$. The Beck–Chevalley locus is where $\\mu_\\alpha$ is invertible."
+          },
+          "distractors": [
+            {
+              "id": "D09-R2-X1",
+              "option_tex": "$\\mu_\\alpha : R' \\circ F \\Rightarrow u \\circ R$, pointing the other way.",
+              "misconception_tag": "mate-direction-reversed",
+              "refuting_touchstone": "The mate formula $\\mu_\\alpha : uR \\Rightarrow R'F$ of Figure 1.1(a)",
+              "two_sentence_diagnosis": "Transposing $\\alpha : L'u \\Rightarrow FL$ across the two adjunctions yields a $2$-cell from $uR$ to $R'F$, not the reverse. A reverse-direction cell exists only when $\\mu_\\alpha$ happens to be invertible."
+            },
+            {
+              "id": "D09-R2-X2",
+              "option_tex": "$\\mu_\\alpha$ is invertible whenever $\\alpha$ is invertible.",
+              "misconception_tag": "alpha-iso-implies-mate-iso",
+              "refuting_touchstone": "$\\texttt{nonId\\_mateDoubleSquare\\_beckChevalley\\_sep}$ on $\\mathbf{Bool} \\rightleftarrows \\mathbf{1}$",
+              "two_sentence_diagnosis": "Lean exhibits non-identity $\\mathbf{Bool} \\rightleftarrows \\mathbf{1}$ adjunctions where $\\alpha$ is invertible but its mate is not. Beck–Chevalley invertibility is a genuine condition, which is why it can define $\\mathcal{D}_1 = \\mathrm{Loc}_{\\mathrm{BC}}(\\alpha)$."
+            },
+            {
+              "id": "D09-R2-X3",
+              "option_tex": "Mates exist for any square of functors, whether or not adjunctions are present.",
+              "misconception_tag": "mates-without-adjunctions",
+              "refuting_touchstone": "Clause (ii) of Definition 1.2.1, restricted strictly to adjunctions",
+              "two_sentence_diagnosis": "Mate transposition uses the units and counits of $L \\dashv R$ and $L' \\dashv R'$, so it requires adjunctions. Definition 1.2.1(ii) restricts adjoint mate squares strictly to that case."
+            }
+          ]
+        },
+        {
+          "id": "D09-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "What makes $\\mathfrak{T} = (\\mathcal{D}_0 \\supseteq \\mathcal{D}_1,\\ \\kappa : \\Phi \\Rightarrow \\Psi)$ a doctrinal comparison triple in $\\mathrm{Dom}(\\mathrm{Res})$?",
+          "correct": {
+            "id": "D09-R3-C",
+            "option_tex": "$\\kappa$ becomes an equivalence, or meets the specified fiber-splitting criterion, along the stronger subdoctrine $\\mathcal{D}_1$; e.g. $\\kappa := \\mu_\\alpha$ with $\\mathcal{D}_1 := \\mathrm{Loc}_{\\mathrm{BC}}(\\alpha)$.",
+            "confirmation": "The triple packages the nested doctrines with a comparison whose fiber defects vanish precisely along $\\mathcal{D}_1$. A residuum then characterizes that vanishing locus inside $\\mathcal{D}_0$."
+          },
+          "distractors": [
+            {
+              "id": "D09-R3-X1",
+              "option_tex": "$\\kappa$ must be an equivalence on all of $\\mathcal{D}_0$.",
+              "misconception_tag": "kappa-global-equivalence",
+              "refuting_touchstone": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$: $\\mathrm{IAC}$ holds while $\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$",
+              "two_sentence_diagnosis": "If $\\kappa$ were an equivalence everywhere there would be no defect and nothing to measure. On Axis I the section comparison fails on $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}} \\in \\mathcal{D}_0 \\setminus \\mathcal{D}_1$, and that failure is exactly what the triple records."
+            },
+            {
+              "id": "D09-R3-X2",
+              "option_tex": "The subdoctrine must be weaker, so $\\mathcal{D}_1 \\supseteq \\mathcal{D}_0$.",
+              "misconception_tag": "inclusion-direction",
+              "refuting_touchstone": "$\\mathbf{Mod}(\\mathrm{AC}) \\subsetneq \\mathbf{Mod}(\\mathrm{IAC})$",
+              "two_sentence_diagnosis": "The stronger subdoctrine has fewer objects: $\\mathcal{D}_1 \\subseteq \\mathcal{D}_0$, as with $\\mathbf{Mod}(\\mathrm{AC}) \\subsetneq \\mathbf{Mod}(\\mathrm{IAC})$. More axioms mean a smaller class of universes."
+            },
+            {
+              "id": "D09-R3-X3",
+              "option_tex": "Any pair of Morita-equivalent theories $(T_1, T_2)$ forms such a triple.",
+              "misconception_tag": "morita-pair-as-triple",
+              "refuting_touchstone": "Russell's socks: $\\mathcal{B}(T_1) \\simeq \\mathcal{B}(T_2)$",
+              "two_sentence_diagnosis": "Morita-equivalent theories present the same topos, so there is no nested strength gap $\\mathcal{D}_0 \\supsetneq \\mathcal{D}_1$. The socks summit is a Morita bridge, not a comparison triple."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "slug": "residuum-fibers",
+      "module": "chapter1",
+      "title": "The categorical residuum: core vs. mapping-anima homotopy fibers, and the Morita contrast",
+      "target_id": "def:residuum",
+      "related_ids": [
+        "prose:ch1-residuum-pseudocomplement-morita",
+        "def:comparison-triple"
+      ],
+      "touchstones": [
+        "BL_BZ2",
+        "BL_SHB"
+      ],
+      "rungs": [
+        {
+          "id": "D10-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "The core defect $\\lVert \\mathrm{hofib}_y(F_X^{\\simeq}) \\rVert_n$ for $n = -1, 0, \\infty$ measures, respectively:",
+          "correct": {
+            "id": "D10-R1-C",
+            "option_tex": "Emptiness, isomorphism classes, and essential surjectivity together with core isotropy.",
+            "confirmation": "$(-1)$-truncation asks whether the fiber is inhabited, $0$-truncation counts isomorphism classes of lifts, and the untruncated fiber retains automorphisms. Full faithfulness is measured separately by mapping-anima fibers."
+          },
+          "distractors": [
+            {
+              "id": "D10-R1-X1",
+              "option_tex": "Full faithfulness, essential surjectivity, and isotropy.",
+              "misconception_tag": "core-measures-fully-faithful",
+              "refuting_touchstone": "The mapping-anima defect $\\lVert \\mathrm{hofib}_g(F_{X;a,a'}) \\rVert_n$",
+              "two_sentence_diagnosis": "Core fibers live over objects $y$ and cannot see directed morphisms; full faithfulness is measured by the separate mapping-anima defect over $g \\in \\mathrm{Map}(F_X a, F_X a')$. Conflating the two loses all morphism-level information."
+            },
+            {
+              "id": "D10-R1-X2",
+              "option_tex": "Contractibility, emptiness, and isomorphism classes.",
+              "misconception_tag": "truncation-levels-shuffled",
+              "refuting_touchstone": "$q : \\mathbb{Z} \\twoheadrightarrow \\mathbb{Z}/2\\mathbb{Z}$, with an inhabited but non-contractible section space",
+              "two_sentence_diagnosis": "$(-1)$-truncation detects inhabitation, which is strictly weaker than contractibility, as the section space of $q$ shows. The levels are emptiness, isomorphism classes, then the full homotopy type."
+            },
+            {
+              "id": "D10-R1-X3",
+              "option_tex": "The number of objects of $\\mathcal{A}(X)$ mapped onto $y$ on the nose.",
+              "misconception_tag": "strict-fiber",
+              "refuting_touchstone": "The homotopy pullback $\\mathcal{A}(X)^{\\simeq} \\times^h_{\\mathcal{B}(X)^{\\simeq}} \\{y\\}$",
+              "two_sentence_diagnosis": "The homotopy fiber consists of pairs $(a, F_X a \\simeq y)$ up to equivalence, not of objects with $F_X a = y$ strictly. Strict fibers are not invariant under equivalence of categories."
+            }
+          ]
+        },
+        {
+          "id": "D10-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "In the topos-logical specialization, why is $T = (\\mathbf{Topos} \\setminus \\mathbf{Mod}(A)) \\cup \\mathbf{Mod}(B)$ not an acceptable residuum?",
+          "correct": {
+            "id": "D10-R2-C",
+            "option_tex": "Although $\\mathbf{Mod}(A) \\cap T = \\mathbf{Mod}(B)$, $T$ is generally non-admissible (Dogma); admissible residua are inclusion-maximal probe-closed extents between $H \\cap C$ and $T$.",
+            "confirmation": "$T$ merely restates external implication, which is the Triviality Trap. Restricting to an admissible probe-closed lattice $\\mathcal{M}(\\mathcal{P})$ replaces $T$ by the Pareto Residuum Frontier $\\mathrm{Res}_{\\mathcal{P}}^{\\min}(H \\Rightarrow C)$."
+          },
+          "distractors": [
+            {
+              "id": "D10-R2-X1",
+              "option_tex": "Because $\\mathbf{Mod}(A) \\cap T \\neq \\mathbf{Mod}(B)$.",
+              "misconception_tag": "T-wrong-intersection",
+              "refuting_touchstone": "The Boolean tautology $A \\wedge (A \\to B) \\leftrightarrow B$",
+              "two_sentence_diagnosis": "The identity $\\mathbf{Mod}(A) \\cap T = \\mathbf{Mod}(B)$ holds by elementary set algebra, since $\\mathbf{Mod}(B) \\subseteq \\mathbf{Mod}(A)$. $T$ is rejected for triviality, not for falsity."
+            },
+            {
+              "id": "D10-R2-X2",
+              "option_tex": "Because $T$ coincides with the internal implication class $\\mathbf{Mod}(A \\to_{\\mathrm{int}} B)$, which is already known.",
+              "misconception_tag": "external-equals-internal",
+              "refuting_touchstone": "A non-two-valued topos such as $\\mathbf{Sh}(B)$ with $B \\neq 2$",
+              "two_sentence_diagnosis": "In non-two-valued topoi the external implication $(\\mathcal{E} \\models A) \\implies (\\mathcal{E} \\models B)$ differs from internal validity of $A \\to B$, and the definition keeps the two distinct. The problem with $T$ is that it is a tautological restatement (Dogma), not that it equals an internal class."
+            },
+            {
+              "id": "D10-R2-X3",
+              "option_tex": "Because a residuum must be a sentence in the language of $\\mathcal{D}_1$.",
+              "misconception_tag": "residuum-is-sentence",
+              "refuting_touchstone": "External projectivity of $1_{\\mathcal{E}}$ for $\\mathrm{IAC} \\Rightarrow \\mathrm{AC}$",
+              "two_sentence_diagnosis": "Admissibility demands the opposite: residua are orthogonal structural invariants of $\\mathcal{D}_0$, not sentences drawn from $\\mathcal{D}_1$. For $\\mathrm{IAC} \\Rightarrow \\mathrm{AC}$, external projectivity of $1_{\\mathcal{E}}$ is such an invariant."
+            }
+          ]
+        },
+        {
+          "id": "D10-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "How does a CRM residuum differ from a Caramello Morita bridge?",
+          "correct": {
+            "id": "D10-R3-C",
+            "option_tex": "Residua measure homotopy-fiber defects across doctrines $\\mathcal{D}_0 \\supsetneq \\mathcal{D}_1$ of unequal strength, while bridges transfer properties between presentations of one classifying topos.",
+            "confirmation": "Caramello compares theories $T_1, T_2$ with $\\mathcal{E}[T_1] \\simeq \\mathcal{E}[T_2]$ through alternative sites. CRM asks which invariant carves $\\mathcal{D}_1$ out of $\\mathcal{D}_0$, as with $\\mathbf{Mod}(\\mathrm{AC}) \\subsetneq \\mathbf{Mod}(\\mathrm{IAC})$."
+          },
+          "distractors": [
+            {
+              "id": "D10-R3-X1",
+              "option_tex": "There is no difference: the Fundamental Equivalence is just Morita equivalence.",
+              "misconception_tag": "residuum-is-morita",
+              "refuting_touchstone": "Russell's socks summit vs. $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}} \\in \\mathbf{Mod}(\\mathrm{IAC}) \\setminus \\mathbf{Mod}(\\mathrm{AC})$",
+              "two_sentence_diagnosis": "The socks summit is a Morita equivalence with no strength gap, whereas $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ witnesses a genuine gap between $\\mathrm{IAC}$ and $\\mathrm{AC}$. The Fundamental Equivalence $\\mathcal{D}_0 + \\mathrm{Res}(\\kappa) \\iff \\mathcal{D}_1$ is about the latter."
+            },
+            {
+              "id": "D10-R3-X2",
+              "option_tex": "Residua need a single classifying topos, while bridges compare different topoi.",
+              "misconception_tag": "roles-swapped",
+              "refuting_touchstone": "$\\mathcal{E}[T_1] \\simeq \\mathcal{E}[T_2]$ in Caramello's method",
+              "two_sentence_diagnosis": "It is Caramello's bridges that require one shared classifying topos. Residua range over whole classes of universes $\\mathcal{D}_0$, such as all topoi satisfying $\\mathrm{IAC}$."
+            },
+            {
+              "id": "D10-R3-X3",
+              "option_tex": "Residua are defined only for $1$-categories, bridges only for $(\\infty,1)$-topoi.",
+              "misconception_tag": "dimension-restriction",
+              "refuting_touchstone": "Axis V over $\\mathrm{Cat}^R_{(\\infty,\\infty)}$ with the step-product $\\mathcal{Q}$",
+              "two_sentence_diagnosis": "Definition 1.2.1 allows categories, $2$-categories and $(\\infty,2)$-categories as doctrines, and Axis V runs residua over $\\mathrm{Cat}^R_{(\\infty,\\infty)}$ with $\\mathcal{Q}$ as Touchstone. Dimension is not the distinguishing feature."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "slug": "tri-modal-factorization",
+      "module": "chapter1",
+      "title": "The three obstruction modes: Immanent vs. Transcendent splitting, object phantom vs. point witness",
+      "target_id": "prop:tri-modal-factorization",
+      "related_ids": [
+        "def:residuum",
+        "thm:finset-infinity-residua"
+      ],
+      "touchstones": [
+        "BL_BZ2",
+        "TS_T_ODD",
+        "BL_FINSET",
+        "TS_STEP_Q"
+      ],
+      "rungs": [
+        {
+          "id": "D11-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "Which pairing of the Mode (i) polarities with choice principles is correct?",
+          "correct": {
+            "id": "D11-R1-C",
+            "option_tex": "Immanent $\\lVert \\Pi_f(p) \\rVert_{-1} \\simeq 1_{\\mathcal{E}/Y}$ characterizes $\\mathrm{IAC}$; Transcendent $\\lVert \\Gamma_{\\mathcal{E}/Y}(\\Pi_f(p)) \\rVert_{-1} \\simeq 1_{\\mathbf{Set}}$ characterizes $\\mathrm{EAC}$.",
+            "confirmation": "Truncating inside the slice tests internal splitting, while applying global sections first tests external sections, because $\\Gamma_{\\mathcal{E}/Y}(\\Pi_f(p)) \\cong \\mathrm{Sect}_{\\mathcal{E}}(p)$. $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ passes the first test and fails the second."
+          },
+          "distractors": [
+            {
+              "id": "D11-R1-X1",
+              "option_tex": "Immanent splitting characterizes $\\mathrm{EAC}$ and Transcendent splitting characterizes $\\mathrm{IAC}$.",
+              "misconception_tag": "polarity-swap",
+              "refuting_touchstone": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$: $\\mathrm{IAC}$ holds, $\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$",
+              "two_sentence_diagnosis": "In $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ internal splitting holds while the free orbit has no global section. With the labels swapped, this Touchstone would satisfy $\\mathrm{EAC}$ and fail $\\mathrm{IAC}$, which is false."
+            },
+            {
+              "id": "D11-R1-X2",
+              "option_tex": "The two polarities coincide in every Boolean topos.",
+              "misconception_tag": "boolean-collapses-polarity",
+              "refuting_touchstone": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$, which is Boolean",
+              "two_sentence_diagnosis": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ is Boolean yet separates the two polarities. Booleanness follows from $\\mathrm{IAC}$ by Diaconescu, but neither implies external projectivity of $1$."
+            },
+            {
+              "id": "D11-R1-X3",
+              "option_tex": "$\\lVert \\mathcal{T}_{\\mathrm{odd}} \\rVert_{-1} \\simeq 1_{\\mathbf{Nom}}$ shows that $\\mathbf{Nom} \\models \\mathrm{IAC}$.",
+              "misconception_tag": "mere-epi-as-iac",
+              "refuting_touchstone": "$e : \\coprod_{n} \\mathcal{P}_{n+1}(\\mathbb{A}) \\twoheadrightarrow \\Delta\\mathbb{N}$ in $\\mathbf{Nom}$",
+              "two_sentence_diagnosis": "Over $f = \\mathrm{id}_1$ that truncation only reflects that $\\mathcal{T}_{\\mathrm{odd}} \\to 1$ is epic. $\\mathbf{Nom}$ refutes $\\mathrm{IAC}$, since $e^{\\Delta\\mathbb{N}}$ admits no finitely supported lift of $\\mathrm{id}_{\\Delta\\mathbb{N}}$."
+            }
+          ]
+        },
+        {
+          "id": "D11-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "For $q : \\mathbb{Z} \\twoheadrightarrow \\mathbb{Z}/2\\mathbb{Z}$, which statement about section fibers is correct?",
+          "correct": {
+            "id": "D11-R2-C",
+            "option_tex": "The set-level section space is inhabited but not contractible, while the abelian-group section fiber is empty.",
+            "confirmation": "$s_1(1) = 1$ and $s_3(1) = 3$ are distinct set sections, so $(-1)$-connected inhabitation is strictly weaker than contractibility. Any additive $s$ forces $2 s(1) = s(0) = 0$ in $\\mathbb{Z}$, hence $s(1) = 0$, so no homomorphic section exists."
+          },
+          "distractors": [
+            {
+              "id": "D11-R2-X1",
+              "option_tex": "The set-level section space is contractible, since sections are unique up to homotopy.",
+              "misconception_tag": "inhabited-is-contractible",
+              "refuting_touchstone": "The distinct sections $s_1 \\neq s_3$",
+              "two_sentence_diagnosis": "A set has no non-trivial paths, so two distinct sections $s_1 \\neq s_3$ make it non-contractible. Lean certifies this as $\\texttt{not\\_intToZMod2TypeMode\\_contractible}$."
+            },
+            {
+              "id": "D11-R2-X2",
+              "option_tex": "An abelian-group section exists: send $1 \\mapsto 1$.",
+              "misconception_tag": "additive-section-exists",
+              "refuting_touchstone": "$2 \\cdot s(1) = s(0) = 0$ in $\\mathbb{Z}$",
+              "two_sentence_diagnosis": "$1 \\mapsto 1$ is not additive, since $1 + 1 = 0$ in $\\mathbb{Z}/2\\mathbb{Z}$ but $1 + 1 = 2 \\neq 0$ in $\\mathbb{Z}$. $\\mathbb{Z}$ is torsion-free, so the only candidate is $s(1) = 0$, which is not a section."
+            },
+            {
+              "id": "D11-R2-X3",
+              "option_tex": "Both section spaces are empty.",
+              "misconception_tag": "set-sections-empty",
+              "refuting_touchstone": "$s_1(0) = 0,\\ s_1(1) = 1$",
+              "two_sentence_diagnosis": "$s_1$ is a set section of $q$, so the set-level space is inhabited. Only the additive structure kills sections, which is exactly the contrast the proposition draws."
+            }
+          ]
+        },
+        {
+          "id": "D11-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "Which pairing of Mode (ii) witnesses is correct?",
+          "correct": {
+            "id": "D11-R3-C",
+            "option_tex": "$\\widehat{\\mathbb{N}}_{\\mathrm{lasso}} \\in \\mathrm{Pro}(\\mathbf{FinSet}) \\setminus \\mathrm{ess.im}(\\mathbf{FinSet})$ is the object phantom, and $-1 \\in \\widehat{\\mathbb{Z}} \\setminus \\mathrm{range}(\\mathbb{N})$ is the point-level certificate along $\\mathbb{N} \\to \\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$.",
+            "confirmation": "A completion phantom is an object with empty homotopy fiber $\\mathrm{hofib}_{X_\\bullet}(\\eta) = \\emptyset$, and $\\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$ is not equivalent to any finite set. Lean's $\\texttt{TowerPhantomMode}$ certifies non-surjectivity on points via $-1$."
+          },
+          "distractors": [
+            {
+              "id": "D11-R3-X1",
+              "option_tex": "The element $-1 \\in \\widehat{\\mathbb{Z}}$ is itself the phantom object.",
+              "misconception_tag": "point-as-phantom",
+              "refuting_touchstone": "$\\texttt{profiniteLassoTowerMode\\_hasPhantom}$ (set-range witness)",
+              "two_sentence_diagnosis": "$-1$ is an element, not an object of $\\mathrm{Pro}(\\mathbf{FinSet})$; it certifies that the points of the phantom are not exhausted by $\\mathbb{N}$. The phantom is the pro-object $\\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$."
+            },
+            {
+              "id": "D11-R3-X2",
+              "option_tex": "$\\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$ is a phantom because it has no points at all.",
+              "misconception_tag": "phantom-pointless",
+              "refuting_touchstone": "$\\mathbb{N} \\to \\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$ and the section $\\widehat{\\mathbb{Z}} \\hookrightarrow \\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$",
+              "two_sentence_diagnosis": "$\\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$ has many points: $\\mathbb{N}$ maps into it and $\\widehat{\\mathbb{Z}}$ embeds via $\\texttt{zHatToProfiniteLasso}$. It is a phantom because it lies outside the essential image of $\\mathbf{FinSet}$."
+            },
+            {
+              "id": "D11-R3-X3",
+              "option_tex": "Mode (ii) phantoms are just Mode (i) failures, since both are empty fibers.",
+              "misconception_tag": "modes-merged",
+              "refuting_touchstone": "$\\mathbf{FinSet}$: every Choice residuum vanishes, yet $\\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$ exists",
+              "two_sentence_diagnosis": "In $\\mathbf{FinSet}$ every epimorphism splits, so Mode (i) is trivial, yet the completion phantom $\\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$ survives. The modes evaluate different targets: sections versus completion units."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "slug": "framed-equipments",
+      "module": "chapter1",
+      "title": "Framed equipments: axiom encoding vs. Morita invariance",
+      "target_id": "rem:framed-equipments",
+      "related_ids": [
+        "def:comparison-triple",
+        "def:residuum"
+      ],
+      "touchstones": [
+        "BL_BZ2"
+      ],
+      "rungs": [
+        {
+          "id": "D12-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "Remark 1.2.4 separates two logically independent steps. Which?",
+          "correct": {
+            "id": "D12-R1-C",
+            "option_tex": "The modeling choice encoding an informal principle $\\Phi$ as a comparison datum $\\alpha_\\Phi$, and the Morita-invariant residuum $\\mathrm{Res}(\\kappa_\\Phi)$, which depends only on the equivalence class of the comparison in $\\mathbb{D}$.",
+            "confirmation": "Choosing which covers test Choice or which completion tests infinity is a modeling decision. Once that encoding is fixed, the residuum is invariant under equivalence of comparisons inside the framed equipment."
+          },
+          "distractors": [
+            {
+              "id": "D12-R1-X1",
+              "option_tex": "Choosing a base topos $\\mathcal{S}$, then choosing a site presentation.",
+              "misconception_tag": "steps-are-base-and-site",
+              "refuting_touchstone": "Relativization Directions 1 and 2 of §1.7",
+              "two_sentence_diagnosis": "Varying the base $\\mathcal{S}$ is Relativization Direction 2 of §1.7, a different theme. Remark 1.2.4 separates encoding a principle from computing its Morita-invariant residuum."
+            },
+            {
+              "id": "D12-R1-X2",
+              "option_tex": "Proving the residuum in Lean, then proving it in prose.",
+              "misconception_tag": "steps-are-verification-tiers",
+              "refuting_touchstone": "The Two-Tier Blueprint Standard (leanok vs. leanwitness nodes)",
+              "two_sentence_diagnosis": "Verification tier is a provenance question about how a claim is checked. The remark's two steps are mathematical: encoding $\\Phi$ as $\\alpha_\\Phi$, then computing $\\mathrm{Res}(\\kappa_\\Phi)$."
+            },
+            {
+              "id": "D12-R1-X3",
+              "option_tex": "Choosing a cleavage, then choosing an adjoint.",
+              "misconception_tag": "steps-are-cleavage-adjoint",
+              "refuting_touchstone": "$\\texttt{DoctrinalFibration}$ without a chosen cleavage",
+              "two_sentence_diagnosis": "Doctrinal fibrations deliberately carry no chosen cleavage, so no such step exists. The remark contrasts modeling an informal principle with computing its invariant residuum."
+            }
+          ]
+        },
+        {
+          "id": "D12-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Why does the book lead with concrete comparison data rather than axiomatic framed equipments?",
+          "correct": {
+            "id": "D12-R2-C",
+            "option_tex": "Concrete data keep the foundation directly computable on Touchstones, while framed $(\\infty,2)$-equipments (Shulman; Haugseng–Hebestreit–Linskens–Nuiten) organize the comparisons globally.",
+            "confirmation": "Concrete mate squares and fiber defects can be evaluated on $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$, $R_2$ or $\\mathcal{Q}$ by hand or in Lean. The equipment is the global organizing structure, not a prerequisite."
+          },
+          "distractors": [
+            {
+              "id": "D12-R2-X1",
+              "option_tex": "Because framed equipments cannot express the calculus of mates.",
+              "misconception_tag": "equipments-lack-mates",
+              "refuting_touchstone": "The higher calculus of mates for two-variable fibrations (Haugseng–Hebestreit–Linskens–Nuiten)",
+              "two_sentence_diagnosis": "The remark cites Haugseng–Hebestreit–Linskens–Nuiten precisely for the higher calculus of mates in this setting. The choice is expository and computational, not a limitation of equipments."
+            },
+            {
+              "id": "D12-R2-X2",
+              "option_tex": "Because Morita invariance fails at the level of framed equipments.",
+              "misconception_tag": "equipments-not-morita",
+              "refuting_touchstone": "$\\mathrm{Res}(\\kappa_\\Phi)$ depends only on the class of the comparison in $\\mathbb{D}$",
+              "two_sentence_diagnosis": "Morita invariance is exactly what the equipment guarantees: the residuum depends only on the equivalence class of the comparison inside $\\mathbb{D}$. Nothing fails at the equipment level."
+            },
+            {
+              "id": "D12-R2-X3",
+              "option_tex": "Because comparison data must be strictly $1$-categorical.",
+              "misconception_tag": "strictness-required",
+              "refuting_touchstone": "$(\\infty,2)$-doctrines in Definition 1.2.1",
+              "two_sentence_diagnosis": "Doctrines may be $2$-categories or $(\\infty,2)$-categories, and the remark itself names framed $(\\infty,2)$-equipments. Strictness is not the reason."
+            }
+          ]
+        },
+        {
+          "id": "D12-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "Which scenario shows that the modeling-choice step is load-bearing?",
+          "correct": {
+            "id": "D12-R3-C",
+            "option_tex": "Encoding Choice via external global sections versus internal slice splitting yields different comparisons, so $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ lies inside one vanishing locus but outside the other.",
+            "confirmation": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ satisfies the internal ($\\mathrm{IAC}$) encoding but fails the external ($\\mathrm{EAC}$) one. The residuum is Morita-invariant only after the encoding $\\alpha_\\Phi$ has been fixed."
+          },
+          "distractors": [
+            {
+              "id": "D12-R3-X1",
+              "option_tex": "Changing the cleavage used in Lean changes the residuum.",
+              "misconception_tag": "cleavage-changes-residuum",
+              "refuting_touchstone": "The cleavage-free $\\texttt{DoctrinalFibration}$",
+              "two_sentence_diagnosis": "With no chosen cleavage there is nothing to change, and Cartesian lifts are unique up to unique isomorphism anyway. Different encodings of the principle, not cleavages, change the residuum."
+            },
+            {
+              "id": "D12-R3-X2",
+              "option_tex": "Replacing $\\kappa_\\Phi$ by an equivalent comparison changes $\\mathrm{Res}(\\kappa_\\Phi)$.",
+              "misconception_tag": "equivalent-comparison-changes",
+              "refuting_touchstone": "Morita invariance of $\\mathrm{Res}$ inside $\\mathbb{D}$",
+              "two_sentence_diagnosis": "This is precisely what Morita invariance forbids: equivalent comparisons in $\\mathbb{D}$ have the same residuum. Load-bearing differences come from inequivalent encodings."
+            },
+            {
+              "id": "D12-R3-X3",
+              "option_tex": "Presenting $\\mathcal{E}$ by $T_1$ instead of $T_2$ changes the Choice residuum of $\\mathcal{E}$.",
+              "misconception_tag": "presentation-changes-residuum",
+              "refuting_touchstone": "$\\mathcal{B}(T_1) \\simeq \\mathcal{B}(T_2)$",
+              "two_sentence_diagnosis": "Topos-level invariants depend only on $\\mathcal{E}$, not on which theory presents it, so $T_1$ and $T_2$ give the same answers. Presentation dependence is a syntactic phenomenon (Theorem I.13), not a change of residuum."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "slug": "anchor-witnesses",
+      "module": "chapter1",
+      "title": "The five Touchstones, the $\\mathrm{Der}_\\phi$-pseudo-torsor on $R_2$, and $\\mathcal{A}_k = \\mathcal{M}_{k+1}$",
+      "target_id": "rem:anchor-witnesses",
+      "related_ids": [
+        "tab:five-axis-master"
+      ],
+      "touchstones": [
+        "TS_T_ODD",
+        "TS_R2",
+        "TS_STEP_Q",
+        "TS_F3",
+        "TS_QE0"
+      ],
+      "rungs": [
+        {
+          "id": "D13-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "Which axis assignment of the five Touchstones matches Remark 1.2.5?",
+          "correct": {
+            "id": "D13-R1-C",
+            "option_tex": "$\\mathcal{T}_{\\mathrm{odd}}$: Axes I and II; $R_2$: Axis IV; $\\mathcal{Q}$: Axes III and V; $F_3$: Axis V and site geometry; $\\mathcal{Q}_{E_0}$: Axes I, III and V.",
+            "confirmation": "These are exactly the axis labels in the remark's itemized list. Each Touchstone calibrates its axes through a concrete, hand-checkable obstruction."
+          },
+          "distractors": [
+            {
+              "id": "D13-R1-X1",
+              "option_tex": "$\\mathcal{T}_{\\mathrm{odd}}$: Axis III; $R_2$: Axis I; $\\mathcal{Q}$: Axis IV; $F_3$: Axis II; $\\mathcal{Q}_{E_0}$: Axis V.",
+              "misconception_tag": "axes-scrambled",
+              "refuting_touchstone": "$\\Gamma(\\mathcal{T}_{\\mathrm{odd}}) = \\emptyset$ in $\\mathbf{Nom}$ (a splitting failure)",
+              "two_sentence_diagnosis": "$\\mathcal{T}_{\\mathrm{odd}}$ witnesses failed splitting, a Choice (Axis I) phenomenon, and $R_2$ is a $2$-torsion $\\delta$-ring (Axis IV). The scrambled assignment detaches each witness from the obstruction it actually computes."
+            },
+            {
+              "id": "D13-R1-X2",
+              "option_tex": "All five Touchstones live on Axis I, since they all refute $\\mathrm{AC}$.",
+              "misconception_tag": "all-choice",
+              "refuting_touchstone": "$F_3 = \\partial\\Delta^2$: failure of directed cubical amalgamation",
+              "two_sentence_diagnosis": "$F_3$ obstructs cubical $n$-amalgamation by closing a directed cycle, which has nothing to do with Choice. The Touchstones span all five axes."
+            },
+            {
+              "id": "D13-R1-X3",
+              "option_tex": "$R_2$ calibrates Axis III, because $2\\eta = 0$ is an infinity phenomenon.",
+              "misconception_tag": "torsion-as-infinity",
+              "refuting_touchstone": "$R_2 = \\mathbb{Z}[\\eta]/(2\\eta, \\eta^2)$ at $p = 2$",
+              "two_sentence_diagnosis": "$2\\eta = 0$ is $2$-torsion, which belongs to the characteristic / $p$-torsion Axis IV. Axis III concerns natural numbers objects and completions such as $\\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$."
+            }
+          ]
+        },
+        {
+          "id": "D13-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Which statement about $R_2 = \\mathbb{Z}[\\eta]/(2\\eta, \\eta^2)$ is correct?",
+          "correct": {
+            "id": "D13-R2-C",
+            "option_tex": "Two $\\delta$-structures $\\delta_0(\\eta) = 0$ and $\\delta_1(\\eta) = \\eta$ lift the augmentation Frobenius $\\phi(a + b\\eta) = a$, so $\\pi_0\\,\\mathrm{hofib}_{(R,\\phi)}(U^{\\simeq})$ is a $\\mathrm{Der}_\\phi$-pseudo-torsor.",
+            "confirmation": "Joyal's identity $\\delta(x + y) = \\delta(x) + \\delta(y) - xy$ permits both lifts, and $\\phi(\\eta) = \\eta^2 + 2\\delta(\\eta) = 0$ in each case. The fiber is a torsor whenever inhabited, and it is non-trivial on $(R_2, \\phi_{\\mathrm{aug}})$."
+          },
+          "distractors": [
+            {
+              "id": "D13-R2-X1",
+              "option_tex": "Its Frobenius lift is $\\phi = \\mathrm{id}$, since $\\eta^2 = 0$.",
+              "misconception_tag": "frobenius-identity",
+              "refuting_touchstone": "$\\phi(\\eta) = \\eta^2 + 2\\delta(\\eta) = 0$",
+              "two_sentence_diagnosis": "For either lift, $\\phi(\\eta) = \\eta^2 + 2\\delta(\\eta) = 0 \\neq \\eta$, so $\\phi$ is the augmentation $a + b\\eta \\mapsto a$, never the identity. Treating $\\phi$ as $\\mathrm{id}$ erases the torsion phenomenon."
+            },
+            {
+              "id": "D13-R2-X2",
+              "option_tex": "$R_2 \\cong \\mathbb{Z} \\times \\mathbb{F}_2$ as commutative rings.",
+              "misconception_tag": "additive-iso-as-ring-iso",
+              "refuting_touchstone": "$\\eta \\neq 0$ with $\\eta^2 = 0$",
+              "two_sentence_diagnosis": "$R_2 \\cong \\mathbb{Z} \\oplus \\mathbb{F}_2$ holds only for additive groups. $\\mathbb{Z} \\times \\mathbb{F}_2$ is reduced, while $R_2$ has the non-zero nilpotent $\\eta$, so they are not isomorphic rings."
+            },
+            {
+              "id": "D13-R2-X3",
+              "option_tex": "The $\\delta$-structure over $\\phi$ is unique, as for every ring.",
+              "misconception_tag": "delta-unique",
+              "refuting_touchstone": "$\\delta_0(\\eta) = 0$ vs. $\\delta_1(\\eta) = \\eta$",
+              "two_sentence_diagnosis": "Uniqueness of $\\delta$-lifts holds for $p$-torsion-free rings, where $\\delta(x) = (\\phi(x) - x^p)/p$, but $R_2$ has $2$-torsion ($2\\eta = 0$) and admits both $\\delta_0$ and $\\delta_1$. That non-uniqueness is the Axis IV residuum."
+            }
+          ]
+        },
+        {
+          "id": "D13-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "Which statement about the step-product Touchstone is correct?",
+          "correct": {
+            "id": "D13-R3-C",
+            "option_tex": "In $\\mathcal{A}_k = \\mathcal{M}_{k+1}$, $\\mathrm{Hom}(1_k, 1_k) = \\mathcal{M}_k \\not\\simeq *$ while the other three homs are contractible, and $\\mathrm{Hom}_{\\mathcal{Q}}(e^{(m)}, e^{(r)})$ has rank $\\min(m, r)$.",
+            "confirmation": "Only the diagonal hom at $1_k$ carries $k$-dimensional structure, so the prefixes $e^{(m)}$ and $e^{(r)}$ interact only on their common $\\min(m, r)$ coordinates. Their truncations assemble into the Postnikov phantom $X_\\bullet \\in RL(\\mathcal{Q}) \\setminus \\mathcal{Q}$."
+          },
+          "distractors": [
+            {
+              "id": "D13-R3-X1",
+              "option_tex": "All four homs of $\\mathcal{A}_k$ equal $\\mathcal{M}_k$, giving rank $\\max(m, r)$.",
+              "misconception_tag": "all-homs-nontrivial",
+              "refuting_touchstone": "$\\mathrm{Hom}(0_k, 1_k) \\simeq *$",
+              "two_sentence_diagnosis": "The off-diagonal homs and the hom at $0_k$ are contractible, so coordinates where either sequence is $0$ contribute nothing. The rank is therefore $\\min(m, r)$, not $\\max(m, r)$."
+            },
+            {
+              "id": "D13-R3-X2",
+              "option_tex": "$\\mathcal{Q}$ is a stable $(\\infty,1)$-topos.",
+              "misconception_tag": "stable-topos",
+              "refuting_touchstone": "Strict initiality collapses any stable $(\\infty,1)$-topos to $*$",
+              "two_sentence_diagnosis": "Strict initiality forces any stable $(\\infty,1)$-topos to be trivial, so the phrase is degenerate. $\\mathcal{Q}$ is a gaunt step-product of finite $(k+1)$-categories inside $\\prod_k \\mathcal{A}_k$."
+            },
+            {
+              "id": "D13-R3-X3",
+              "option_tex": "Its phantom separates $\\mathrm{Cat}^R$ from $\\mathrm{Cat}^{\\mathrm{coind}}$ using topological spheres.",
+              "misconception_tag": "wrong-ladder-tier",
+              "refuting_touchstone": "$X_\\bullet \\in RL(\\mathcal{Q}) \\setminus \\mathcal{Q}$",
+              "two_sentence_diagnosis": "The phantom separates $\\mathrm{Cat}^\\omega_{(\\infty,\\infty)}$ from $\\mathrm{Cat}^L_{(\\infty,\\infty)}$, and it does so without topological spheres. The remark is explicit on both points."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "slug": "doctrinal-philosophy",
+      "module": "chapter1",
+      "title": "Doctrinal philosophies: Dogma, Scotoma vs. Evanescent Residuum, Pareto Schism",
+      "target_id": "def:doctrinal-philosophy",
+      "related_ids": [
+        "prop:anti-casuistry-schism",
+        "prose:ch1-admissibility-triviality-trap-pareto"
+      ],
+      "touchstones": [
+        "TS_T_ODD",
+        "TS_QE0",
+        "BL_EFF"
+      ],
+      "rungs": [
+        {
+          "id": "D14-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "What does the Pareto Residuum Frontier $\\mathrm{Res}_{\\mathcal{P}}^{\\min}(H \\Rightarrow C)$ consist of?",
+          "correct": {
+            "id": "D14-R1-C",
+            "option_tex": "All inclusion-maximal $\\mathcal{M}(\\mathcal{P})$-closed extents $E$ with $H \\cap C \\subseteq E \\subseteq T$, where $T = (\\mathbb{D} \\setminus H) \\cup C$.",
+            "confirmation": "$E \\subseteq T$ is equivalent to $H \\cap E \\subseteq C$, so each extent is a probe-definable condition that forces $C$ together with $H$. Maximality selects the deductively weakest such conditions."
+          },
+          "distractors": [
+            {
+              "id": "D14-R1-X1",
+              "option_tex": "The single smallest closed extent containing $H \\cap C$.",
+              "misconception_tag": "minimal-not-maximal",
+              "refuting_touchstone": "The two extents $\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}\\})$ and $\\mathrm{Ext}(\\{\\mathrm{Localic}\\})$",
+              "two_sentence_diagnosis": "The frontier takes inclusion-maximal extents, i.e. the weakest conditions, and there may be several of them. In the four-topos suite there are two incomparable ones."
+            },
+            {
+              "id": "D14-R1-X2",
+              "option_tex": "Always just $\\{T\\}$, because $T$ is always closed.",
+              "misconception_tag": "T-always-closed",
+              "refuting_touchstone": "$T = \\{\\mathbf{Set}, \\mathbf{Set}^{\\mathcal{M}_1}, \\mathbf{Set}^{V^{\\mathrm{op}}}\\}$ in the four-topos suite",
+              "two_sentence_diagnosis": "$\\mathrm{Res}^{\\min} = \\{T\\}$ is exactly the Dogma regime, which occurs only when $T$ happens to be closed. In the four-topos suite no probe is shared by all of $T$, so its closure is the whole suite and $T$ is not closed."
+            },
+            {
+              "id": "D14-R1-X3",
+              "option_tex": "All closed extents $E$ contained in the hypothesis class $H$.",
+              "misconception_tag": "inside-hypothesis",
+              "refuting_touchstone": "$\\mathrm{Ext}(\\{\\mathrm{Localic}\\}) \\ni \\mathbf{Set}^{V^{\\mathrm{op}}} \\notin H = \\{\\mathbf{Set}, \\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}\\}$",
+              "two_sentence_diagnosis": "Residua are conditions added to $H$, so they need not lie inside $H$: $\\mathrm{Ext}(\\{\\mathrm{Localic}\\})$ contains $\\mathbf{Set}^{V^{\\mathrm{op}}} \\notin H$. What is required is $H \\cap E \\subseteq C$."
+            }
+          ]
+        },
+        {
+          "id": "D14-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "How do a Scotoma and an Evanescent Residuum differ?",
+          "correct": {
+            "id": "D14-R2-C",
+            "option_tex": "A Scotoma is probe blindness ($\\mathrm{Cl}_{\\mathcal{P}}(K) \\not\\subseteq T$, e.g. $H^1(-;\\mathbb{Z}/2\\mathbb{Z})$ blind to $\\mathcal{T}_{\\mathrm{odd}}$), whereas an Evanescent Residuum separates cleanly yet has no maximal closed extent, so $\\mathrm{Res}^{\\min} = \\emptyset$.",
+            "confirmation": "A Scotoma is cured by enlarging $\\mathcal{P}$ to a separating Aperture. Evanescence comes from an infinite ascending chain without a top, as with $\\{j > \\mathrm{id}_\\Omega\\}$ in $\\mathbf{LTT}(\\mathcal{E}\\mathrm{ff})$."
+          },
+          "distractors": [
+            {
+              "id": "D14-R2-X1",
+              "option_tex": "Both mean $\\mathrm{Res}^{\\min} = \\emptyset$ because the probes are too weak.",
+              "misconception_tag": "evanescence-is-blindness",
+              "refuting_touchstone": "The strict cone $\\{j \\in \\mathbf{LTT}(\\mathcal{E}\\mathrm{ff}) \\mid j > \\mathrm{id}_\\Omega\\}$",
+              "two_sentence_diagnosis": "In the evanescent case the probes separate $K$ cleanly, and emptiness comes from an ascending chain with no maximum. Adding probes cures a Scotoma but cannot supply a top for that chain."
+            },
+            {
+              "id": "D14-R2-X2",
+              "option_tex": "A Scotoma is cured by removing probes from $\\mathcal{P}$.",
+              "misconception_tag": "cure-by-restriction",
+              "refuting_touchstone": "The Aperture: equivariant $\\mathrm{EvenFinset}$-torsor detection of $[\\mathcal{T}_{\\mathrm{odd}}] \\neq 0$",
+              "two_sentence_diagnosis": "Blindness is cured by expanding $\\mathcal{P}$ to an Aperture, e.g. adding equivariant $\\mathrm{EvenFinset}$-torsor detection where $H^1(\\mathbf{Nom}; \\Delta(\\mathbb{Z}/2\\mathbb{Z})) = 0$ is blind. Removing probes only worsens blindness."
+            },
+            {
+              "id": "D14-R2-X3",
+              "option_tex": "Polish $\\pi_0^{\\mathrm{Pol}}$ applied to $\\mathcal{Q}_{E_0}$ is an Evanescent Residuum.",
+              "misconception_tag": "scotoma-misfiled",
+              "refuting_touchstone": "$\\pi_0^{\\mathrm{Pol}}(\\mathcal{Q}_{E_0}) \\cong *$",
+              "two_sentence_diagnosis": "$\\pi_0^{\\mathrm{Pol}}$ collapses $\\mathcal{Q}_{E_0}$ to a point and so cannot see its non-split condensed class, which makes it a Scotoma. Evanescence is reserved for chains without maxima such as $\\{j > \\mathrm{id}_\\Omega\\}$."
+            }
+          ]
+        },
+        {
+          "id": "D14-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "What is a Pareto Schism, and what witnesses one?",
+          "correct": {
+            "id": "D14-R3-C",
+            "option_tex": "$|\\mathrm{Res}_{\\mathcal{P}}^{\\min}(H \\Rightarrow C)| \\ge 2$: an antichain of incomparable maximal extents, separated by Heresy Touchstones $W \\in E_1 \\setminus E_2$.",
+            "confirmation": "In the four-topos suite $\\mathbf{Set}^{\\mathcal{M}_1}$ lies in $\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}\\})$ but not in $\\mathrm{Ext}(\\{\\mathrm{Localic}\\})$, and $\\mathbf{Set}^{V^{\\mathrm{op}}}$ does the reverse. Each is a Heresy witness, so neither extent dominates."
+          },
+          "distractors": [
+            {
+              "id": "D14-R3-X1",
+              "option_tex": "Any frontier with exactly one element.",
+              "misconception_tag": "singleton-schism",
+              "refuting_touchstone": "Dogma: $\\mathrm{Res}^{\\min} = \\{T\\}$",
+              "two_sentence_diagnosis": "A single maximal extent is the opposite of a schism, and when it equals $T$ it is Dogma. A schism means at least two incomparable extents."
+            },
+            {
+              "id": "D14-R3-X2",
+              "option_tex": "Two frontier extents with $E_1 \\subsetneq E_2$.",
+              "misconception_tag": "comparable-schism",
+              "refuting_touchstone": "Inclusion-maximality of frontier elements",
+              "two_sentence_diagnosis": "If $E_1 \\subsetneq E_2$ then $E_1$ is not inclusion-maximal and cannot belong to the frontier. Frontier elements are pairwise incomparable by construction."
+            },
+            {
+              "id": "D14-R3-X3",
+              "option_tex": "A disagreement between the internal and external logic of a topos.",
+              "misconception_tag": "schism-is-internal-external",
+              "refuting_touchstone": "The structural probes $\\mathrm{Proj}_{\\mathrm{sub}}$ and $\\mathrm{Localic}$",
+              "two_sentence_diagnosis": "The canonical schism is between two structural probes, $\\mathrm{Proj}_{\\mathrm{sub}}$ and $\\mathrm{Localic}$, and has nothing to do with internal versus external logic. Internal/external polarity is a Mode (i) distinction, not a shape of the frontier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "slug": "anti-casuistry-i-ii",
+      "module": "chapter1",
+      "title": "Apodictic closure $\\Box_\\Sigma(T)$, the Freyd cover, and $\\mathrm{Proj}_1$ vs. $\\mathrm{Proj}_{\\mathrm{sub}}$ on the diamond poset",
+      "target_id": "prop:anti-casuistry-schism",
+      "related_ids": [
+        "def:doctrinal-philosophy"
+      ],
+      "touchstones": [
+        "BL_BZ2",
+        "TS_T_ODD"
+      ],
+      "rungs": [
+        {
+          "id": "D15-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "What does Proposition 1.3.2(i) say about $\\Box_\\Sigma(T) = \\{X \\in \\mathbb{D} \\mid \\forall \\sigma \\in \\Sigma,\\ \\sigma(X) \\in T\\}$?",
+          "correct": {
+            "id": "D15-R1-C",
+            "option_tex": "It is product-closed, $\\Sigma$-invariant, contained in $T$, and the unique maximal $\\Sigma$-closed subclass of $T$, so negative stability laws alone cannot banish Dogma.",
+            "confirmation": "$\\mathrm{id} \\in \\Sigma$ gives $\\Box_\\Sigma(T) \\subseteq T$, closure under composition gives invariance, and product preservation transports product closure. Because a canonical maximal stable subclass always exists, stability rules cannot replace an explicit positive probe suite."
+          },
+          "distractors": [
+            {
+              "id": "D15-R1-X1",
+              "option_tex": "It is always empty, so stability laws by themselves eliminate Dogma.",
+              "misconception_tag": "interior-empty",
+              "refuting_touchstone": "The maximality clause: every $\\Sigma$-invariant $\\mathcal{U} \\subseteq T$ lies in $\\Box_\\Sigma(T)$",
+              "two_sentence_diagnosis": "$\\Box_\\Sigma(T)$ contains every $\\Sigma$-invariant subclass of $T$, so it is as large as stability allows, not empty. The point is that it always exists, so stability alone yields a canonical and still dogmatic bound."
+            },
+            {
+              "id": "D15-R1-X2",
+              "option_tex": "It equals $T$ for every monoid $\\Sigma$.",
+              "misconception_tag": "interior-equals-T",
+              "refuting_touchstone": "The Freyd cover $\\mathbf{Set}^{\\mathcal{C}}$ and its open subtopos $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$",
+              "two_sentence_diagnosis": "$\\Box_\\Sigma(T) = T$ only when $T$ is already $\\Sigma$-stable. Open-subtopos stability removes $\\mathbf{Set}^{\\mathcal{C}}$ from the $\\mathrm{Proj}_1$ class, because its open subtopos $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ fails $\\mathrm{Proj}_1$."
+            },
+            {
+              "id": "D15-R1-X3",
+              "option_tex": "It is an S4 closure containing $T$, rather than an interior.",
+              "misconception_tag": "interior-vs-closure",
+              "refuting_touchstone": "$\\Box_\\Sigma(T) \\subseteq T$",
+              "two_sentence_diagnosis": "$\\Box_\\Sigma(T) \\subseteq T$ and it is the largest stable subclass, the defining features of an S4 interior (necessity). A closure would contain $T$ instead."
+            }
+          ]
+        },
+        {
+          "id": "D15-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Which description of the Freyd cover $\\mathcal{C} = (\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}))_\\bot$ is correct?",
+          "correct": {
+            "id": "D15-R2-C",
+            "option_tex": "$\\mathbf{Set}^{\\mathcal{C}}$ satisfies $\\mathrm{Proj}_1$ via $\\Gamma(F) \\simeq F(\\mathrm{bot})$ and fails $\\mathrm{IAC}$, while its open subtopos $\\mathbf{Set}^{\\mathcal{C}}/U_{\\mathrm{star}} \\simeq \\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ satisfies $\\mathrm{IAC} \\wedge \\neg\\mathrm{AC}$ and refutes $\\mathrm{Proj}_1$.",
+            "confirmation": "Raw $\\mathrm{Proj}_1$ is not stable under open subtopoi, so stability banishes $\\mathbf{Set}^{\\mathcal{C}}$ from the $\\mathrm{Proj}_1$ dogma. This tightens $\\mathrm{Proj}_1$ to hereditary $\\mathrm{Proj}_{\\mathrm{sub}}$, Freyd–Ščedrov's Supports Split."
+          },
+          "distractors": [
+            {
+              "id": "D15-R2-X1",
+              "option_tex": "$\\mathbf{Set}^{\\mathcal{C}}$ satisfies $\\mathrm{IAC}$, because $\\mathrm{End}(\\mathrm{star}) = \\mathbb{Z}/2\\mathbb{Z}$ is a group.",
+              "misconception_tag": "group-endos-imply-iac",
+              "refuting_touchstone": "The uncomplemented subterminal $\\emptyset < U_{\\mathrm{star}} < 1$",
+              "two_sentence_diagnosis": "The subterminal $U_{\\mathrm{star}}$ sits strictly between $\\emptyset$ and $1$ without a complement, so $\\mathbf{Set}^{\\mathcal{C}}$ is not Boolean and fails $\\mathrm{IAC}$ by Diaconescu. Only the open subtopos over $U_{\\mathrm{star}}$ is a group-action topos."
+            },
+            {
+              "id": "D15-R2-X2",
+              "option_tex": "$\\mathbf{Set}^{\\mathcal{C}}$ fails $\\mathrm{Proj}_1$, while its open subtopos satisfies it.",
+              "misconception_tag": "proj1-polarity-reversed",
+              "refuting_touchstone": "$\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$ in $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$",
+              "two_sentence_diagnosis": "The polarity is reversed: $\\Gamma(F) \\simeq F(\\mathrm{bot})$ makes $1$ projective in $\\mathbf{Set}^{\\mathcal{C}}$, while in $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ the free orbit has no global section. That reversal under passage to an open subtopos is the whole point."
+            },
+            {
+              "id": "D15-R2-X3",
+              "option_tex": "The Freyd cover topos is two-valued, and $\\mathrm{Proj}_1$ follows from two-valuedness.",
+              "misconception_tag": "two-valued-implies-proj1",
+              "refuting_touchstone": "$\\mathbf{Nom}$: two-valued, yet $\\Gamma(\\mathcal{G}/U) = \\emptyset$ for a proper open $U$",
+              "two_sentence_diagnosis": "$\\mathbf{Set}^{\\mathcal{C}}$ has the proper subterminal $U_{\\mathrm{star}}$, so it is not two-valued, and two-valuedness never implies $\\mathrm{Proj}_1$ anyway. $\\mathbf{Nom}$ is two-valued with $\\Gamma(\\mathcal{G}/U) = \\emptyset$ for every proper open subgroup $U$."
+            }
+          ]
+        },
+        {
+          "id": "D15-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "On the diamond poset $D_4 = \\{\\bot < l, r < \\top\\}$ (not the dihedral group), what separates $\\mathrm{Proj}_1$ from $\\mathrm{Proj}_{\\mathrm{sub}}$ in $\\mathbf{Set}^{D_4^{\\mathrm{op}}}$?",
+          "correct": {
+            "id": "D15-R3-C",
+            "option_tex": "The top element forces $\\mathrm{Proj}_1$ ($\\Gamma(F) \\simeq F(\\top)$), but over the open subterminal $U = \\{\\bot, l, r\\}$ the presheaf $\\mathbf{y}(l) \\amalg \\mathbf{y}(r)$ splits locally without gluing at $\\bot$, refuting $\\mathrm{Proj}_{\\mathrm{sub}}$.",
+            "confirmation": "$\\mathrm{Proj}_{\\mathrm{sub}}$ demands projectivity hereditarily at every subterminal, and the open subtopos over $U$ is a V-shaped poset with no top. Lean certifies the separation as $\\texttt{diamond\\_proj1\\_not\\_projSub}$."
+          },
+          "distractors": [
+            {
+              "id": "D15-R3-X1",
+              "option_tex": "The diamond poset has no top element, so $\\mathrm{Proj}_1$ fails as well.",
+              "misconception_tag": "diamond-no-top",
+              "refuting_touchstone": "The top element $\\top$ of the diamond poset",
+              "two_sentence_diagnosis": "The diamond has a top $\\top$, and global sections of any presheaf are $F(\\top)$, so $\\mathrm{Proj}_1$ holds. The V-shape without a top appears only after restricting to $U$."
+            },
+            {
+              "id": "D15-R3-X2",
+              "option_tex": "$\\mathrm{Proj}_{\\mathrm{sub}}$ fails at the subterminal $U = \\{\\top\\}$.",
+              "misconception_tag": "wrong-subterminal",
+              "refuting_touchstone": "Subterminals of $\\mathbf{Set}^{D_4^{\\mathrm{op}}}$ are down-closed subsets",
+              "two_sentence_diagnosis": "Subterminals are down-closed sets, and $\\{\\top\\}$ is not down-closed. The failing subterminal is $U = \\{\\bot, l, r\\}$."
+            },
+            {
+              "id": "D15-R3-X3",
+              "option_tex": "Both hold, because $\\mathrm{Proj}_{\\mathrm{sub}}$ is equivalent to $\\mathrm{Proj}_1$ on posets.",
+              "misconception_tag": "projsub-equals-proj1",
+              "refuting_touchstone": "The epimorphism $\\mathbf{y}(l) \\amalg \\mathbf{y}(r) \\twoheadrightarrow U$",
+              "two_sentence_diagnosis": "That epimorphism onto $U$ has no section, because local choices at $l$ and $r$ land in different summands over $\\bot$. So $\\mathrm{Proj}_{\\mathrm{sub}}$ fails while $\\mathrm{Proj}_1$ holds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "slug": "anti-casuistry-iii",
+      "module": "chapter1",
+      "title": "The probe suite $\\{\\mathrm{IAC}, \\mathrm{Proj}_{\\mathrm{sub}}, \\mathrm{Localic}\\}$ and the $3^k 2^m$ slice subtopoi",
+      "target_id": "prop:anti-casuistry-schism",
+      "related_ids": [
+        "def:doctrinal-philosophy",
+        "tab:five-axis-master"
+      ],
+      "touchstones": [
+        "BL_BZ2",
+        "BL_SHB"
+      ],
+      "rungs": [
+        {
+          "id": "D16-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "In the four-topos suite with $\\mathcal{P} = \\{\\mathrm{IAC}, \\mathrm{Proj}_{\\mathrm{sub}}, \\mathrm{Localic}\\}$, $H = \\mathrm{Ext}(\\{\\mathrm{IAC}\\})$ and $C = \\{\\mathbf{Set}\\}$, what is the Pareto frontier?",
+          "correct": {
+            "id": "D16-R1-C",
+            "option_tex": "The incomparable pair $\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}\\})$ and $\\mathrm{Ext}(\\{\\mathrm{Localic}\\})$.",
+            "confirmation": "$\\mathbf{Set}^{\\mathcal{M}_1}$ satisfies $\\mathrm{Proj}_{\\mathrm{sub}}$ but is not localic, while $\\mathbf{Set}^{V^{\\mathrm{op}}}$ is localic but fails $\\mathrm{Proj}_1$, so neither extent contains the other. Each one cuts $H$ down to $\\{\\mathbf{Set}\\}$."
+          },
+          "distractors": [
+            {
+              "id": "D16-R1-X1",
+              "option_tex": "The single extent $\\mathrm{Ext}(\\{\\mathrm{IAC}\\})$.",
+              "misconception_tag": "hypothesis-as-residuum",
+              "refuting_touchstone": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}} \\models \\mathrm{IAC} \\wedge \\neg\\mathrm{AC}$",
+              "two_sentence_diagnosis": "$\\mathrm{Ext}(\\{\\mathrm{IAC}\\})$ contains $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}} \\notin C$, so it is not inside $T$. A residuum must cut $H$ down to $C$."
+            },
+            {
+              "id": "D16-R1-X2",
+              "option_tex": "The single extent $\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}, \\mathrm{Localic}\\})$.",
+              "misconception_tag": "conjunction-as-frontier",
+              "refuting_touchstone": "$\\mathbf{Set}^{\\mathcal{M}_1}$ and $\\mathbf{Set}^{V^{\\mathrm{op}}}$",
+              "two_sentence_diagnosis": "$\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}, \\mathrm{Localic}\\}) = \\{\\mathbf{Set}\\}$ is closed and inside $T$ but not maximal, since each single-probe extent strictly contains it. The frontier keeps the two weaker, incomparable conditions."
+            },
+            {
+              "id": "D16-R1-X3",
+              "option_tex": "Only $\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}\\})$, since localicity implies $\\mathrm{Proj}_{\\mathrm{sub}}$.",
+              "misconception_tag": "localic-implies-projsub",
+              "refuting_touchstone": "$\\mathbf{Set}^{V^{\\mathrm{op}}}$: localic, but fails $\\mathrm{Proj}_1$ on $\\mathbf{y}(a) \\amalg \\mathbf{y}(b)$",
+              "two_sentence_diagnosis": "$\\mathbf{Set}^{V^{\\mathrm{op}}}$ is localic yet fails $\\mathrm{Proj}_1$ and hence $\\mathrm{Proj}_{\\mathrm{sub}}$, so localicity does not imply it. Lean certifies the incomparability as $\\texttt{pareto\\_incomparable\\_projSub\\_localic}$."
+            }
+          ]
+        },
+        {
+          "id": "D16-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Why is $C = \\mathbf{Mod}(\\mathrm{AC}) = \\{\\mathbf{Set}\\}$ distinct from $\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}\\})$ in this suite?",
+          "correct": {
+            "id": "D16-R2-C",
+            "option_tex": "Because $\\mathbf{Set}^{\\mathcal{M}_1} \\models \\mathrm{Proj}_{\\mathrm{sub}} \\wedge \\neg\\mathrm{IAC}$, so $\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}\\}) = \\{\\mathbf{Set}, \\mathbf{Set}^{\\mathcal{M}_1}\\}$.",
+            "confirmation": "On $\\mathcal{M}_1$, the assignment $u \\mapsto e_1 \\cdot x_0$ splits surjections onto inhabited subterminals, while the $3$-element $\\Omega_{\\mathcal{M}_1}$ refutes $\\mathrm{IAC}$ via Diaconescu. Lean records the distinction as $\\texttt{choiceConcl\\_ne\\_extProj}$."
+          },
+          "distractors": [
+            {
+              "id": "D16-R2-X1",
+              "option_tex": "Because $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}} \\models \\mathrm{Proj}_{\\mathrm{sub}}$.",
+              "misconception_tag": "bz2-projsub",
+              "refuting_touchstone": "$\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$",
+              "two_sentence_diagnosis": "The free orbit $\\mathbb{Z}/2\\mathbb{Z} \\twoheadrightarrow 1$ has no global section, so $\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ fails $\\mathrm{Proj}_1$ and hence $\\mathrm{Proj}_{\\mathrm{sub}}$. The extra member of $\\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}\\})$ is $\\mathbf{Set}^{\\mathcal{M}_1}$."
+            },
+            {
+              "id": "D16-R2-X2",
+              "option_tex": "Because $\\mathbf{Set}^{\\mathcal{M}_1}$ is localic.",
+              "misconception_tag": "m1-localic",
+              "refuting_touchstone": "$e_1 \\neq 1_1$ blocks generation by subterminals",
+              "two_sentence_diagnosis": "$\\mathbf{Set}^{\\mathcal{M}_1}$ is not localic: non-triviality of $\\mathcal{M}_1$ ($e_1 \\neq 1_1$) blocks generation by subterminals. Localicity is irrelevant to why $C \\neq \\mathrm{Ext}(\\{\\mathrm{Proj}_{\\mathrm{sub}}\\})$."
+            },
+            {
+              "id": "D16-R2-X3",
+              "option_tex": "They are equal: $\\mathrm{Proj}_{\\mathrm{sub}}$ characterizes $\\mathrm{AC}$ outright.",
+              "misconception_tag": "projsub-is-ac",
+              "refuting_touchstone": "$\\mathbf{Set}^{\\mathcal{M}_1}$ with its non-Boolean $3$-element $\\Omega_{\\mathcal{M}_1}$",
+              "two_sentence_diagnosis": "$\\mathrm{Proj}_{\\mathrm{sub}}$ needs Booleanness as a partner to yield $\\mathrm{AC}$, and $\\mathbf{Set}^{\\mathcal{M}_1}$ satisfies it with a non-Boolean $3$-element $\\Omega$. Table 1.1 lists Booleanness plus ($\\mathrm{Localic}$ or $\\mathrm{Proj}_{\\mathrm{sub}}$) as the trivializer."
+            }
+          ]
+        },
+        {
+          "id": "D16-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "For a finite idempotent $\\mathcal{M}_1$-set $(X, \\rho)$ with $k$ fixed and $m$ non-fixed points, how many Lawvere–Tierney topologies does $\\mathbf{Set}^{\\mathcal{M}_1}/(X, \\rho)$ have, and how many are localic?",
+          "correct": {
+            "id": "D16-R3-C",
+            "option_tex": "$3^k 2^m$ in total, of which $2^{k+m}$ are localic and $(3^k - 2^k) 2^m$ are non-localic.",
+            "confirmation": "Each fixed point admits three nuclei ($\\mathrm{id}$, $j_{\\mathrm{loc}}$, $\\top$), two of them localic, and each non-fixed point contributes two localicity-neutral choices. Hence $3^k 2^m = 2^{k+m} + (3^k - 2^k) 2^m$."
+          },
+          "distractors": [
+            {
+              "id": "D16-R3-X1",
+              "option_tex": "$3^{k+m}$ in total, since every fiber carries three nuclei.",
+              "misconception_tag": "uniform-three",
+              "refuting_touchstone": "Equivariance $j_{\\rho(x)}(e_1 \\cdot \\omega) = e_1 \\cdot j_x(\\omega)$",
+              "two_sentence_diagnosis": "At non-fixed points, equivariance with the fixed fiber cuts the choices to two, giving the factor $2^m$. Only the $k$ fixed points carry three nuclei each."
+            },
+            {
+              "id": "D16-R3-X2",
+              "option_tex": "$2^{k+m}$ in total, all of them localic.",
+              "misconception_tag": "all-localic",
+              "refuting_touchstone": "The identity nucleus at a fixed point, with $j_a(\\{e_1\\}) = \\{e_1\\}$",
+              "two_sentence_diagnosis": "Choosing $j_a = \\mathrm{id}$ at a fixed point keeps $j_a(\\{e_1\\}) = \\{e_1\\}$, which breaks subterminal generation, so non-localic topologies exist whenever $k \\ge 1$. The localic ones number $2^{k+m}$ out of $3^k 2^m$."
+            },
+            {
+              "id": "D16-R3-X3",
+              "option_tex": "$3^k 2^m$ in total, all of them Boolean.",
+              "misconception_tag": "non-localic-boolean",
+              "refuting_touchstone": "The $3$-element fiber classifier $\\Omega_{\\mathcal{M}_1} = \\{\\emptyset < \\{e_1\\} < \\mathcal{M}_1\\}$",
+              "two_sentence_diagnosis": "On this $3$-element classifier the non-localic slice subtopoi are non-Boolean, as the proposition states. A $3$-element chain is not a Boolean algebra."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "slug": "five-axis-finset-infinity",
+      "module": "chapter1",
+      "title": "Table 1.1 trivializers and the pure Axiom-of-Infinity residua in $\\mathbf{FinSet}$",
+      "target_id": "thm:finset-infinity-residua",
+      "related_ids": [
+        "tab:five-axis-master",
+        "prose:ch1-profinite-lasso-phantom",
+        "prose:ch1-dedekind-nominal-crossing",
+        "prose:ch1-biproduct-tail-cokernel"
+      ],
+      "touchstones": [
+        "BL_FINSET",
+        "TS_T_ODD",
+        "BL_BZ2",
+        "BL_SHB",
+        "TS_QE0"
+      ],
+      "rungs": [
+        {
+          "id": "D17-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "Table 1.1 lists two trivializers for Axis I. Which pairing of doctrine and trivializer is correct?",
+          "correct": {
+            "id": "D17-R1-C",
+            "option_tex": "In $\\mathbf{Topos}$: $\\mathrm{IAC} + \\mathrm{Proj}_1$; in $\\mathbf{GTop}/\\mathbf{Set}_{\\mathrm{AC}}$: Booleanness plus ($\\mathrm{Localic}$ or $\\mathrm{Proj}_{\\mathrm{sub}}$), each equivalent to $\\mathrm{AC}$.",
+            "confirmation": "Over arbitrary elementary topoi, $\\mathrm{IAC}$ plus external projectivity of $1$ yields $\\mathrm{AC}$ (the $\\mathrm{IAC} \\Rightarrow \\mathrm{AC}$ benchmark of §1.4). For Grothendieck topoi over $\\mathbf{Set}_{\\mathrm{AC}}$, Barr–Diaconescu–Freyd identifies $\\mathrm{AC}$ with $\\mathbf{Sh}(B)$, i.e. Booleanness plus localicity."
+          },
+          "distractors": [
+            {
+              "id": "D17-R1-X1",
+              "option_tex": "Booleanness alone trivializes Axis I in $\\mathbf{Topos}$.",
+              "misconception_tag": "boolean-suffices",
+              "refuting_touchstone": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$: Boolean with $\\neg\\mathrm{AC}$",
+              "two_sentence_diagnosis": "$\\mathbf{Set}^{\\mathbb{Z}/2\\mathbb{Z}}$ is Boolean and even satisfies $\\mathrm{IAC}$, yet $\\Gamma(\\mathbb{Z}/2\\mathbb{Z}) = \\emptyset$. Booleanness must be paired with $\\mathrm{Proj}_1$, localicity or $\\mathrm{Proj}_{\\mathrm{sub}}$."
+            },
+            {
+              "id": "D17-R1-X2",
+              "option_tex": "Adjoining an $\\mathrm{NNO}$ trivializes Axis I.",
+              "misconception_tag": "nno-trivializes-choice",
+              "refuting_touchstone": "$\\mathbf{FinSet} \\models \\mathrm{AC}$ without an $\\mathrm{NNO}$",
+              "two_sentence_diagnosis": "$\\mathbf{FinSet}$ satisfies $\\mathrm{AC}$ while lacking an $\\mathrm{NNO}$, and $\\mathbf{Nom}$ has an $\\mathrm{NNO}$ while refuting $\\mathrm{AC}$. The $\\mathrm{NNO}$ is the Axis III trivializer for $\\widehat{\\mathbb{N}}_{\\mathrm{lasso}}$."
+            },
+            {
+              "id": "D17-R1-X3",
+              "option_tex": "Localicity alone trivializes Axis I in $\\mathbf{GTop}/\\mathbf{Set}_{\\mathrm{AC}}$.",
+              "misconception_tag": "localic-suffices",
+              "refuting_touchstone": "$\\mathbf{Set}^{V^{\\mathrm{op}}}$: localic, with $\\neg\\mathrm{Proj}_1$",
+              "two_sentence_diagnosis": "$\\mathbf{Set}^{V^{\\mathrm{op}}}$ is a localic Grothendieck topos that fails $\\mathrm{Proj}_1$ and $\\mathrm{IAC}$, hence $\\mathrm{AC}$. Booleanness is the indispensable partner."
+            }
+          ]
+        },
+        {
+          "id": "D17-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "In $\\mathbf{FinSet}$, which Axis III residuum appears, and what kills it?",
+          "correct": {
+            "id": "D17-R2-C",
+            "option_tex": "The profinite lasso phantom $\\widehat{\\mathbb{N}}_{\\mathrm{lasso}} = \\varprojlim L_{p,q} \\notin \\mathbf{FinSet}$, killed by adjoining an $\\mathrm{NNO}$; the Dedekind gap and the tail cokernel instead vanish under $\\neg\\mathsf{Inf}$.",
+            "confirmation": "Finite $S$-algebras generated by $x_0$ must close into lassos $s^{p+q}(x_0) = s^p(x_0)$, so $\\mu S$ survives only in $\\mathrm{Pro}(\\mathbf{FinSet})$ as $\\widehat{\\mathbb{N}}_{\\mathrm{lasso}} \\twoheadrightarrow \\widehat{\\mathbb{Z}}$. By pigeonhole $\\mathrm{Res}_{\\mathrm{Ded}}(X) = \\emptyset$, and $\\bigoplus_I A \\cong \\prod_I A$ for finite $I$."
+          },
+          "distractors": [
+            {
+              "id": "D17-R2-X1",
+              "option_tex": "A Choice residuum: some epimorphism in $\\mathbf{FinSet}$ fails to split.",
+              "misconception_tag": "finset-choice-fails",
+              "refuting_touchstone": "$\\mathbf{FinSet}$: Boolean, $1$ projective, all epimorphisms split",
+              "two_sentence_diagnosis": "Every epimorphism of finite sets has a global section, so every Choice residuum vanishes in $\\mathbf{FinSet}$. Its residua are pure Axiom-of-Infinity phenomena."
+            },
+            {
+              "id": "D17-R2-X2",
+              "option_tex": "$\\mathrm{Res}_{\\mathrm{Ded}}(X) \\neq \\emptyset$ for some finite $X$.",
+              "misconception_tag": "dedekind-gap-in-finset",
+              "refuting_touchstone": "Pigeonhole: an injective map $X \\to X$ on a finite set is bijective",
+              "two_sentence_diagnosis": "A monic endomorphism of a finite set is bijective by pigeonhole, so $\\mathrm{Res}_{\\mathrm{Ded}}(X) = \\emptyset$ throughout $\\mathbf{FinSet}$. The gap appears only with $\\mathbb{N}$, via $n \\mapsto n + 1$."
+            },
+            {
+              "id": "D17-R2-X3",
+              "option_tex": "The tail cokernel $\\prod_I A / \\bigoplus_I A$ is non-zero for finite $I$.",
+              "misconception_tag": "tail-cokernel-finite",
+              "refuting_touchstone": "$\\texttt{subsingleton\\_tailCokernel\\_of\\_fintype}$",
+              "two_sentence_diagnosis": "For finite $I$, finitely supported sums and products coincide, so the cokernel is trivial. It becomes non-zero only for $I = \\mathbb{N}$."
+            }
+          ]
+        },
+        {
+          "id": "D17-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "What does the nominal crossing point $\\mathbb{A} \\in \\mathbf{Nom}$ isolate?",
+          "correct": {
+            "id": "D17-R3-C",
+            "option_tex": "$\\mathsf{Inf} \\wedge \\neg\\mathsf{AC}_\\omega$: $\\mathbf{Nom}$ has an $\\mathrm{NNO}$, yet the Kuratowski-infinite atom object $\\mathbb{A}$ is Dedekind-finite, $\\mathrm{Mono}(\\mathbb{A}, \\mathbb{A}) = \\mathrm{Iso}(\\mathbb{A}, \\mathbb{A})$.",
+            "confirmation": "Finite support forces any injective equivariant $f$ to fix every atom outside $\\mathrm{supp}(f)$ and to permute $\\mathrm{supp}(f)$, so $f$ is bijective. This crosses Axis III with Axis I."
+          },
+          "distractors": [
+            {
+              "id": "D17-R3-X1",
+              "option_tex": "That $\\mathbf{Nom}$ lacks an $\\mathrm{NNO}$, like $\\mathbf{FinSet}$.",
+              "misconception_tag": "nom-no-nno",
+              "refuting_touchstone": "The constant sheaf $\\Delta(\\mathbb{N}) \\in \\mathbf{Nom}$",
+              "two_sentence_diagnosis": "The constant sheaf $\\Delta(\\mathbb{N})$ is an $\\mathrm{NNO}$ in $\\mathbf{Nom}$, so the Axiom of Infinity holds there. The surprise is Dedekind-finiteness of $\\mathbb{A}$ despite infinity."
+            },
+            {
+              "id": "D17-R3-X2",
+              "option_tex": "That the successor $n \\mapsto n + 1$ is an equivariant non-surjective monomorphism $\\mathbb{A} \\to \\mathbb{A}$.",
+              "misconception_tag": "successor-equivariant",
+              "refuting_touchstone": "$\\texttt{not\\_hasFiniteSupportMap\\_nat\\_succ}$",
+              "two_sentence_diagnosis": "The successor map on atoms has no finite support, because transposing two fresh atoms does not commute with it. Lean certifies that $\\texttt{Nat.succ}$ is blocked, so $\\mathrm{Res}_{\\mathrm{Ded}}(\\mathbb{A}) = \\emptyset$."
+            },
+            {
+              "id": "D17-R3-X3",
+              "option_tex": "That $\\mathbb{A}$ is finite, so $\\mathbf{Nom}$ satisfies $\\neg\\mathsf{Inf}$.",
+              "misconception_tag": "atoms-finite",
+              "refuting_touchstone": "The internally Kuratowski-infinite object $\\mathbb{A}$",
+              "two_sentence_diagnosis": "$\\mathbb{A}$ is internally Kuratowski-infinite; only Dedekind-finiteness holds. The crossing point is exactly the gap between these two notions of finiteness."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "slug": "base-fiber-conservation",
+      "module": "chapter1",
+      "title": "Base–Fiber Conservation: Direction 1 vs. Direction 2, exact vs. conjunctive residua",
+      "target_id": "prin:conservation",
+      "related_ids": [
+        "prose:ch1-dual-axis-absolute-vs-relative",
+        "def:residuum"
+      ],
+      "touchstones": [
+        "BL_SHB",
+        "BL_FINSET"
+      ],
+      "rungs": [
+        {
+          "id": "D18-R1",
+          "rung": 1,
+          "rung_name": "Type / Polarity Check",
+          "stem_tex": "Which description of the two Relativization Directions is correct?",
+          "correct": {
+            "id": "D18-R1-C",
+            "option_tex": "Direction 1 deforms the ambient universe $\\mathcal{E}$ by weakening its Lawvere–Tierney axioms; Direction 2 varies the metamathematical base $\\mathcal{S}$ along $\\gamma : \\mathcal{E} \\to \\mathcal{S}$.",
+            "confirmation": "Dropping $\\Omega$, local exponentials or the $\\mathrm{NNO}$ moves along Direction 1. Weakening $\\mathrm{AC}$ or $\\mathrm{BPI}$ in $\\mathcal{S}$ moves along Direction 2, where external theorems transpose via $\\gamma^* \\dashv \\gamma_*$."
+          },
+          "distractors": [
+            {
+              "id": "D18-R1-X1",
+              "option_tex": "Direction 1 varies the base $\\mathcal{S}$; Direction 2 deforms $\\mathcal{E}$.",
+              "misconception_tag": "directions-swapped",
+              "refuting_touchstone": "$\\mathbf{FinSet}$, reached by dropping the $\\mathrm{NNO}$ in $\\mathcal{E}$",
+              "two_sentence_diagnosis": "Dropping the $\\mathrm{NNO}$ to reach $\\mathbf{FinSet}$ deforms the ambient universe, which the text files under Direction 1. Varying $\\mathcal{S}$ is Direction 2."
+            },
+            {
+              "id": "D18-R1-X2",
+              "option_tex": "Directions 1 and 2 are the Foundational Coordinate Axes I and II.",
+              "misconception_tag": "arabic-vs-roman",
+              "refuting_touchstone": "Arabic relativization axes 1–2 vs. Roman Foundational Axes I–VII",
+              "two_sentence_diagnosis": "The text explicitly distinguishes the Arabic relativization axes 1–2 from the Roman-numeral Foundational Coordinate Axes. Axis I is Choice and Axis II is constructive logic, unrelated to relativization."
+            },
+            {
+              "id": "D18-R1-X3",
+              "option_tex": "Both directions only ever weaken Choice.",
+              "misconception_tag": "directions-only-choice",
+              "refuting_touchstone": "Dropping local exponentials $f^* \\dashv \\Pi_f$",
+              "two_sentence_diagnosis": "Direction 1 also drops $\\Omega$, local exponentials and the $\\mathrm{NNO}$, none of which is a Choice principle. Direction 2 may weaken $\\mathrm{BPI}$ as well as $\\mathrm{AC}$."
+            }
+          ]
+        },
+        {
+          "id": "D18-R2",
+          "rung": 2,
+          "rung_name": "Touchstone Elimination",
+          "stem_tex": "Which equivalence is base-independent (internal) rather than base-dependent (external)?",
+          "correct": {
+            "id": "D18-R2-C",
+            "option_tex": "$\\mathrm{IAC} \\implies \\Omega_{\\mathcal{E}} \\simeq 1 + 1$ (Diaconescu), valid in the internal logic of every topos over every base.",
+            "confirmation": "Purely internal implications hold unconditionally in every fiber $\\mathcal{E}$, whatever the base. External theorems such as Barr–Diaconescu–Freyd depend on $\\mathrm{AC}$ holding in $\\mathcal{S}$."
+          },
+          "distractors": [
+            {
+              "id": "D18-R2-X1",
+              "option_tex": "Barr–Diaconescu–Freyd: $\\mathcal{E} \\models \\mathrm{AC} \\iff \\mathcal{E} \\simeq \\mathbf{Sh}_{\\mathcal{S}}(B)$.",
+              "misconception_tag": "bdf-internal",
+              "refuting_touchstone": "Over a base $M \\models \\mathsf{ZF}$, some $\\mathbf{Sh}_M(\\mathbb{B}) \\models \\mathrm{AC}$ iff $M \\models \\mathsf{SVC}$",
+              "two_sentence_diagnosis": "Over a base satisfying only $\\mathsf{ZF}$, Boolean localic topoi need not satisfy $\\mathrm{AC}$, and $\\mathsf{SVC}$ decides the question. BDF is therefore base-dependent and transposes via $\\gamma^* \\dashv \\gamma_*$."
+            },
+            {
+              "id": "D18-R2-X2",
+              "option_tex": "Deligne's theorem: coherent topoi have enough points.",
+              "misconception_tag": "deligne-internal",
+              "refuting_touchstone": "Coherent $\\mathcal{S}$-topoi over a base without $\\mathrm{BPI}$",
+              "two_sentence_diagnosis": "Deligne's theorem draws ultrafilters from $\\mathrm{BPI}$ in the base, and without it coherent $\\mathcal{S}$-topoi need not be spatial. It is a base-dependent external equivalence."
+            },
+            {
+              "id": "D18-R2-X3",
+              "option_tex": "Every topos-theoretic equivalence is base-independent, because topoi are self-contained.",
+              "misconception_tag": "all-internal",
+              "refuting_touchstone": "$\\mathbf{Sh}_M(\\mathbb{B})$ over $M \\models \\mathsf{ZF} + \\neg\\mathsf{SVC}$",
+              "two_sentence_diagnosis": "External equivalences such as BDF fail to transfer when $\\mathrm{AC}$ is weakened in the base, as the $\\mathsf{SVC}$ criterion over $\\mathsf{ZF}$ bases shows. Only internal Mitchell–Bénabou equivalences are base-independent."
+            }
+          ]
+        },
+        {
+          "id": "D18-R3",
+          "rung": 3,
+          "rung_name": "Load-Bearing Hypothesis / Heresy Probe",
+          "stem_tex": "What exactly does Principle 1.7.1 assert when the base theory weakens from $\\mathcal{T}_1$ to $\\mathcal{T}_2$?",
+          "correct": {
+            "id": "D18-R3-C",
+            "option_tex": "Missing strength shifts into an admissible fiber predicate $\\mathcal{R}_2(\\mathcal{E}/\\mathcal{S})$, with $\\mathbf{Mod}(\\mathcal{R}_2) \\subseteq \\mathbf{Mod}(\\mathcal{R}_1)$ over $\\mathcal{S} \\models \\mathcal{T}_1$ when $\\mathcal{R}_1$ is exact, or $\\mathbf{Mod}(\\mathcal{R}_1 \\wedge \\mathcal{R}_2) \\subseteq \\mathbf{Mod}(\\mathcal{R}_1)$ in the conjunctive form.",
+            "confirmation": "The weaker-base residuum is at least as restrictive, so total strength is conserved rather than lost. Its rigorous theorem-level forms are the deformed Barr–Diaconescu–Freyd and Deligne theorems and the exact Leray partition."
+          },
+          "distractors": [
+            {
+              "id": "D18-R3-X1",
+              "option_tex": "$\\mathbf{Mod}(\\mathcal{R}_1) \\subseteq \\mathbf{Mod}(\\mathcal{R}_2)$ always: a weaker base gives a weaker residuum.",
+              "misconception_tag": "inclusion-reversed",
+              "refuting_touchstone": "Localic supercompact generation replacing coherence without $\\mathrm{BPI}$",
+              "two_sentence_diagnosis": "The inclusion runs the other way: without $\\mathrm{BPI}$, mere coherence no longer secures enough points and one needs the stronger localic supercompact generation. A weaker base demands a more restrictive fiber condition."
+            },
+            {
+              "id": "D18-R3-X2",
+              "option_tex": "The inclusion holds for any residuum $\\mathcal{R}_1$, exact or not, with no need for conjunctions.",
+              "misconception_tag": "exactness-not-needed",
+              "refuting_touchstone": "The non-coherent $\\mathcal{O}(\\mathbb{N})$ when exact necessity fails without $\\mathrm{BPI}$",
+              "two_sentence_diagnosis": "The principle requires $\\mathcal{R}_1$ to be exact ($\\iff$) or else passes to $\\mathcal{R}_1 \\wedge \\mathcal{R}_2$, e.g. coherent supercompact generation excluding the non-coherent $\\mathcal{O}(\\mathbb{N})$. Dropping that hypothesis removes what makes the inclusion valid."
+            },
+            {
+              "id": "D18-R3-X3",
+              "option_tex": "It is a theorem proved in full generality within Chapter 1.",
+              "misconception_tag": "heuristic-as-theorem",
+              "refuting_touchstone": "The later deformed BDF, deformed Deligne and quantitative Leray theorems",
+              "two_sentence_diagnosis": "Chapter 1 states it as a conservation heuristic, and its rigorous theorem-level forms are proved in later chapters. Reading it as a general Chapter 1 theorem overstates its status."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

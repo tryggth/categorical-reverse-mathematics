@@ -96,6 +96,7 @@ jobs:
           python3 scripts/verify_monograph.py --tex-only
           mkdir -p site
           cp home_page/index.html site/index.html
+          cp -r home_page/reader site/reader
           cp categorical_reverse_mathematics.pdf site/categorical_reverse_mathematics.pdf
 
       - name: Build HomotopyCRM and checkdecls
